@@ -59,7 +59,7 @@ export function AgencySection() {
 
             <ul className="mb-6 grid list-none gap-3 border-y border-line/80 py-4 pl-0">
               <li className="flex items-start gap-2.5 text-sm text-[#2c2d30]">
-                <div className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-[#eef5ff] text-[#0077ED]">
+                <div className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-[#eef5ff] text-[#005BB5]">
                   <Check size={12} strokeWidth={2.5} />
                 </div>
                 <span className="leading-[1.5]">
@@ -68,7 +68,7 @@ export function AgencySection() {
                 </span>
               </li>
               <li className="flex items-start gap-2.5 text-sm text-[#2c2d30]">
-                <div className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-[#eef5ff] text-[#0077ED]">
+                <div className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-[#eef5ff] text-[#005BB5]">
                   <Check size={12} strokeWidth={2.5} />
                 </div>
                 <span className="leading-[1.5]">
@@ -77,7 +77,7 @@ export function AgencySection() {
                 </span>
               </li>
               <li className="flex items-start gap-2.5 text-sm text-[#2c2d30]">
-                <div className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-[#eef5ff] text-[#0077ED]">
+                <div className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-[#eef5ff] text-[#005BB5]">
                   <Check size={12} strokeWidth={2.5} />
                 </div>
                 <span className="leading-[1.5]">
@@ -92,7 +92,7 @@ export function AgencySection() {
                 href={getWhatsAppUrl("Hi Looksbay Studio! I want to talk with your team about a project.")}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 text-[14px] font-bold text-white transition hover:bg-[#1FB858] shadow-sm"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#0D7A6B] px-6 text-[14px] font-bold text-white transition hover:bg-[#0A6256] shadow-sm"
               >
                 <MessageCircle size={16} />
                 <span>Chat on WhatsApp</span>
@@ -121,12 +121,12 @@ export function AgencySection() {
 
           <div className="flex flex-col justify-center">
             <div className="mb-2 flex flex-wrap items-center gap-2 mobile:justify-center">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0077ED]/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#0077ED]">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0062C4]/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#005BB5]">
                 <Award size={12} />
                 Meet The Founder
               </span>
               <span className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1 text-[11px] font-semibold text-[#515154] border border-black/[0.06]">
-                <Globe2 size={12} className="text-[#0077ED]" />
+                <Globe2 size={12} className="text-[#005BB5]" />
                 Serving USA, UK, Canada &amp; Worldwide
               </span>
             </div>
@@ -134,7 +134,7 @@ export function AgencySection() {
             <h3 className="gradient-heading text-[26px] sm:text-[30px] font-extrabold tracking-tight leading-tight">
               {STUDIO_CONTACT.founderName}
             </h3>
-            <p className="mt-0.5 mb-3 text-[14px] font-semibold text-[#0077ED]">
+            <p className="mt-0.5 mb-3 text-[14px] font-semibold text-[#005BB5]">
               {STUDIO_CONTACT.founderRole} · {STUDIO_CONTACT.founderExperience} Experience
             </p>
 
@@ -166,14 +166,14 @@ export function AgencySection() {
                 href={getWhatsAppUrl("Hi Mahidi! I'd like to discuss a website or development project with you.")}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-[13px] font-bold text-white transition hover:bg-[#1FB858]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#0D7A6B] px-5 py-2.5 text-[13px] font-bold text-white transition hover:bg-[#0A6256]"
               >
                 <MessageCircle size={15} />
                 <span>Message Mahidi on WhatsApp</span>
               </a>
               <a
                 href={getEmailUrl("Direct Inquiry for MD Mahidi Hasan — Looksbay Studio")}
-                className="inline-flex items-center gap-2 rounded-full border border-black/[0.12] bg-white px-5 py-2.5 text-[13px] font-semibold text-[#1D1D1F] transition hover:border-[#0077ED] hover:text-[#0077ED]"
+                className="inline-flex items-center gap-2 rounded-full border border-black/[0.12] bg-white px-5 py-2.5 text-[13px] font-semibold text-[#1D1D1F] transition hover:border-[#005BB5] hover:text-[#005BB5]"
               >
                 <Mail size={14} />
                 <span>{STUDIO_CONTACT.email}</span>

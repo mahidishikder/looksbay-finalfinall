@@ -48,7 +48,7 @@ export function PortfolioProjectsSection() {
   return (
     <section className="bg-white py-24 mobile:py-14">
       <div className="mx-auto mb-12 max-w-[800px] text-center mobile:mb-8 px-4">
-        <span className="text-xs font-bold uppercase tracking-[.2em] text-blue">
+        <span className="text-xs font-bold uppercase tracking-[.2em] text-[#005BB5]">
           Selected Agency Work
         </span>
         <h2 className="gradient-heading mb-3 mt-3 text-[clamp(36px,5vw,58px)] font-extrabold leading-[1.08] tracking-[-.04em]">
@@ -105,10 +105,10 @@ export function PortfolioProjectsSection() {
                       <span
                         className={`rounded-full px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white ${
                           tagIndex === 0
-                            ? "bg-[#0077ed]"
+                            ? "bg-[#0062C4]"
                             : tagIndex === 1
                               ? "bg-[#6554d9]"
-                              : "bg-[#0c8b78]"
+                              : "bg-[#0A6E5F]"
                         }`}
                         key={tag}
                       >
@@ -141,7 +141,7 @@ export function PortfolioProjectsSection() {
                     </button>
 
                     <Link
-                      className="inline-flex items-center justify-center rounded-full bg-white px-6 py-2.5 text-xs font-bold text-[#0077ed] transition hover:bg-[#0077ed] hover:text-white"
+                      className="inline-flex items-center justify-center rounded-full bg-white px-6 py-2.5 text-xs font-bold text-[#005BB5] transition hover:bg-[#0050A3] hover:text-white"
                       href={`/contact?project=${encodeURIComponent(project.name)}`}
                     >
                       Start similar
@@ -152,7 +152,7 @@ export function PortfolioProjectsSection() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`Ask on WhatsApp about ${project.name}`}
-                      className="grid size-9 place-items-center rounded-full bg-white text-[#128C7E] transition hover:bg-[#25D366] hover:text-white"
+                      className="grid size-9 place-items-center rounded-full bg-white text-[#0B665A] transition hover:bg-[#0D7A6B] hover:text-white"
                     >
                       <MessageCircle size={15} />
                     </a>
@@ -187,7 +187,7 @@ export function PortfolioProjectsSection() {
       <div className="mt-6 text-center">
         <Link
           href="/portfolio"
-          className="inline-flex items-center justify-center rounded-full border border-[#0077ED]/30 bg-[#0077ED]/5 px-8 py-3 text-[14px] font-bold text-[#0077ED] transition hover:bg-[#0077ED] hover:text-white"
+          className="inline-flex items-center justify-center rounded-full border border-[#005BB5]/30 bg-[#0062C4]/5 px-8 py-3 text-[14px] font-bold text-[#005BB5] transition hover:bg-[#0050A3] hover:text-white"
         >
           View full portfolio
         </Link>

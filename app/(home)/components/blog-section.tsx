@@ -12,7 +12,7 @@ export function BlogSection() {
         
         {/* Section Header — Styled consistently with other sections */}
         <div className="mb-14 text-center mobile:mb-10">
-          <p className="mb-3 text-[13px] font-semibold uppercase tracking-[0.25em] text-[#0077ED]">
+          <p className="mb-3 text-[13px] font-semibold uppercase tracking-[0.25em] text-[#005BB5]">
             Notes From The Studio
           </p>
           <h2 className="gradient-heading mb-3 text-[36px] font-extrabold tracking-tight text-[#1D1D1F] sm:text-[46px] md:text-[52px] leading-[1.08]">
@@ -42,13 +42,13 @@ export function BlogSection() {
               </div>
 
               {/* Title */}
-              <h3 className="mt-3.5 text-[17px] sm:text-[18px] font-bold leading-[1.35] text-[#1D1D1F] transition-colors duration-200 group-hover:text-[#0077ED] line-clamp-2">
+              <h3 className="mt-3.5 text-[17px] sm:text-[18px] font-bold leading-[1.35] text-[#1D1D1F] transition-colors duration-200 group-hover:text-[#005BB5] line-clamp-2">
                 {post.title}
               </h3>
 
               {/* Date with Clock Icon */}
               <div className="mt-2 flex items-center gap-1.5 text-xs text-[#515154] font-medium">
-                <Clock size={13} className="shrink-0 text-[#0077ED]" />
+                <Clock size={13} className="shrink-0 text-[#005BB5]" />
                 <span>{post.date}</span>
               </div>
             </Link>

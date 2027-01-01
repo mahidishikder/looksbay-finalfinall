@@ -130,7 +130,7 @@ export default function InquiryForm() {
   const cleanWhatsappNumber = whatsapp.replace(/[^0-9]/g, "");
 
   const inputClasses =
-    "w-full h-[48px] rounded-[10px] border border-black/[0.12] bg-white px-3.5 text-[15px] text-[#1D1D1F] outline-none transition-all duration-200 placeholder:text-[#8E8E93] focus:border-[#0077ED] focus:ring-4 focus:ring-[#0077ED]/10";
+    "w-full h-[48px] rounded-[10px] border border-black/[0.12] bg-white px-3.5 text-[15px] text-[#1D1D1F] outline-none transition-all duration-200 placeholder:text-[#59595E] focus:border-[#005BB5] focus:ring-4 focus:ring-[#0077ED]/10";
   const labelClasses = "block text-[13px] font-semibold text-[#1D1D1F] mb-1.5";
 
   if (isSubmitted) {
@@ -159,7 +159,7 @@ export default function InquiryForm() {
               href={`https://wa.me/${cleanWhatsappNumber}?text=${encodeURIComponent(`Hi ${name}! Thanks for reaching out to Looksbay Studio about your ${project} project.`)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-[46px] items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 text-sm font-semibold text-white shadow-sm transition hover:bg-[#20BD5A] hover:shadow"
+              className="inline-flex h-[46px] items-center justify-center gap-2 rounded-full bg-[#0D7A6B] px-6 text-sm font-semibold text-white shadow-sm transition hover:bg-[#0A6256] hover:shadow"
             >
               <MessageCircle size={17} />
               <span>Verified WhatsApp Connected</span>
@@ -171,7 +171,7 @@ export default function InquiryForm() {
             onClick={openEmailDraft}
             className="inline-flex h-[46px] items-center justify-center gap-2 rounded-full border border-black/10 bg-[#F5F5F7] px-6 text-sm font-semibold text-[#1D1D1F] hover:bg-[#EBEBEF] transition"
           >
-            <Mail size={16} className="text-[#0077ED]" />
+            <Mail size={16} className="text-[#005BB5]" />
             <span>Open Email Draft</span>
           </button>
 
@@ -195,15 +195,15 @@ export default function InquiryForm() {
     >
       {/* Form Header */}
       <div className="mb-7">
-        <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#0077ED] mb-2">
-          <span className="h-2 w-2 rounded-full bg-[#0077ED] animate-pulse" />
+        <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#005BB5] mb-2">
+          <span className="h-2 w-2 rounded-full bg-[#0062C4] animate-pulse" />
           A Little Introduction
         </div>
         <h2 className="text-[26px] sm:text-[30px] font-bold tracking-tight text-[#1D1D1F] mb-1.5">
           Let’s get to know your project.
         </h2>
         <p className="text-[15px] leading-relaxed text-[#6E6E73] m-0">
-          Tell us what’s on your mind. All fields marked with <span className="text-[#0077ED] font-bold">*</span> are required so we can give you an accurate roadmap and estimate.
+          Tell us what’s on your mind. All fields marked with <span className="text-[#005BB5] font-bold">*</span> are required so we can give you an accurate roadmap and estimate.
         </p>
       </div>
 
@@ -221,7 +221,7 @@ export default function InquiryForm() {
         {/* Name */}
         <div>
           <label className={labelClasses} htmlFor="contact-name">
-            Your name <span className="text-[#0077ED]">*</span>
+            Your name <span className="text-[#005BB5]">*</span>
           </label>
           <input
             className={inputClasses}
@@ -238,7 +238,7 @@ export default function InquiryForm() {
         {/* Email */}
         <div>
           <label className={labelClasses} htmlFor="contact-email">
-            Email address <span className="text-[#0077ED]">*</span>
+            Email address <span className="text-[#005BB5]">*</span>
           </label>
           <input
             className={inputClasses}
@@ -258,11 +258,11 @@ export default function InquiryForm() {
           <label className={labelClasses} htmlFor="contact-whatsapp">
             <span className="inline-flex items-center gap-1.5">
               <span>WhatsApp / Phone number</span>
-              <span className="inline-flex items-center gap-1 rounded bg-[#25D366]/15 px-1.5 py-0.2 text-[10px] font-bold text-[#1DA851]">
+              <span className="inline-flex items-center gap-1 rounded bg-[#25D366]/15 px-1.5 py-0.2 text-[10px] font-bold text-[#0B665A]">
                 <MessageCircle size={11} /> WhatsApp
               </span>
             </span>
-            <span className="text-[#0077ED] ml-1">*</span>
+            <span className="text-[#005BB5] ml-1">*</span>
           </label>
           <input
             className={inputClasses}
@@ -280,7 +280,7 @@ export default function InquiryForm() {
         {/* Project Type Dropdown */}
         <div>
           <label className={labelClasses} htmlFor="contact-project">
-            I’m looking for <span className="text-[#0077ED]">*</span>
+            I’m looking for <span className="text-[#005BB5]">*</span>
           </label>
           <div className="relative">
             <select
@@ -303,7 +303,7 @@ export default function InquiryForm() {
             </select>
             <ChevronDown
               size={17}
-              className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-[#8E8E93]"
+              className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-[#59595E]"
             />
           </div>
         </div>
@@ -311,7 +311,7 @@ export default function InquiryForm() {
         {/* Budget Dropdown */}
         <div className="col-span-2 mobile:col-span-1">
           <label className={labelClasses} htmlFor="contact-budget">
-            Comfortable investment <span className="text-[#0077ED]">*</span>
+            Comfortable investment <span className="text-[#005BB5]">*</span>
           </label>
           <div className="relative">
             <select
@@ -331,7 +331,7 @@ export default function InquiryForm() {
             </select>
             <ChevronDown
               size={17}
-              className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-[#8E8E93]"
+              className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-[#59595E]"
             />
           </div>
         </div>
@@ -339,10 +339,10 @@ export default function InquiryForm() {
         {/* Message */}
         <div className="col-span-2 mobile:col-span-1">
           <label className={labelClasses} htmlFor="contact-message">
-            A little about what you’re dreaming of <span className="text-[#0077ED]">*</span>
+            A little about what you’re dreaming of <span className="text-[#005BB5]">*</span>
           </label>
           <textarea
-            className="w-full min-h-[130px] rounded-[10px] border border-black/[0.12] bg-white p-3.5 text-[15px] text-[#1D1D1F] outline-none transition-all duration-200 placeholder:text-[#8E8E93] focus:border-[#0077ED] focus:ring-4 focus:ring-[#0077ED]/10 resize-y"
+            className="w-full min-h-[130px] rounded-[10px] border border-black/[0.12] bg-white p-3.5 text-[15px] text-[#1D1D1F] outline-none transition-all duration-200 placeholder:text-[#59595E] focus:border-[#005BB5] focus:ring-4 focus:ring-[#0077ED]/10 resize-y"
             id="contact-message"
             name="Project details"
             placeholder="Tell us about your brand, what you want to achieve, any deadline, or reference links…"
@@ -355,7 +355,7 @@ export default function InquiryForm() {
         {/* Custom Styled File Upload */}
         <div className="col-span-2 mobile:col-span-1">
           <label className={labelClasses}>
-            Have a brief or design reference? <span className="text-xs font-normal text-[#8E8E93]">(Optional)</span>
+            Have a brief or design reference? <span className="text-xs font-normal text-[#59595E]">(Optional)</span>
           </label>
 
           <input
@@ -371,12 +371,12 @@ export default function InquiryForm() {
           {!file ? (
             <label
               htmlFor="contact-file"
-              className="flex min-h-[50px] w-full cursor-pointer items-center justify-between rounded-[10px] border border-dashed border-black/[0.18] bg-white px-4 py-2.5 transition-all hover:border-[#0077ED] hover:bg-[#F9FAFC]"
+              className="flex min-h-[50px] w-full cursor-pointer items-center justify-between rounded-[10px] border border-dashed border-black/[0.18] bg-white px-4 py-2.5 transition-all hover:border-[#005BB5] hover:bg-[#F9FAFC]"
             >
               <div className="flex items-center gap-2.5 text-sm text-[#48484A]">
-                <Paperclip size={17} className="text-[#0077ED] shrink-0" />
+                <Paperclip size={17} className="text-[#005BB5] shrink-0" />
                 <span>Upload brief or document</span>
-                <span className="text-xs text-[#8E9BB0] mobile:hidden">(PDF, DOCX, PNG up to 10MB)</span>
+                <span className="text-xs text-[#59595E] mobile:hidden">(PDF, DOCX, PNG up to 10MB)</span>
               </div>
               <span className="rounded-md border border-black/15 bg-[#F5F5F7] px-3 py-1 text-xs font-medium text-[#1D1D1F] hover:bg-[#EBEBEF]">
                 Browse
@@ -404,7 +404,7 @@ export default function InquiryForm() {
         </div>
 
         {/* Note */}
-        <p className="col-span-2 mobile:col-span-1 m-0 text-xs leading-[1.6] text-[#8E9BB0]">
+        <p className="col-span-2 mobile:col-span-1 m-0 text-xs leading-[1.6] text-[#59595E]">
           Submitting saves your project details instantly to our studio queue. We will get in touch with you directly via WhatsApp or Email.
         </p>
       </div>
@@ -414,7 +414,7 @@ export default function InquiryForm() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex h-[48px] items-center justify-center gap-2 rounded-full bg-[#0077ED] px-8 text-[15px] font-semibold text-white shadow-sm transition-all duration-200 hover:bg-[#0066CC] hover:shadow hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-60 disabled:cursor-not-allowed"
+          className="inline-flex h-[48px] items-center justify-center gap-2 rounded-full bg-[#0062C4] px-8 text-[15px] font-semibold text-white shadow-sm transition-all duration-200 hover:bg-[#0066CC] hover:shadow hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-60 disabled:cursor-not-allowed"
         >
           {isSubmitting ? (
             <>

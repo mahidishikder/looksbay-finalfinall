@@ -16,7 +16,7 @@ const config: Config = {
       colors: {
         paper: "#f5f5f7",
         ink: "#1d1d1f",
-        muted: "#6e6e73",
+        muted: "#59595e",
         blue: "#0077ed",
         "blue-hover": "#0066cc",
         line: "#e5e5ea",

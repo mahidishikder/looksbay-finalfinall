@@ -46,7 +46,7 @@ export function IntroBenefitsSection() {
 
       <div className="site-container relative z-10">
         <div className="mx-auto max-w-[800px] text-center">
-          <p className="mb-4 text-[13px] font-semibold uppercase tracking-[0.25em] text-[#2761EB]">
+          <p className="mb-4 text-[13px] font-semibold uppercase tracking-[0.25em] text-[#005BB5]">
             Web Agency · Development · SEO
           </p>
           <h2 className="gradient-heading mb-6 text-[36px] font-extrabold tracking-tight sm:text-[44px] md:text-[52px] leading-[1.08]">
@@ -89,7 +89,7 @@ export function IntroBenefitsSection() {
         <div className="mt-14 text-center">
           <Link
             href="/services"
-            className="inline-flex items-center justify-center rounded-full bg-[#0077ED] px-9 py-4 text-[15px] font-semibold text-white transition-all hover:bg-[#0062C4] hover:shadow-md"
+            className="inline-flex items-center justify-center rounded-full bg-[#0062C4] px-9 py-4 text-[15px] font-semibold text-white transition-all hover:bg-[#0050A3] hover:shadow-md"
           >
             EXPLORE OUR SERVICES
           </Link>

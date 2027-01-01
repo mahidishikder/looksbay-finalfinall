@@ -36,7 +36,7 @@ export function ServicesSection() {
 
       <div className="site-container relative z-10">
         <div className="mb-14 text-center mobile:mb-10">
-          <p className="mb-2 text-[13px] font-semibold tracking-[0.25em] text-[#2761EB] uppercase">
+          <p className="mb-2 text-[13px] font-semibold tracking-[0.25em] text-[#005BB5] uppercase">
             MADE FOR YOUR NEXT CHAPTER
           </p>
           <h2 className="gradient-heading mb-0 text-[36px] font-extrabold tracking-tight sm:text-[42px] md:text-[48px] leading-[1.08] mobile:text-[28px]">
@@ -73,7 +73,7 @@ export function ServicesSection() {
               <div className="flex flex-wrap items-center justify-center gap-2.5 px-8 pb-8 pt-6 mobile:px-6 mobile:pb-6">
                 <Link
                   href={service.href}
-                  className="inline-flex items-center justify-center rounded-full bg-[#0077ED] px-7 py-3 text-[13px] font-bold uppercase tracking-[0.05em] text-white transition-all duration-200 hover:bg-[#0062C4] hover:shadow-md"
+                  className="inline-flex items-center justify-center rounded-full bg-[#0062C4] px-7 py-3 text-[13px] font-bold uppercase tracking-[0.05em] text-white transition-all duration-200 hover:bg-[#0050A3] hover:shadow-md"
                 >
                   VIEW SERVICE
                 </Link>
@@ -83,7 +83,7 @@ export function ServicesSection() {
                   rel="noopener noreferrer"
                   aria-label={`Message on WhatsApp about ${service.cardTitle}`}
                   title="Chat on WhatsApp"
-                  className="grid size-11 place-items-center rounded-full border border-[#25D366]/40 bg-[#25D366]/10 text-[#128C7E] transition-all hover:bg-[#25D366] hover:text-white"
+                  className="grid size-11 place-items-center rounded-full border border-[#25D366]/40 bg-[#25D366]/10 text-[#0B665A] transition-all hover:bg-[#0D7A6B] hover:text-white"
                 >
                   <MessageCircle size={18} />
                 </a>
@@ -91,7 +91,7 @@ export function ServicesSection() {
                   href={getEmailUrl(`Inquiry — ${service.cardTitle}`)}
                   aria-label={`Email about ${service.cardTitle}`}
                   title="Email us"
-                  className="grid size-11 place-items-center rounded-full border border-black/[0.1] bg-[#F5F5F7] text-[#1D1D1F] transition-all hover:border-[#0077ED] hover:bg-[#0077ED] hover:text-white"
+                  className="grid size-11 place-items-center rounded-full border border-black/[0.1] bg-[#F5F5F7] text-[#1D1D1F] transition-all hover:border-[#005BB5] hover:bg-[#0050A3] hover:text-white"
                 >
                   <Mail size={17} />
                 </a>

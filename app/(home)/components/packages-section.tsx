@@ -66,7 +66,7 @@ export function PackagesSection() {
     <section className="relative bg-white py-20 md:py-28 mobile:py-14" id="pricing">
       <div className="site-container">
         <div className="mx-auto mb-14 max-w-[740px] text-center mobile:mb-10">
-          <p className="mb-2 text-[13px] font-semibold uppercase tracking-[0.25em] text-[#2761EB]">
+          <p className="mb-2 text-[13px] font-semibold uppercase tracking-[0.25em] text-[#005BB5]">
             Simple, Transparent Process
           </p>
           <h2 className="gradient-heading mb-4 text-[36px] font-extrabold leading-[1.08] tracking-tight sm:text-[44px] md:text-[50px] mobile:text-[28px]">
@@ -83,8 +83,8 @@ export function PackagesSection() {
               key={pkg.name}
               className={`relative flex flex-col justify-between rounded-[18px] border p-8 transition-all duration-300 mobile:p-6 ${
                 pkg.featured
-                  ? "border-[#0077ED]/40 bg-[#E8F0FE]/60 shadow-[0_20px_50px_rgba(0,119,237,0.12)]"
-                  : "border-black/[0.08] bg-[#F5F5F7] hover:border-[#0077ED]/30 hover:bg-white hover:shadow-[0_14px_34px_rgba(0,0,0,0.06)]"
+                  ? "border-[#005BB5]/40 bg-[#E8F0FE]/60 shadow-[0_20px_50px_rgba(0,119,237,0.12)]"
+                  : "border-black/[0.08] bg-[#F5F5F7] hover:border-[#005BB5]/30 hover:bg-white hover:shadow-[0_14px_34px_rgba(0,0,0,0.06)]"
               }`}
             >
               <div>
@@ -92,8 +92,8 @@ export function PackagesSection() {
                   <span
                     className={`rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider ${
                       pkg.featured
-                        ? "bg-[#0077ED] text-white"
-                        : "bg-white text-[#2761EB] border border-black/[0.06]"
+                        ? "bg-[#0062C4] text-white"
+                        : "bg-white text-[#005BB5] border border-black/[0.06]"
                     }`}
                   >
                     {pkg.badge}
@@ -119,7 +119,7 @@ export function PackagesSection() {
                 <ul className="mb-7 grid list-none gap-2.5 border-t border-black/[0.08] pt-5 pl-0">
                   {pkg.features.map((feat) => (
                     <li key={feat} className="flex items-start gap-2.5 text-[14px] text-[#1D1D1F]/90">
-                      <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-[#0077ED]/10 text-[#0077ED]">
+                      <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-[#0062C4]/10 text-[#005BB5]">
                         <Check size={12} strokeWidth={2.8} />
                       </span>
                       <span className="leading-[1.45]">{feat}</span>
@@ -133,7 +133,7 @@ export function PackagesSection() {
                   href={getWhatsAppUrl(pkg.whatsappMsg)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 text-[14px] font-bold text-white transition hover:bg-[#1FB858] shadow-sm"
+                  className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-[#0D7A6B] px-5 text-[14px] font-bold text-white transition hover:bg-[#0A6256] shadow-sm"
                 >
                   <MessageCircle size={16} />
                   <span>Book &amp; Pay on WhatsApp</span>
@@ -145,14 +145,14 @@ export function PackagesSection() {
                       pkg.emailSubject,
                       `Hi Looksbay Studio,\n\nI'd like to request an invoice & payment link for the ${pkg.name} package (${pkg.price}+).\n\nProject notes:\n`
                     )}
-                    className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-black/[0.12] bg-white px-3 text-[12px] font-semibold text-[#1D1D1F] transition hover:border-[#0077ED] hover:text-[#0077ED]"
+                    className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-black/[0.12] bg-white px-3 text-[12px] font-semibold text-[#1D1D1F] transition hover:border-[#005BB5] hover:text-[#005BB5]"
                   >
                     <Mail size={13} />
                     <span>Email Invoice</span>
                   </a>
                   <Link
                     href={`/contact?project=${encodeURIComponent(pkg.name)}`}
-                    className="inline-flex min-h-[40px] items-center justify-center gap-1 rounded-full bg-[#0077ED] px-3 text-[12px] font-semibold text-white transition hover:bg-[#0062C4]"
+                    className="inline-flex min-h-[40px] items-center justify-center gap-1 rounded-full bg-[#0062C4] px-3 text-[12px] font-semibold text-white transition hover:bg-[#0050A3]"
                   >
                     <span>Start Online</span>
                     <ArrowRight size={13} />
@@ -166,7 +166,7 @@ export function PackagesSection() {
         {/* Payment Trust Line */}
         <div className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-2 text-[13px] font-medium text-[#6E6E73]">
           <span className="inline-flex items-center gap-1.5">
-            <ShieldCheck size={16} className="text-[#0077ED]" />
+            <ShieldCheck size={16} className="text-[#005BB5]" />
             Safe milestone billing (50% start · 50% delivery)
           </span>
           <span>Cards, Stripe, PayPal, Bank &amp; Mobile Payment invoices available</span>

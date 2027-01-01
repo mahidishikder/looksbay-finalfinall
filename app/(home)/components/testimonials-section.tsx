@@ -132,7 +132,7 @@ export function TestimonialsSection() {
     <section className="relative overflow-hidden bg-[#FFFFFF] py-24 md:py-32 mobile:py-16" id="testimonials">
       <div className="site-container">
         <div className="mb-14 text-center mobile:mb-10">
-          <p className="mb-3 text-[13px] font-semibold uppercase tracking-[0.25em] text-[#2761EB]">
+          <p className="mb-3 text-[13px] font-semibold uppercase tracking-[0.25em] text-[#005BB5]">
             Verified International Reviews
           </p>
           <h2 className="gradient-heading mb-4 text-[40px] font-extrabold tracking-tight sm:text-[50px] md:text-[58px] leading-[1.05]">
@@ -169,7 +169,7 @@ export function TestimonialsSection() {
                         href={item.companyUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-[16px] font-bold tracking-tight text-[#0077ED] hover:underline"
+                        className="inline-flex items-center gap-1.5 text-[16px] font-bold tracking-tight text-[#005BB5] hover:underline"
                       >
                         <span>{item.company}</span>
                         <ExternalLink size={13} />
@@ -188,7 +188,7 @@ export function TestimonialsSection() {
                 </div>
 
                 <div>
-                  <div className="mb-5 flex items-center gap-1 text-[#1D1D1F]" aria-label="5 out of 5 stars">
+                  <div role="img" className="mb-5 flex items-center gap-1 text-[#1D1D1F]" aria-label="5 out of 5 stars">
                     {[...Array(5)].map((_, i) => (
                       <Star key={i} className="h-4 w-4 fill-current text-[#1D1D1F]" />
                     ))}
@@ -201,9 +201,9 @@ export function TestimonialsSection() {
                       {item.initial}
                     </span>
                     <div>
-                      <h4 className="text-[15px] font-bold text-[#1D1D1F] leading-snug">
+                      <h3 className="text-[15px] font-bold text-[#1D1D1F] leading-snug">
                         {item.author} <span className="font-medium text-[#515154]">· {item.country}</span>
-                      </h4>
+                      </h3>
                       <p className="text-[12px] font-medium text-[#515154]">
                         {item.meta}
                       </p>
@@ -235,17 +235,22 @@ export function TestimonialsSection() {
             >
               <ArrowLeft size={16} />
             </button>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-0.5">
               {Array.from({ length: totalPages }).map((_, idx) => (
                 <button
                   key={idx}
                   type="button"
                   aria-label={`Show reviews page ${idx + 1}`}
+                  aria-current={idx === safePage ? "true" : undefined}
                   onClick={() => setPage(idx)}
-                  className={`h-2 rounded-full transition-all ${
-                    idx === safePage ? "w-7 bg-[#1D1D1F]" : "w-2 bg-black/20 hover:bg-black/40"
-                  }`}
-                />
+                  className="grid h-8 min-w-8 place-items-center rounded-full px-1 transition hover:bg-black/5"
+                >
+                  <span
+                    className={`block h-2 rounded-full transition-all ${
+                      idx === safePage ? "w-7 bg-[#1D1D1F]" : "w-2 bg-black/25"
+                    }`}
+                  />
+                </button>
               ))}
             </div>
             <button

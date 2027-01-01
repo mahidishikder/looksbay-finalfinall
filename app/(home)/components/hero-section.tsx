@@ -26,7 +26,7 @@ export function HeroSection() {
       <div className="site-container grid min-h-[570px] grid-cols-[0.95fr_1.05fr] items-center gap-[clamp(40px,5vw,70px)] py-[70px] tablet:min-h-0 tablet:grid-cols-1 tablet:gap-9 mobile:grid-cols-1 mobile:gap-9 mobile:py-11">
         {/* Left Side (Agency Positioning + Preserved Signature Visual Feel) */}
         <div className="relative z-[1] max-w-[640px] tablet:max-w-[680px]">
-          <span className="inline-block text-[14px] font-bold tracking-[.12em] text-[#2761EB] mobile:text-[10px]">
+          <span className="inline-block text-[14px] font-bold tracking-[.12em] text-[#005BB5] mobile:text-[10px]">
             WEB AGENCY · CMS &amp; CUSTOM SOFTWARE
           </span>
 
@@ -45,15 +45,15 @@ export function HeroSection() {
 
           <ul className="my-5 mb-7 grid list-none gap-2.5 p-0">
             <li className="flex items-center gap-2.5 text-base leading-[1.5] text-[#4d4d54]">
-              <CheckCircle2 className="h-5 w-5 shrink-0 text-[#2761EB]" />
+              <CheckCircle2 className="h-5 w-5 shrink-0 text-[#005BB5]" />
               <span>Multi-CMS builds (Squarespace, WordPress, Shopify, Wix)</span>
             </li>
             <li className="flex items-center gap-2.5 text-base leading-[1.5] text-[#4d4d54]">
-              <CheckCircle2 className="h-5 w-5 shrink-0 text-[#2761EB]" />
+              <CheckCircle2 className="h-5 w-5 shrink-0 text-[#005BB5]" />
               <span>Custom development, technical SEO &amp; speed</span>
             </li>
             <li className="flex items-center gap-2.5 text-base leading-[1.5] text-[#4d4d54]">
-              <CheckCircle2 className="h-5 w-5 shrink-0 text-[#2761EB]" />
+              <CheckCircle2 className="h-5 w-5 shrink-0 text-[#005BB5]" />
               <span>Instant WhatsApp, Email &amp; easy milestone booking</span>
             </li>
           </ul>
@@ -61,7 +61,7 @@ export function HeroSection() {
           <div className="flex flex-wrap items-center gap-3">
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center rounded-full bg-[#0077ED] px-8 py-4 text-[15px] font-bold tracking-[.02em] text-white transition-all hover:bg-[#0062C4] hover:shadow-md"
+              className="inline-flex items-center justify-center rounded-full bg-[#0062C4] px-8 py-4 text-[15px] font-bold tracking-[.02em] text-white transition-all hover:bg-[#0050A3] hover:shadow-md"
             >
               START A PROJECT
             </Link>
@@ -69,7 +69,7 @@ export function HeroSection() {
               href={getWhatsAppUrl("Hi Looksbay Studio! I'd like to discuss a website project.")}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-[#25D366]/40 bg-white px-7 py-4 text-[15px] font-bold text-[#128C7E] shadow-xs transition-all hover:border-[#25D366] hover:bg-[#25D366] hover:text-white"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-[#25D366]/40 bg-white px-7 py-4 text-[15px] font-bold text-[#0B665A] shadow-xs transition-all hover:border-[#25D366] hover:bg-[#0D7A6B] hover:text-white"
             >
               <MessageCircle size={18} />
               <span>WhatsApp Us</span>
