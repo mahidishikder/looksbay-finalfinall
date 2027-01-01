@@ -48,6 +48,7 @@ import {
 } from "lucide-react";
 import { allTemplates as defaultTemplates } from "@/app/shared/data/templates-data";
 import { blogPosts as defaultBlogPosts, type BlogPost } from "@/app/shared/data/blog-posts";
+import AnalyticsDashboard from "./components/analytics-dashboard";
 
 interface Subscriber {
   id: string;
@@ -150,7 +151,7 @@ export default function AdminDashboardPage() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [pin, setPin] = useState("");
   const [pinError, setPinError] = useState("");
-  const [activeTab, setActiveTab] = useState<TabKey>("inquiries");
+  const [activeTab, setActiveTab] = useState<TabKey>("traffic");
 
   // Core Data States
   const [inquiries, setInquiries] = useState<Inquiry[]>([]);
@@ -879,98 +880,104 @@ export default function AdminDashboardPage() {
     );
   });
 
-  // 1. PIN LOCK SCREEN (Minimalist Crisp White)
+  // 1. PIN LOCK SCREEN (Clean Apple-Grade White)
   if (!isAuthenticated) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#F9FAFB] text-zinc-900 px-4 font-sans">
-        <div className="w-full max-w-[340px] rounded-2xl border border-zinc-200/80 bg-white p-7 shadow-xs">
-          <div className="text-center mb-6">
-            <div className="size-9 rounded-lg bg-zinc-900 text-white font-bold text-xs flex items-center justify-center mx-auto mb-2.5 shadow-xs">
+      <div className="min-h-screen flex items-center justify-center bg-[#F5F5F7] text-[#1D1D1F] px-4 font-sans">
+        <div className="w-full max-w-[380px] rounded-[24px] border border-black/[0.08] bg-white p-9 shadow-[0_24px_60px_rgba(0,0,0,0.08)]">
+          <div className="text-center mb-7">
+            <div className="size-12 rounded-2xl bg-[#1D1D1F] text-white font-bold text-sm flex items-center justify-center mx-auto mb-3.5 shadow-sm">
               LB
             </div>
-            <h1 className="text-sm font-semibold text-zinc-900 tracking-tight mb-0.5">
-              Looksbay Studio Suite
+            <h1 className="text-[20px] font-bold text-[#1D1D1F] tracking-tight mb-1">
+              Looksbay Admin Suite
             </h1>
-            <p className="text-[11px] text-zinc-400">Enter studio passcode to unlock</p>
+            <p className="text-[13px] text-[#6E6E73]">Enter your studio passcode to continue</p>
           </div>
 
           {pinError && (
-            <div className="mb-3.5 rounded-lg bg-rose-50 p-2 text-[11px] text-rose-600 font-medium text-center border border-rose-100">
+            <div className="mb-4 rounded-xl bg-rose-50 px-3.5 py-2.5 text-[12px] text-rose-600 font-semibold text-center border border-rose-200/70">
               {pinError}
             </div>
           )}
 
-          <form onSubmit={handlePinSubmit} className="space-y-3">
+          <form onSubmit={handlePinSubmit} className="space-y-3.5">
             <input
               type="password"
               required
-              placeholder="••••••••"
+              placeholder="Enter passcode"
               value={pin}
               onChange={(e) => setPin(e.target.value)}
               autoFocus
-              className="w-full rounded-lg border border-zinc-200 bg-zinc-50/50 py-2 px-3 text-center text-sm font-medium tracking-widest text-zinc-900 focus:border-zinc-900 focus:bg-white focus:outline-none transition"
+              className="w-full rounded-xl border border-black/[0.12] bg-[#F5F5F7] py-3 px-4 text-center text-[15px] font-semibold tracking-widest text-[#1D1D1F] placeholder:tracking-normal placeholder:font-normal placeholder:text-[#86868B] focus:border-[#0077ED] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#0077ED]/10 transition"
             />
 
             <button
               type="submit"
-              className="w-full rounded-lg bg-zinc-900 py-2 text-xs font-medium text-white transition hover:bg-black shadow-xs"
+              className="w-full rounded-xl bg-[#0077ED] py-3 text-[14px] font-semibold text-white transition hover:bg-[#0062C4] active:scale-[0.99] shadow-sm"
             >
-              Sign In
+              Unlock Dashboard
             </button>
           </form>
 
-          <p className="mt-4 text-center text-[10px] text-zinc-400">
-            Default passcode: <code className="font-mono text-zinc-600">admin123</code>
+          <p className="mt-5 text-center text-[11px] text-[#86868B]">
+            Default passcode: <code className="font-mono text-[#1D1D1F] bg-[#F5F5F7] px-1.5 py-0.5 rounded">admin123</code>
           </p>
         </div>
       </div>
     );
   }
 
-  // 2. MAIN EXECUTIVE SUITE (Ultra-Clean, High-Density, Smart & Professional)
+  // 2. MAIN EXECUTIVE SUITE (Clean, Smooth, Modern SaaS)
   return (
-    <div className="min-h-screen bg-[#F9FAFB] text-zinc-900 flex font-sans antialiased selection:bg-zinc-900 selection:text-white">
+    <div className="min-h-screen bg-[#F5F5F7] text-[#1D1D1F] flex font-sans antialiased selection:bg-[#cce4ff] selection:text-[#1D1D1F]">
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-lg bg-zinc-900 text-white px-3.5 py-2 text-xs font-medium shadow-md animate-fade-in border border-zinc-800">
-          <CheckCircle2 size={13} className="text-emerald-400" />
+        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2 rounded-full bg-[#1D1D1F] text-white px-4 py-2.5 text-[13px] font-medium shadow-xl animate-fade-in">
+          <CheckCircle2 size={15} className="text-emerald-400" />
           <span>{toastMessage}</span>
         </div>
       )}
 
-      {/* Sleek Fixed Sidebar (224px) */}
-      <aside className="w-56 shrink-0 border-r border-zinc-200/80 bg-white flex flex-col justify-between hidden md:flex sticky top-0 h-screen select-none z-20">
-        <div>
+      {/* Sleek Fixed Sidebar (256px) */}
+      <aside className="w-64 shrink-0 border-r border-black/[0.06] bg-white flex flex-col justify-between hidden md:flex sticky top-0 h-screen select-none z-20">
+        <div className="overflow-y-auto">
           {/* Logo & Status */}
-          <div className="h-13 px-4 flex items-center justify-between border-b border-zinc-150">
-            <div className="flex items-center gap-2.5">
-              <div className="size-6 rounded-md bg-zinc-900 text-white font-bold text-[11px] flex items-center justify-center">
+          <div className="h-16 px-5 flex items-center justify-between border-b border-black/[0.06]">
+            <div className="flex items-center gap-3">
+              <div className="size-8 rounded-xl bg-[#1D1D1F] text-white font-bold text-[12px] flex items-center justify-center shadow-xs">
                 LB
               </div>
               <div className="leading-tight">
-                <span className="text-xs font-semibold text-zinc-900 tracking-tight block">
+                <span className="text-[14px] font-bold text-[#1D1D1F] tracking-tight block">
                   {siteSettings.studioName || "Looksbay"}
                 </span>
-                <span className="text-[10px] text-zinc-400 font-medium block">
-                  Studio Admin
+                <span className="text-[11px] text-[#86868B] font-medium block">
+                  Agency Admin
                 </span>
               </div>
             </div>
             <span
-              className="size-2 rounded-full bg-emerald-500"
+              className="size-2 rounded-full bg-emerald-500 ring-4 ring-emerald-500/15"
               title="System Active"
             />
           </div>
 
           {/* Navigation Links */}
-          <div className="p-2.5 space-y-4">
-            {/* WORKFLOW */}
+          <div className="p-3.5 space-y-6">
+            {/* OVERVIEW & WORKFLOW */}
             <div>
-              <span className="text-[10px] font-semibold uppercase tracking-wider text-zinc-400 px-2 mb-1 block">
-                Workflow
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-[#86868B] px-3 mb-2 block">
+                Overview &amp; Inbox
               </span>
-              <div className="space-y-0.5">
+              <div className="space-y-1">
                 {[
+                  {
+                    id: "traffic",
+                    label: "Growth & Analytics",
+                    icon: BarChart3,
+                    badge: analytics?.todayVisitors || null,
+                  },
                   {
                     id: "inquiries",
                     label: "Client Inquiries",
@@ -986,12 +993,6 @@ export default function AdminDashboardPage() {
                       (chatSessions.length > 0 ? `${chatSessions.length}` : null),
                   },
                   {
-                    id: "traffic",
-                    label: "Live Traffic",
-                    icon: BarChart3,
-                    badge: analytics?.todayVisitors || null,
-                  },
-                  {
                     id: "leads",
                     label: "Subscribers",
                     icon: Users,
@@ -1005,21 +1006,27 @@ export default function AdminDashboardPage() {
                       setActiveTab(id as TabKey);
                       setSearchQuery("");
                     }}
-                    className={`flex w-full items-center justify-between rounded-md px-2.5 py-1.5 text-xs transition-colors ${
+                    className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-[13px] transition-all ${
                       activeTab === id
-                        ? "bg-zinc-100 text-zinc-900 font-semibold"
-                        : "text-zinc-600 hover:text-zinc-900 hover:bg-zinc-50 font-medium"
+                        ? "bg-[#0077ED]/10 text-[#0077ED] font-semibold"
+                        : "text-[#515154] hover:text-[#1D1D1F] hover:bg-[#F5F5F7] font-medium"
                     }`}
                   >
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-2.5">
                       <Icon
-                        size={13}
-                        className={activeTab === id ? "text-zinc-900" : "text-zinc-400"}
+                        size={16}
+                        className={activeTab === id ? "text-[#0077ED]" : "text-[#86868B]"}
                       />
                       <span>{label}</span>
                     </div>
                     {badge !== null && (
-                      <span className="text-[10px] font-semibold bg-zinc-100 text-zinc-700 px-1.5 py-0.2 rounded">
+                      <span
+                        className={`text-[11px] font-semibold px-2 py-0.5 rounded-full tabular-nums ${
+                          activeTab === id
+                            ? "bg-[#0077ED] text-white"
+                            : "bg-[#F5F5F7] text-[#515154]"
+                        }`}
+                      >
                         {badge}
                       </span>
                     )}
@@ -1030,10 +1037,10 @@ export default function AdminDashboardPage() {
 
             {/* CONTENT & STORE */}
             <div>
-              <span className="text-[10px] font-semibold uppercase tracking-wider text-zinc-400 px-2 mb-1 block">
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-[#86868B] px-3 mb-2 block">
                 Content &amp; Store
               </span>
-              <div className="space-y-0.5">
+              <div className="space-y-1">
                 {[
                   {
                     id: "portfolio",
@@ -1061,21 +1068,21 @@ export default function AdminDashboardPage() {
                       setActiveTab(id as TabKey);
                       setSearchQuery("");
                     }}
-                    className={`flex w-full items-center justify-between rounded-md px-2.5 py-1.5 text-xs transition-colors ${
+                    className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-[13px] transition-all ${
                       activeTab === id
-                        ? "bg-zinc-100 text-zinc-900 font-semibold"
-                        : "text-zinc-600 hover:text-zinc-900 hover:bg-zinc-50 font-medium"
+                        ? "bg-[#0077ED]/10 text-[#0077ED] font-semibold"
+                        : "text-[#515154] hover:text-[#1D1D1F] hover:bg-[#F5F5F7] font-medium"
                     }`}
                   >
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-2.5">
                       <Icon
-                        size={13}
-                        className={activeTab === id ? "text-zinc-900" : "text-zinc-400"}
+                        size={16}
+                        className={activeTab === id ? "text-[#0077ED]" : "text-[#86868B]"}
                       />
                       <span>{label}</span>
                     </div>
                     {badge !== null && (
-                      <span className="text-[10px] font-medium text-zinc-400">
+                      <span className="text-[11px] font-medium text-[#86868B] tabular-nums">
                         {badge}
                       </span>
                     )}
@@ -1086,22 +1093,20 @@ export default function AdminDashboardPage() {
 
             {/* MASTER CONTROL */}
             <div>
-              <span className="text-[10px] font-semibold uppercase tracking-wider text-zinc-400 px-2 mb-1 block">
-                Master Control
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-[#86868B] px-3 mb-2 block">
+                Settings
               </span>
-              <div className="space-y-0.5">
+              <div className="space-y-1">
                 {[
                   {
                     id: "site-control",
                     label: "Website Control",
                     icon: Globe,
-                    badge: null,
                   },
                   {
                     id: "security",
                     label: "Passcode & Access",
                     icon: Settings,
-                    badge: null,
                   },
                 ].map(({ id, label, icon: Icon }) => (
                   <button
@@ -1111,16 +1116,16 @@ export default function AdminDashboardPage() {
                       setActiveTab(id as TabKey);
                       setSearchQuery("");
                     }}
-                    className={`flex w-full items-center justify-between rounded-md px-2.5 py-1.5 text-xs transition-colors ${
+                    className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-[13px] transition-all ${
                       activeTab === id
-                        ? "bg-zinc-900 text-white font-semibold"
-                        : "text-zinc-600 hover:text-zinc-900 hover:bg-zinc-50 font-medium"
+                        ? "bg-[#1D1D1F] text-white font-semibold"
+                        : "text-[#515154] hover:text-[#1D1D1F] hover:bg-[#F5F5F7] font-medium"
                     }`}
                   >
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-2.5">
                       <Icon
-                        size={13}
-                        className={activeTab === id ? "text-white" : "text-zinc-400"}
+                        size={16}
+                        className={activeTab === id ? "text-white" : "text-[#86868B]"}
                       />
                       <span>{label}</span>
                     </div>
@@ -1132,62 +1137,65 @@ export default function AdminDashboardPage() {
         </div>
 
         {/* Sidebar Footer */}
-        <div className="p-2.5 border-t border-zinc-150 space-y-1">
+        <div className="p-3.5 border-t border-black/[0.06] space-y-1">
           <Link
             href="/"
             target="_blank"
-            className="flex w-full items-center justify-between rounded-md px-2 py-1.5 text-xs text-zinc-600 hover:text-zinc-900 hover:bg-zinc-50 transition"
+            className="flex w-full items-center justify-between rounded-xl px-3 py-2 text-[13px] font-medium text-[#515154] hover:text-[#1D1D1F] hover:bg-[#F5F5F7] transition"
           >
-            <div className="flex items-center gap-2">
-              <ExternalLink size={12} className="text-zinc-400" />
+            <div className="flex items-center gap-2.5">
+              <ExternalLink size={15} className="text-[#86868B]" />
               <span>Public Website</span>
             </div>
-            <ArrowUpRight size={11} className="text-zinc-400" />
+            <ArrowUpRight size={13} className="text-[#86868B]" />
           </Link>
 
           <button
             type="button"
             onClick={handleLogout}
-            className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-xs text-zinc-500 hover:text-rose-600 hover:bg-rose-50/50 transition"
+            className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-[13px] font-medium text-[#6E6E73] hover:text-rose-600 hover:bg-rose-50 transition"
           >
-            <LogOut size={12} />
+            <LogOut size={15} />
             <span>Sign Out</span>
           </button>
         </div>
       </aside>
 
       {/* Main Content Area */}
-      <div className="flex-1 flex flex-col min-w-0 overflow-y-auto">
+      <div className="flex-1 flex flex-col min-w-0">
         {/* Top Minimal Navigation Bar */}
-        <header className="h-13 bg-white border-b border-zinc-200/80 px-6 flex items-center justify-between sticky top-0 z-10 select-none">
-          {/* Breadcrumbs */}
-          <div className="flex items-center gap-2 text-xs">
-            <span className="font-semibold text-zinc-900">Looksbay Studio</span>
-            <span className="text-zinc-300">/</span>
-            <span className="text-zinc-500 capitalize">
-              {activeTab === "blog" ? "Blog CMS" : activeTab.replace("-", " ")}
+        <header className="h-16 bg-white/85 backdrop-blur-xl border-b border-black/[0.06] px-6 flex items-center justify-between sticky top-0 z-10 select-none">
+          <div className="flex items-center gap-2 text-[13px]">
+            <span className="font-bold text-[#1D1D1F]">Looksbay Studio</span>
+            <span className="text-black/20">/</span>
+            <span className="text-[#6E6E73] font-medium capitalize">
+              {activeTab === "traffic"
+                ? "Growth & Analytics"
+                : activeTab === "blog"
+                  ? "Blog CMS"
+                  : activeTab.replace("-", " ")}
             </span>
           </div>
 
           {/* Quick Header Actions */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2.5">
             <button
               type="button"
               onClick={fetchData}
               disabled={loading}
               title="Refresh Data"
-              className="p-1.5 rounded-md border border-zinc-200 text-zinc-500 hover:text-zinc-900 hover:bg-zinc-50 transition"
+              className="grid size-9 place-items-center rounded-xl border border-black/[0.08] bg-white text-[#515154] hover:text-[#1D1D1F] hover:bg-[#F5F5F7] transition"
             >
-              <RefreshCw size={12} className={loading ? "animate-spin" : ""} />
+              <RefreshCw size={14} className={loading ? "animate-spin" : ""} />
             </button>
 
             {activeTab === "portfolio" && (
               <button
                 type="button"
                 onClick={() => setIsAddPortfolioModalOpen(true)}
-                className="inline-flex items-center gap-1 rounded-md bg-zinc-900 px-2.5 py-1.5 text-xs font-medium text-white hover:bg-black transition shadow-xs"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#0077ED] px-3.5 py-2 text-[13px] font-semibold text-white hover:bg-[#0062C4] transition shadow-xs"
               >
-                <Plus size={12} />
+                <Plus size={14} />
                 <span>Add Project</span>
               </button>
             )}
@@ -1196,9 +1204,9 @@ export default function AdminDashboardPage() {
               <button
                 type="button"
                 onClick={() => setIsAddTemplateModalOpen(true)}
-                className="inline-flex items-center gap-1 rounded-md bg-zinc-900 px-2.5 py-1.5 text-xs font-medium text-white hover:bg-black transition shadow-xs"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#0077ED] px-3.5 py-2 text-[13px] font-semibold text-white hover:bg-[#0062C4] transition shadow-xs"
               >
-                <Plus size={12} />
+                <Plus size={14} />
                 <span>Add Template</span>
               </button>
             )}
@@ -1207,9 +1215,9 @@ export default function AdminDashboardPage() {
               <button
                 type="button"
                 onClick={() => setIsAddBlogModalOpen(true)}
-                className="inline-flex items-center gap-1 rounded-md bg-zinc-900 px-2.5 py-1.5 text-xs font-medium text-white hover:bg-black transition shadow-xs"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#0077ED] px-3.5 py-2 text-[13px] font-semibold text-white hover:bg-[#0062C4] transition shadow-xs"
               >
-                <Plus size={12} />
+                <Plus size={14} />
                 <span>Write Article</span>
               </button>
             )}
@@ -1219,9 +1227,9 @@ export default function AdminDashboardPage() {
                 type="button"
                 onClick={() => handleSaveSiteSettings()}
                 disabled={isSavingSettings}
-                className="inline-flex items-center gap-1.5 rounded-md bg-zinc-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-black transition shadow-xs"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#0077ED] px-4 py-2 text-[13px] font-semibold text-white hover:bg-[#0062C4] transition shadow-xs"
               >
-                <Save size={12} />
+                <Save size={14} />
                 <span>{isSavingSettings ? "Saving..." : "Save Changes"}</span>
               </button>
             )}
@@ -1229,15 +1237,15 @@ export default function AdminDashboardPage() {
         </header>
 
         {/* Mobile Tab Pills */}
-        <div className="md:hidden flex overflow-x-auto p-2 gap-1 bg-white border-b border-zinc-200 shrink-0">
+        <div className="md:hidden flex overflow-x-auto p-2.5 gap-1.5 bg-white border-b border-black/[0.06] shrink-0">
           {[
+            { id: "traffic", label: "Growth" },
             { id: "inquiries", label: `Inquiries (${inquiries.length})` },
-            { id: "chats", label: `Live Chat (${chatSessions.length})` },
-            { id: "site-control", label: "Website Control" },
-            { id: "blog", label: `Blog (${blogList.length})` },
+            { id: "chats", label: `Chats (${chatSessions.length})` },
             { id: "portfolio", label: `Portfolio (${portfolioProjects.length})` },
             { id: "templates", label: `Templates (${templateItems.length})` },
-            { id: "traffic", label: "Traffic" },
+            { id: "blog", label: `Blog (${blogList.length})` },
+            { id: "site-control", label: "Settings" },
             { id: "leads", label: "Subscribers" },
             { id: "security", label: "Security" },
           ].map(({ id, label }) => (
@@ -1245,8 +1253,8 @@ export default function AdminDashboardPage() {
               key={id}
               type="button"
               onClick={() => setActiveTab(id as TabKey)}
-              className={`whitespace-nowrap rounded px-2.5 py-1 text-xs font-medium transition ${
-                activeTab === id ? "bg-zinc-900 text-white" : "text-zinc-600 bg-zinc-100"
+              className={`whitespace-nowrap rounded-full px-3.5 py-1.5 text-[12px] font-semibold transition ${
+                activeTab === id ? "bg-[#1D1D1F] text-white" : "text-[#515154] bg-[#F5F5F7]"
               }`}
             >
               {label}
@@ -1255,7 +1263,7 @@ export default function AdminDashboardPage() {
         </div>
 
         {/* Dynamic Main Body */}
-        <main className="p-6 max-w-7xl w-full mx-auto space-y-5">
+        <main className="p-6 lg:p-8 max-w-[1440px] w-full mx-auto space-y-6">
           {/* ========================================================================= */}
           {/* TAB 1: CLIENT INQUIRIES */}
           {/* ========================================================================= */}
@@ -1275,7 +1283,7 @@ export default function AdminDashboardPage() {
                   <button
                     type="button"
                     onClick={copyInquiryEmails}
-                    className="inline-flex items-center gap-1 rounded-md border border-zinc-200 bg-white px-2.5 py-1.5 text-xs font-medium text-zinc-700 hover:bg-zinc-50 transition shadow-2xs"
+                    className="inline-flex items-center gap-1 rounded-md border border-zinc-200 bg-white px-2.5 py-1.5 text-xs font-medium text-zinc-700 hover:bg-zinc-50 transition shadow-xs"
                   >
                     <Copy size={11} />
                     <span>Copy Emails</span>
@@ -1284,7 +1292,7 @@ export default function AdminDashboardPage() {
                   <a
                     href="/api/contact?format=csv"
                     download
-                    className="inline-flex items-center gap-1 rounded-md border border-zinc-200 bg-white px-2.5 py-1.5 text-xs font-medium text-zinc-700 hover:bg-zinc-50 transition shadow-2xs"
+                    className="inline-flex items-center gap-1 rounded-md border border-zinc-200 bg-white px-2.5 py-1.5 text-xs font-medium text-zinc-700 hover:bg-zinc-50 transition shadow-xs"
                   >
                     <Download size={11} />
                     <span>Export CSV</span>
@@ -1293,7 +1301,7 @@ export default function AdminDashboardPage() {
               </div>
 
               {/* Slim Executive Metric Strip */}
-              <div className="grid grid-cols-2 lg:grid-cols-4 rounded-lg border border-zinc-200/80 bg-white shadow-2xs divide-y lg:divide-y-0 lg:divide-x divide-zinc-150">
+              <div className="grid grid-cols-2 lg:grid-cols-4 rounded-lg border border-zinc-200/80 bg-white shadow-xs divide-y lg:divide-y-0 lg:divide-x divide-zinc-150">
                 <div className="p-3.5">
                   <span className="text-[11px] font-medium text-zinc-400 block">Total Inquiries</span>
                   <div className="flex items-baseline gap-2 mt-0.5">
@@ -1338,7 +1346,7 @@ export default function AdminDashboardPage() {
 
               {/* Toolbar */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pt-1">
-                <div className="inline-flex rounded-md border border-zinc-200 bg-white p-0.5 shadow-2xs">
+                <div className="inline-flex rounded-md border border-zinc-200 bg-white p-0.5 shadow-xs">
                   {[
                     { id: "all", label: "All", count: inquiries.length },
                     { id: "New", label: "New", count: inquiries.filter((i) => i.status === "New").length },
@@ -1352,7 +1360,7 @@ export default function AdminDashboardPage() {
                       onClick={() => setInquiryFilterStatus(tab.id)}
                       className={`px-2.5 py-1 text-xs font-medium rounded transition ${
                         inquiryFilterStatus === tab.id
-                          ? "bg-zinc-900 text-white font-semibold shadow-2xs"
+                          ? "bg-zinc-900 text-white font-semibold shadow-xs"
                           : "text-zinc-600 hover:text-zinc-900"
                       }`}
                     >
@@ -1375,7 +1383,7 @@ export default function AdminDashboardPage() {
                     placeholder="Search name, email, project..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full rounded-md border border-zinc-200 bg-white py-1.5 pl-8 pr-3 text-xs text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-900 focus:outline-none transition shadow-2xs"
+                    className="w-full rounded-md border border-zinc-200 bg-white py-1.5 pl-8 pr-3 text-xs text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-900 focus:outline-none transition shadow-xs"
                   />
                   {searchQuery && (
                     <button
@@ -1390,7 +1398,7 @@ export default function AdminDashboardPage() {
               </div>
 
               {/* Table */}
-              <div className="rounded-lg border border-zinc-200/80 bg-white shadow-2xs overflow-hidden">
+              <div className="rounded-lg border border-zinc-200/80 bg-white shadow-xs overflow-hidden">
                 <table className="w-full text-left text-xs">
                   <thead className="bg-zinc-50/80 border-b border-zinc-200/80 text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
                     <tr>
@@ -1633,7 +1641,7 @@ export default function AdminDashboardPage() {
               {/* Main Chat Workspace (Split Pane) */}
               <div className="grid grid-cols-1 md:grid-cols-12 gap-4 h-[640px] max-h-[75vh]">
                 {/* Left Pane: Conversation List (4 Cols) */}
-                <div className="md:col-span-4 flex flex-col rounded-xl border border-zinc-200 bg-white shadow-2xs overflow-hidden">
+                <div className="md:col-span-4 flex flex-col rounded-xl border border-zinc-200 bg-white shadow-xs overflow-hidden">
                   <div className="p-3 border-b border-zinc-100 bg-zinc-50/50 flex items-center justify-between">
                     <span className="text-xs font-semibold text-zinc-800">
                       Conversations ({chatSessions.length})
@@ -1738,7 +1746,7 @@ export default function AdminDashboardPage() {
                 </div>
 
                 {/* Right Pane: Active Chat Conversation & Live Reply (8 Cols) */}
-                <div className="md:col-span-8 flex flex-col rounded-xl border border-zinc-200 bg-white shadow-2xs overflow-hidden">
+                <div className="md:col-span-8 flex flex-col rounded-xl border border-zinc-200 bg-white shadow-xs overflow-hidden">
                   {(() => {
                     const activeSession = chatSessions.find((s) => s.id === selectedChatId);
 
@@ -1856,7 +1864,7 @@ export default function AdminDashboardPage() {
                                 </span>
 
                                 <div
-                                  className={`max-w-[75%] rounded-2xl px-4 py-2.5 text-xs leading-relaxed shadow-2xs ${
+                                  className={`max-w-[75%] rounded-2xl px-4 py-2.5 text-xs leading-relaxed shadow-xs ${
                                     isDev
                                       ? "bg-zinc-900 text-white rounded-br-xs font-normal"
                                       : "bg-white text-zinc-900 border border-zinc-200/80 rounded-bl-xs"
@@ -1948,8 +1956,8 @@ export default function AdminDashboardPage() {
 
               <form onSubmit={handleSaveSiteSettings} className="space-y-5">
                 {/* 1. Live Top Announcement Banner (Concise 5-7 words, no links) */}
-                <div className="rounded-lg border border-zinc-200/80 bg-white p-4 shadow-2xs space-y-3.5">
-                  <div className="flex items-center justify-between border-b border-zinc-150 pb-2.5">
+                <div className="rounded-lg border border-zinc-200/80 bg-white p-4 shadow-xs space-y-3.5">
+                  <div className="flex items-center justify-between border-b border-zinc-200/70 pb-2.5">
                     <div className="flex items-center gap-2">
                       <Megaphone size={14} className="text-zinc-600" />
                       <h2 className="text-xs font-semibold text-zinc-900 tracking-tight mb-0">
@@ -2000,7 +2008,7 @@ export default function AdminDashboardPage() {
                       Live Header Preview
                     </span>
                     {siteSettings.announcementEnabled && siteSettings.announcementText ? (
-                      <div className="bg-[#0077ED] text-white text-[11px] py-1 px-4 rounded font-medium tracking-wide inline-block shadow-2xs">
+                      <div className="bg-[#0077ED] text-white text-[11px] py-1 px-4 rounded font-medium tracking-wide inline-block shadow-xs">
                         <span>{siteSettings.announcementText}</span>
                       </div>
                     ) : (
@@ -2010,8 +2018,8 @@ export default function AdminDashboardPage() {
                 </div>
 
                 {/* 2. Studio Identity & Core Contacts */}
-                <div className="rounded-lg border border-zinc-200/80 bg-white p-4 shadow-2xs space-y-3.5">
-                  <div className="flex items-center gap-2 border-b border-zinc-150 pb-2.5">
+                <div className="rounded-lg border border-zinc-200/80 bg-white p-4 shadow-xs space-y-3.5">
+                  <div className="flex items-center gap-2 border-b border-zinc-200/70 pb-2.5">
                     <Globe size={14} className="text-zinc-600" />
                     <h2 className="text-xs font-semibold text-zinc-900 tracking-tight mb-0">
                       Studio Identity &amp; Contact Credentials
@@ -2106,8 +2114,8 @@ export default function AdminDashboardPage() {
                 </div>
 
                 {/* 3. Hero & Homepage Controls */}
-                <div className="rounded-lg border border-zinc-200/80 bg-white p-4 shadow-2xs space-y-3.5">
-                  <div className="flex items-center gap-2 border-b border-zinc-150 pb-2.5">
+                <div className="rounded-lg border border-zinc-200/80 bg-white p-4 shadow-xs space-y-3.5">
+                  <div className="flex items-center gap-2 border-b border-zinc-200/70 pb-2.5">
                     <Sparkles size={14} className="text-zinc-600" />
                     <h2 className="text-xs font-semibold text-zinc-900 tracking-tight mb-0">
                       Homepage Hero Content
@@ -2196,8 +2204,8 @@ export default function AdminDashboardPage() {
                 </div>
 
                 {/* 4. Social Media Channels */}
-                <div className="rounded-lg border border-zinc-200/80 bg-white p-4 shadow-2xs space-y-3.5">
-                  <div className="flex items-center gap-2 border-b border-zinc-150 pb-2.5">
+                <div className="rounded-lg border border-zinc-200/80 bg-white p-4 shadow-xs space-y-3.5">
+                  <div className="flex items-center gap-2 border-b border-zinc-200/70 pb-2.5">
                     <Share2 size={14} className="text-zinc-600" />
                     <h2 className="text-xs font-semibold text-zinc-900 tracking-tight mb-0">
                       Social Media Channels
@@ -2264,8 +2272,8 @@ export default function AdminDashboardPage() {
                 </div>
 
                 {/* 5. Client Inquiry Email Notifications (Gmail Dispatcher) */}
-                <div className="rounded-lg border border-zinc-200/80 bg-white p-4 shadow-2xs space-y-3.5">
-                  <div className="flex items-center justify-between border-b border-zinc-150 pb-2.5">
+                <div className="rounded-lg border border-zinc-200/80 bg-white p-4 shadow-xs space-y-3.5">
+                  <div className="flex items-center justify-between border-b border-zinc-200/70 pb-2.5">
                     <div className="flex items-center gap-2">
                       <Mail size={14} className="text-zinc-600" />
                       <h2 className="text-xs font-semibold text-zinc-900 tracking-tight mb-0">
@@ -2363,7 +2371,7 @@ export default function AdminDashboardPage() {
                       type="button"
                       onClick={handleSendTestEmail}
                       disabled={isTestingEmail}
-                      className="inline-flex items-center gap-1 rounded-md border border-zinc-200 bg-zinc-50 px-2.5 py-1.5 text-xs font-medium text-zinc-700 hover:bg-zinc-100 transition shadow-2xs"
+                      className="inline-flex items-center gap-1 rounded-md border border-zinc-200 bg-zinc-50 px-2.5 py-1.5 text-xs font-medium text-zinc-700 hover:bg-zinc-100 transition shadow-xs"
                     >
                       <Mail size={11} className={isTestingEmail ? "animate-pulse" : ""} />
                       <span>{isTestingEmail ? "Sending Test..." : "Send Test Email to My Gmail"}</span>
@@ -2412,7 +2420,7 @@ export default function AdminDashboardPage() {
               </div>
 
               {/* Blog Table */}
-              <div className="rounded-lg border border-zinc-200/80 bg-white shadow-2xs overflow-hidden">
+              <div className="rounded-lg border border-zinc-200/80 bg-white shadow-xs overflow-hidden">
                 <table className="w-full text-left text-xs">
                   <thead className="bg-zinc-50/80 border-b border-zinc-200/80 text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
                     <tr>
@@ -2523,7 +2531,7 @@ export default function AdminDashboardPage() {
                 {filteredPortfolio.map((item, idx) => (
                   <div
                     key={idx}
-                    className="rounded-lg border border-zinc-200/80 bg-white overflow-hidden shadow-2xs group flex flex-col justify-between"
+                    className="rounded-lg border border-zinc-200/80 bg-white overflow-hidden shadow-xs group flex flex-col justify-between"
                   >
                     <div>
                       <div className="relative h-44 w-full bg-zinc-100 overflow-hidden">
@@ -2605,7 +2613,7 @@ export default function AdminDashboardPage() {
               </div>
 
               {/* Templates Table */}
-              <div className="rounded-lg border border-zinc-200/80 bg-white shadow-2xs overflow-hidden">
+              <div className="rounded-lg border border-zinc-200/80 bg-white shadow-xs overflow-hidden">
                 <table className="w-full text-left text-xs">
                   <thead className="bg-zinc-50/80 border-b border-zinc-200/80 text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
                     <tr>
@@ -2677,196 +2685,10 @@ export default function AdminDashboardPage() {
           {/* TAB 6: LIVE TRAFFIC */}
           {/* ========================================================================= */}
           {/* ========================================================================= */}
-          {/* TAB 6: REAL-TIME LIVE TRAFFIC ANALYTICS */}
+          {/* TAB 6: REAL-TIME ANALYTICS & DAY-BY-DAY GROWTH */}
           {/* ========================================================================= */}
           {activeTab === "traffic" && (
-            <div className="space-y-5 animate-fade-in">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div>
-                  <h1 className="text-sm font-semibold text-zinc-900 tracking-tight flex items-center gap-2">
-                    <span>Real-Time Traffic Analytics</span>
-                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200/60 px-2 py-0.5 text-[10px] font-semibold text-emerald-700">
-                      <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                      LIVE FEED
-                    </span>
-                  </h1>
-                  <p className="text-[11px] text-zinc-500">
-                    100% verified real visitor counts recorded directly from live browser hits (auto-refreshes every 4s).
-                  </p>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={async () => {
-                    const res = await fetch("/api/analytics/stats", { cache: "no-store" });
-                    if (res.ok) {
-                      const data = await res.json();
-                      setAnalytics(data.stats || data || null);
-                      showToast("Live analytics updated");
-                    }
-                  }}
-                  className="inline-flex items-center gap-1 rounded-md border border-zinc-200 bg-white px-2.5 py-1.5 text-xs font-medium text-zinc-700 hover:bg-zinc-50 transition shadow-2xs self-start sm:self-auto"
-                >
-                  <RefreshCw size={11} className={loading ? "animate-spin" : ""} />
-                  <span>Sync Now</span>
-                </button>
-              </div>
-
-              {/* 4 Metric Cards */}
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-                <div className="rounded-lg border border-zinc-200/80 bg-white p-3.5 shadow-2xs">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-medium text-zinc-400">Today's Visitors</span>
-                    <span className="size-2 rounded-full bg-blue-500 animate-pulse" />
-                  </div>
-                  <div className="text-2xl font-bold text-zinc-900 mt-1">
-                    {analytics?.todayVisitors || 0}
-                  </div>
-                  <span className="text-[10px] text-zinc-400">Unique devices today</span>
-                </div>
-
-                <div className="rounded-lg border border-zinc-200/80 bg-white p-3.5 shadow-2xs">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-medium text-zinc-400">Today's Pageviews</span>
-                    <span className="size-2 rounded-full bg-emerald-500" />
-                  </div>
-                  <div className="text-2xl font-bold text-zinc-900 mt-1">
-                    {analytics?.todayPageviews || 0}
-                  </div>
-                  <span className="text-[10px] text-zinc-400">Total pages loaded today</span>
-                </div>
-
-                <div className="rounded-lg border border-zinc-200/80 bg-white p-3.5 shadow-2xs">
-                  <span className="text-[11px] font-medium text-zinc-400 block">All-Time Visitors</span>
-                  <div className="text-2xl font-bold text-zinc-900 mt-1">
-                    {analytics?.totalVisitors || 0}
-                  </div>
-                  <span className="text-[10px] text-zinc-400">Verified unique visitors</span>
-                </div>
-
-                <div className="rounded-lg border border-zinc-200/80 bg-white p-3.5 shadow-2xs">
-                  <span className="text-[11px] font-medium text-zinc-400 block">All-Time Pageviews</span>
-                  <div className="text-2xl font-bold text-zinc-900 mt-1">
-                    {analytics?.totalPageviews || 0}
-                  </div>
-                  <span className="text-[10px] text-zinc-400">Total impressions served</span>
-                </div>
-              </div>
-
-              {/* 7-Day Trend Chart */}
-              {analytics?.dailyTrend && analytics.dailyTrend.length > 0 && (
-                <div className="rounded-lg border border-zinc-200/80 bg-white p-4 shadow-2xs space-y-3">
-                  <div className="flex items-center justify-between border-b border-zinc-150 pb-2">
-                    <h3 className="text-xs font-semibold text-zinc-900">7-Day Visitor Trend</h3>
-                    <span className="text-[10px] font-medium text-zinc-400">Past 7 days history</span>
-                  </div>
-
-                  <div className="grid grid-cols-7 gap-2 pt-2 items-end h-32">
-                    {analytics.dailyTrend.map((day, idx) => {
-                      const maxVisitors = Math.max(...(analytics.dailyTrend?.map((d) => d.visitors) || [1]), 1);
-                      const heightPercent = Math.max(Math.round((day.visitors / maxVisitors) * 100), 8);
-                      const isToday = idx === (analytics.dailyTrend?.length || 0) - 1;
-
-                      return (
-                        <div key={idx} className="flex flex-col items-center gap-1.5 h-full justify-end group">
-                          <span className="text-[10px] font-bold text-zinc-800 opacity-0 group-hover:opacity-100 transition">
-                            {day.visitors}
-                          </span>
-                          <div
-                            style={{ height: `${heightPercent}%` }}
-                            className={`w-full max-w-[32px] rounded-t transition-all duration-300 ${
-                              isToday ? "bg-zinc-900" : "bg-zinc-200 group-hover:bg-zinc-400"
-                            }`}
-                            title={`${day.date}: ${day.visitors} visitors, ${day.pageviews} views`}
-                          />
-                          <span className={`text-[10px] font-medium ${isToday ? "text-zinc-900 font-bold" : "text-zinc-400"}`}>
-                            {day.day}
-                          </span>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-              )}
-
-              {/* 2-Column Split: Top Pages + Real-Time Live Activity Stream */}
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                {/* Top Visited Pages */}
-                <div className="rounded-lg border border-zinc-200/80 bg-white shadow-2xs overflow-hidden">
-                  <div className="p-3 border-b border-zinc-150 flex items-center justify-between">
-                    <h3 className="text-xs font-semibold text-zinc-900">Top Visited Pages</h3>
-                    <span className="text-[10px] text-zinc-400">By hit volume</span>
-                  </div>
-                  <table className="w-full text-left text-xs">
-                    <thead className="bg-zinc-50/80 text-[10px] font-semibold uppercase text-zinc-500">
-                      <tr>
-                        <th className="py-2 px-4">Page Path</th>
-                        <th className="py-2 px-4 text-right">Views</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-zinc-100">
-                      {analytics?.topPages && analytics.topPages.length > 0 ? (
-                        analytics.topPages.map((p, idx) => (
-                          <tr key={idx} className="hover:bg-zinc-50/50">
-                            <td className="py-2 px-4 font-mono text-[11px] text-zinc-800">{p.path}</td>
-                            <td className="py-2 px-4 text-right font-semibold text-zinc-900">{p.views}</td>
-                          </tr>
-                        ))
-                      ) : (
-                        <tr>
-                          <td colSpan={2} className="py-4 text-center text-zinc-400">
-                            No page tracking data recorded yet
-                          </td>
-                        </tr>
-                      )}
-                    </tbody>
-                  </table>
-                </div>
-
-                {/* Real-Time Live Activity Stream */}
-                <div className="rounded-lg border border-zinc-200/80 bg-white shadow-2xs overflow-hidden flex flex-col justify-between">
-                  <div>
-                    <div className="p-3 border-b border-zinc-150 flex items-center justify-between">
-                      <div className="flex items-center gap-1.5">
-                        <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
-                        <h3 className="text-xs font-semibold text-zinc-900">Live Activity Stream</h3>
-                      </div>
-                      <span className="text-[10px] text-zinc-400 font-mono">Real-time log</span>
-                    </div>
-
-                    <div className="divide-y divide-zinc-100 max-h-80 overflow-y-auto">
-                      {analytics?.recentVisits && analytics.recentVisits.length > 0 ? (
-                        analytics.recentVisits.map((visit, idx) => {
-                          const dateObj = new Date(visit.timestamp);
-                          const timeStr = dateObj.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-
-                          return (
-                            <div key={idx} className="p-2.5 px-4 flex items-center justify-between text-xs hover:bg-zinc-50/50 transition">
-                              <div className="flex items-center gap-2">
-                                <span className="size-1.5 rounded-full bg-zinc-400" />
-                                <span className="font-mono text-[11px] font-semibold text-zinc-900">
-                                  {visit.path}
-                                </span>
-                                <span className="text-[10px] text-zinc-400">
-                                  via {!visit.referrer || visit.referrer === "Direct" ? "Direct" : visit.referrer.replace(/https?:\/\/(www\.)?/, "").slice(0, 20)}
-                                </span>
-                              </div>
-                              <span className="text-[10px] text-zinc-400 font-mono">
-                                {timeStr}
-                              </span>
-                            </div>
-                          );
-                        })
-                      ) : (
-                        <div className="p-8 text-center text-zinc-400 text-xs">
-                          Waiting for live visitor hits...
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+            <AnalyticsDashboard onNavigateTab={(tab) => setActiveTab(tab)} />
           )}
 
           {/* ========================================================================= */}
@@ -2895,14 +2717,14 @@ export default function AdminDashboardPage() {
                     navigator.clipboard.writeText(emails);
                     showToast("Subscriber emails copied");
                   }}
-                  className="inline-flex items-center gap-1 rounded-md border border-zinc-200 bg-white px-2.5 py-1.5 text-xs font-medium text-zinc-700 hover:bg-zinc-50 transition shadow-2xs"
+                  className="inline-flex items-center gap-1 rounded-md border border-zinc-200 bg-white px-2.5 py-1.5 text-xs font-medium text-zinc-700 hover:bg-zinc-50 transition shadow-xs"
                 >
                   <Copy size={11} />
                   <span>Copy All Emails</span>
                 </button>
               </div>
 
-              <div className="rounded-lg border border-zinc-200/80 bg-white shadow-2xs overflow-hidden">
+              <div className="rounded-lg border border-zinc-200/80 bg-white shadow-xs overflow-hidden">
                 <table className="w-full text-left text-xs">
                   <thead className="bg-zinc-50/80 border-b border-zinc-200/80 text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
                     <tr>
@@ -2949,7 +2771,7 @@ export default function AdminDashboardPage() {
                 </p>
               </div>
 
-              <div className="rounded-lg border border-zinc-200/80 bg-white p-4 shadow-2xs">
+              <div className="rounded-lg border border-zinc-200/80 bg-white p-4 shadow-xs">
                 <form onSubmit={handleUpdatePin} className="space-y-3">
                   <div>
                     <label className="block text-[11px] font-medium text-zinc-600 mb-1">
@@ -2998,7 +2820,7 @@ export default function AdminDashboardPage() {
       {selectedInquiry && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4 animate-fade-in">
           <div className="w-full max-w-lg rounded-xl border border-zinc-200 bg-white p-5 shadow-xl space-y-4">
-            <div className="flex items-start justify-between border-b border-zinc-150 pb-3">
+            <div className="flex items-start justify-between border-b border-zinc-200/70 pb-3">
               <div>
                 <span className="text-[10px] font-semibold uppercase tracking-wider text-zinc-400">
                   Client Brief #{selectedInquiry.id.slice(-6)}
@@ -3055,7 +2877,7 @@ export default function AdminDashboardPage() {
               </div>
             </div>
 
-            <div className="flex items-center justify-between pt-2 border-t border-zinc-150">
+            <div className="flex items-center justify-between pt-2 border-t border-zinc-200/70">
               <div className="flex items-center gap-2">
                 <span className="text-[11px] text-zinc-500 font-medium">Status:</span>
                 <select
@@ -3108,7 +2930,7 @@ export default function AdminDashboardPage() {
       {isAddBlogModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4 animate-fade-in">
           <div className="w-full max-w-lg rounded-xl border border-zinc-200 bg-white p-5 shadow-xl space-y-3.5 max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between border-b border-zinc-150 pb-2.5">
+            <div className="flex items-center justify-between border-b border-zinc-200/70 pb-2.5">
               <h2 className="text-xs font-bold text-zinc-900 uppercase tracking-wider">
                 Write &amp; Publish Blog Article
               </h2>
@@ -3232,7 +3054,7 @@ export default function AdminDashboardPage() {
                 />
               </div>
 
-              <div className="flex justify-end gap-2 pt-2 border-t border-zinc-150">
+              <div className="flex justify-end gap-2 pt-2 border-t border-zinc-200/70">
                 <button
                   type="button"
                   onClick={() => setIsAddBlogModalOpen(false)}
@@ -3258,7 +3080,7 @@ export default function AdminDashboardPage() {
       {isAddPortfolioModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4 animate-fade-in">
           <div className="w-full max-w-md rounded-xl border border-zinc-200 bg-white p-5 shadow-xl space-y-3.5">
-            <div className="flex items-center justify-between border-b border-zinc-150 pb-2.5">
+            <div className="flex items-center justify-between border-b border-zinc-200/70 pb-2.5">
               <h2 className="text-xs font-bold text-zinc-900 uppercase tracking-wider">
                 Add Showcase Project
               </h2>
@@ -3375,7 +3197,7 @@ export default function AdminDashboardPage() {
       {isAddTemplateModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4 animate-fade-in">
           <div className="w-full max-w-md rounded-xl border border-zinc-200 bg-white p-5 shadow-xl space-y-3.5">
-            <div className="flex items-center justify-between border-b border-zinc-150 pb-2.5">
+            <div className="flex items-center justify-between border-b border-zinc-200/70 pb-2.5">
               <h2 className="text-xs font-bold text-zinc-900 uppercase tracking-wider">
                 Add Template to Store
               </h2>

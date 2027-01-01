@@ -38,7 +38,7 @@ export const allTemplates: TemplateData[] = [
     customizationPrice: "580.00",
     categories: ["Designer", "Creative", "Photography", "Social Media"],
     image:
-      "https://images.squarespace-cdn.com/content/v1/5e4becf684e6d079db61533d/744cada9-9614-4053-b913-94168433649a/social-motion-squarespace-template-cover.jpg?format=750w",
+      "https://images.squarespace-cdn.com/content/v1/5e4becf684e6d079db61533d/928774f4-b66c-4833-9a06-5c2bcc2726a6/vivienne-squarespace-template-cover.jpg?format=1000w",
     alt: "Robins Squarespace website template demo",
     demoUrl: "https://robins-template.squarespace.com",
     accentColor: "#E0F2FE",
@@ -117,7 +117,7 @@ export const allTemplates: TemplateData[] = [
     customizationPrice: "580.00",
     categories: ["Designer", "Photography", "Startup", "Coaching"],
     image:
-      "https://images.squarespace-cdn.com/content/v1/5e4becf684e6d079db61533d/744cada9-9614-4053-b913-94168433649a/social-motion-squarespace-template-cover.jpg?format=750w",
+      "https://images.squarespace-cdn.com/content/v1/5e4becf684e6d079db61533d/efd626fb-6145-4420-915b-81b7633b5070/perfectionist-squarespace-template.png?format=1000w",
     alt: "Perfectionist Squarespace website template demo",
     demoUrl: "https://perfectionist-template.squarespace.com",
     accentColor: "#FEF08A",
@@ -177,7 +177,7 @@ export const allTemplates: TemplateData[] = [
     customizationPrice: "580.00",
     categories: ["Sales Pages", "Startup", "Finance", "Course Creator"],
     image:
-      "https://images.squarespace-cdn.com/content/v1/5e4becf684e6d079db61533d/744cada9-9614-4053-b913-94168433649a/social-motion-squarespace-template-cover.jpg?format=750w",
+      "https://images.squarespace-cdn.com/content/v1/5e4becf684e6d079db61533d/fd0aff35-a3ae-40de-9979-d61848e5b68f/launchday-squarespace-template.png?format=1000w",
     alt: "Launchday Squarespace website template demo",
     demoUrl: "https://launchday-template.squarespace.com",
     accentColor: "#FCE7F3",
@@ -226,7 +226,7 @@ export const allTemplates: TemplateData[] = [
     customizationPrice: "580.00",
     categories: ["Blogging", "Interior Design", "Wedding", "Course Creator"],
     image:
-      "https://images.squarespace-cdn.com/content/v1/5e4becf684e6d079db61533d/744cada9-9614-4053-b913-94168433649a/social-motion-squarespace-template-cover.jpg?format=750w",
+      "https://images.squarespace-cdn.com/content/v1/5e4becf684e6d079db61533d/20b9bad3-232d-4276-9946-2d208e02c3e0/stories-squarespace-template.png?format=1000w",
     alt: "Stories Squarespace website template demo",
     demoUrl: "https://stories-template.squarespace.com",
     accentColor: "#EDE9FE",
@@ -270,7 +270,7 @@ export const allTemplates: TemplateData[] = [
     customizationPrice: "580.00",
     categories: ["Wellness", "Therapist", "Coaching", "Non-profit"],
     image:
-      "https://images.squarespace-cdn.com/content/v1/5e4becf684e6d079db61533d/744cada9-9614-4053-b913-94168433649a/social-motion-squarespace-template-cover.jpg?format=750w",
+      "https://images.squarespace-cdn.com/content/v1/5e4becf684e6d079db61533d/c856ab54-ce43-402d-ba25-383e0d7e685a/good-vibes-squarespace-template.png?format=1000w",
     alt: "Good Vibes Squarespace website template demo",
     demoUrl: "https://goodvibes-template.squarespace.com",
     accentColor: "#DCFCE7",
@@ -314,7 +314,7 @@ export const allTemplates: TemplateData[] = [
     customizationPrice: "580.00",
     categories: ["Social Media", "E-Commerce", "Photography", "Designer"],
     image:
-      "https://images.squarespace-cdn.com/content/v1/5e4becf684e6d079db61533d/744cada9-9614-4053-b913-94168433649a/social-motion-squarespace-template-cover.jpg?format=750w",
+      "https://images.squarespace-cdn.com/content/v1/5e4becf684e6d079db61533d/744cada9-9614-4053-b913-94168433649a/social-motion-squarespace-template-cover.jpg?format=1000w",
     alt: "Social Motion Squarespace website template demo",
     demoUrl: "https://socialmotion-template.squarespace.com",
     accentColor: "#FFEDD5",
@@ -358,7 +358,7 @@ export const allTemplates: TemplateData[] = [
     customizationPrice: "580.00",
     categories: ["Lawyer", "Finance", "Consultancy", "Real Estate"],
     image:
-      "https://images.squarespace-cdn.com/content/v1/5e4becf684e6d079db61533d/744cada9-9614-4053-b913-94168433649a/social-motion-squarespace-template-cover.jpg?format=750w",
+      "https://images.squarespace-cdn.com/content/v1/5e4becf684e6d079db61533d/efd626fb-6145-4420-915b-81b7633b5070/perfectionist-squarespace-template.png?format=1000w",
     alt: "Vanguard Squarespace website template demo",
     demoUrl: "https://vanguard-template.squarespace.com",
     accentColor: "#E0F2FE",
@@ -402,7 +402,7 @@ export const allTemplates: TemplateData[] = [
     customizationPrice: "580.00",
     categories: ["Real Estate", "Interior Design", "Lawyer", "Consultancy"],
     image:
-      "https://images.squarespace-cdn.com/content/v1/5e4becf684e6d079db61533d/744cada9-9614-4053-b913-94168433649a/social-motion-squarespace-template-cover.jpg?format=750w",
+      "https://images.squarespace-cdn.com/content/v1/5e4becf684e6d079db61533d/20b9bad3-232d-4276-9946-2d208e02c3e0/stories-squarespace-template.png?format=1000w",
     alt: "Haven Squarespace website template demo",
     demoUrl: "https://haven-template.squarespace.com",
     accentColor: "#FEF08A",
@@ -446,7 +446,7 @@ export const allTemplates: TemplateData[] = [
     customizationPrice: "580.00",
     categories: ["Non-profit", "Consultancy", "Wellness", "Therapist"],
     image:
-      "https://images.squarespace-cdn.com/content/v1/5e4becf684e6d079db61533d/744cada9-9614-4053-b913-94168433649a/social-motion-squarespace-template-cover.jpg?format=750w",
+      "https://images.squarespace-cdn.com/content/v1/5e4becf684e6d079db61533d/c856ab54-ce43-402d-ba25-383e0d7e685a/good-vibes-squarespace-template.png?format=1000w",
     alt: "Common Ground Squarespace website template demo",
     demoUrl: "https://commonground-template.squarespace.com",
     accentColor: "#FCE7F3",

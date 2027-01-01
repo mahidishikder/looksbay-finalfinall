@@ -4,17 +4,20 @@ import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Facebook, Instagram, Linkedin, ChevronDown, ArrowRight } from "lucide-react";
+import { Facebook, Instagram, Linkedin, ChevronDown, MessageCircle, Mail } from "lucide-react";
 import { MobileNavigation } from "./mobile-navigation";
 import { HeaderAuth } from "./header-auth";
 import { menuCards } from "../data/menu-cards";
+import { STUDIO_CONTACT, getWhatsAppUrl, getEmailUrl } from "../data/studio-config";
 
 function SocialLinks({ className = "" }: { className?: string }) {
   return (
     <div className={`flex items-center gap-2 ${className}`} aria-label="Social media">
-      <a href="https://www.instagram.com/" target="_blank" rel="noreferrer" aria-label="Instagram" className="grid size-9 place-items-center rounded-full text-muted transition-colors hover:bg-[#eef5ff] hover:text-blue"><Instagram size={20} /></a>
-      <a href="https://www.facebook.com/" target="_blank" rel="noreferrer" aria-label="Facebook" className="grid size-9 place-items-center rounded-full text-muted transition-colors hover:bg-[#eef5ff] hover:text-blue"><Facebook size={20} /></a>
-      <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer" aria-label="LinkedIn" className="grid size-9 place-items-center rounded-full text-muted transition-colors hover:bg-[#eef5ff] hover:text-blue"><Linkedin size={20} /></a>
+      <a href={STUDIO_CONTACT.instagramUrl} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="grid size-9 place-items-center rounded-full text-muted transition-colors hover:bg-[#eef5ff] hover:text-blue"><Instagram size={20} /></a>
+      <a href={STUDIO_CONTACT.facebookUrl} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="grid size-9 place-items-center rounded-full text-muted transition-colors hover:bg-[#eef5ff] hover:text-blue"><Facebook size={20} /></a>
+      <a href={STUDIO_CONTACT.linkedinUrl} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="grid size-9 place-items-center rounded-full text-muted transition-colors hover:bg-[#eef5ff] hover:text-blue"><Linkedin size={20} /></a>
+      <a href={getWhatsAppUrl()} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="grid size-9 place-items-center rounded-full text-muted transition-colors hover:bg-[#e8f8ee] hover:text-[#128C7E]"><MessageCircle size={20} /></a>
+      <a href={getEmailUrl("Project Inquiry — Looksbay Studio")} aria-label="Email" className="grid size-9 place-items-center rounded-full text-muted transition-colors hover:bg-[#eef5ff] hover:text-blue"><Mail size={20} /></a>
     </div>
   );
 }
@@ -53,7 +56,7 @@ export function Header() {
   }>({
     announcementEnabled: true,
     announcementBadge: "",
-    announcementText: "Now accepting bespoke website commissions for 2026.",
+    announcementText: "Web Agency for Squarespace, WordPress, Shopify, Wix & Custom Code — Now booking 2026 projects.",
   });
 
   useEffect(() => {
@@ -66,7 +69,7 @@ export function Header() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-20 border-b border-black/[0.08] bg-white/95 backdrop-blur-xl">
+    <header id="site-header" className="sticky top-0 z-20 border-b border-black/[0.08] bg-white/95 backdrop-blur-xl">
       {siteSettings.announcementEnabled && siteSettings.announcementText && (
         <div className="min-h-6 flex items-center justify-center bg-[#0077ED] px-4 py-1 text-center text-[11px] font-medium text-white tracking-wide select-none">
           <span>{siteSettings.announcementText}</span>
@@ -123,12 +126,12 @@ export function Header() {
                 </div>
               </div>
 
-              {/* Mega Menu Dropdown */}
+              {/* Mega Menu Dropdown (anchored cleanly below full header including announcement bar) */}
               <div
-                className={`absolute left-1/2 top-[85px] z-[22] w-[min(1480px,calc(100vw_-_40px))] -translate-x-1/2 rounded-[14px] border border-black/[0.08] bg-white p-7 shadow-[0_24px_60px_rgba(29,29,31,.14)] transition-all duration-200 group-hover/nav:visible group-hover/nav:translate-y-0 group-hover/nav:opacity-100 ${
+                className={`absolute left-1/2 top-full z-[22] w-[min(1480px,calc(100vw_-_40px))] -translate-x-1/2 rounded-[14px] border border-black/[0.08] bg-white p-7 shadow-[0_24px_60px_rgba(29,29,31,.14)] transition-all duration-200 group-hover/nav:visible group-hover/nav:translate-y-0 group-hover/nav:opacity-100 ${
                   isVisible
                     ? "visible translate-y-0 opacity-100"
-                    : "invisible translate-y-2 opacity-0"
+                    : "invisible translate-y-2 opacity-0 pointer-events-none"
                 }`}
               >
                 <svg aria-hidden="true" className="pointer-events-none absolute h-0 w-0">
@@ -177,9 +180,19 @@ export function Header() {
           </nav>
         </div>
        
-        <div className="desktop-header-only desktop-header-actions flex items-center gap-5 pl-2 tablet:hidden mobile:hidden">
+        <div className="desktop-header-only desktop-header-actions flex items-center gap-3.5 pl-2 tablet:hidden mobile:hidden">
+          <a
+            href={getWhatsAppUrl("Hi Looksbay Studio! I want to discuss a website project.")}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Chat on WhatsApp"
+            title={`WhatsApp: ${STUDIO_CONTACT.whatsappDisplay}`}
+            className="grid size-[44px] shrink-0 place-items-center rounded-full border border-[#25D366]/35 bg-[#25D366]/10 text-[#128C7E] transition-all hover:bg-[#25D366] hover:text-white"
+          >
+            <MessageCircle size={19} strokeWidth={2.2} />
+          </a>
           <HeaderAuth />
-          <Link href="/contact" className="inline-flex min-h-[52px] shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-[#0077ED] px-[22px] text-[17px] font-bold text-white transition hover:bg-[#0062C4]">Book a call</Link>
+          <Link href="/contact" className="inline-flex min-h-[48px] shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-[#0077ED] px-[22px] text-[16px] font-bold text-white transition hover:bg-[#0062C4]">Start a Project</Link>
         </div>
 
         <MobileNavigation />
@@ -196,43 +209,61 @@ export function Footer() {
           <Image src="/looksbay-logo.png" alt="Looksbay" width={1024} height={194} className="h-auto w-[180px]" />
         </Link>
         <p className="mb-0 mt-4 max-w-[560px] text-[15px] leading-7 text-muted">
-          Thoughtful Squarespace websites for people with something to say, sell, or change.
+          Full-service web agency building bespoke websites, e-commerce stores, and custom software across Squarespace, WordPress, Shopify, Wix, and modern web stacks.
         </p>
 
         <nav className="mt-7 flex flex-wrap items-center justify-center gap-x-7 gap-y-3 text-[14px] font-medium mobile:gap-x-5" aria-label="Footer navigation">
           <Link className="transition-colors hover:text-blue" href="/">Home</Link>
-          <Link className="transition-colors hover:text-blue" href="/templates">Templates</Link>
-          <Link className="transition-colors hover:text-blue" href="/services/bespoke-web-design">Services</Link>
+          <Link className="transition-colors hover:text-blue" href="/services">Services</Link>
           <Link className="transition-colors hover:text-blue" href="/portfolio">Portfolio</Link>
+          <Link className="transition-colors hover:text-blue" href="/templates">Templates</Link>
           <Link className="transition-colors hover:text-blue" href="/blog">Blog</Link>
           <Link className="transition-colors hover:text-blue" href="/contact">Contact</Link>
         </nav>
 
         <div className="mt-5 flex max-w-[900px] flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[13px] text-muted mobile:gap-x-4">
-          <Link className="transition-colors hover:text-blue" href="/services/bespoke-web-design">Bespoke web design</Link>
+          <Link className="transition-colors hover:text-blue" href="/services/bespoke-web-design">Web design &amp; CMS</Link>
+          <Link className="transition-colors hover:text-blue" href="/services/custom-developer">Custom development</Link>
           <Link className="transition-colors hover:text-blue" href="/services/technical-seo">Technical SEO</Link>
           <Link className="transition-colors hover:text-blue" href="/services/lightning-speed">Lightning speed</Link>
-          <Link className="transition-colors hover:text-blue" href="/services/dedicated-support">Dedicated support</Link>
-          <Link className="transition-colors hover:text-blue" href="/services/template-setup">Template setup</Link>
+          <Link className="transition-colors hover:text-blue" href="/services/squarespace-migrations">Platform migrations</Link>
         </div>
 
         <SocialLinks className="mt-5" />
 
-        <div className="mt-8 w-full max-w-[560px] rounded-[14px] border border-line bg-white px-7 py-6 shadow-[0_12px_35px_rgba(29,29,31,.06)] mobile:px-5 mobile:py-6">
-          <h2 className="gradient-heading mb-2 mt-0 text-[26px] font-bold leading-tight">Ready to love your website?</h2>
-          <p className="mx-auto mb-5 mt-0 max-w-[420px] text-sm leading-6 text-muted">
-            Tell us what you’re dreaming about. We’re listening.
+        <div className="mt-8 w-full max-w-[600px] rounded-[14px] border border-line bg-white px-7 py-6 shadow-[0_12px_35px_rgba(29,29,31,.06)] mobile:px-5 mobile:py-6">
+          <h2 className="gradient-heading mb-2 mt-0 text-[26px] font-bold leading-tight">Ready to build something great?</h2>
+          <p className="mx-auto mb-5 mt-0 max-w-[440px] text-sm leading-6 text-muted">
+            Message us directly on WhatsApp, send an email, or share your project details — we reply fast.
           </p>
-          <Link href="/contact" className="inline-flex min-h-11 items-center justify-center rounded-full bg-[#0077ED] px-6 font-semibold text-white transition hover:bg-[#0062C4]">
-            Start a conversation
-          </Link>
+          <div className="flex flex-wrap items-center justify-center gap-2.5">
+            <a
+              href={getWhatsAppUrl("Hi Looksbay Studio! I would like to start a project.")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 text-sm font-semibold text-white transition hover:bg-[#1FB858]"
+            >
+              <MessageCircle size={16} />
+              <span>WhatsApp Us</span>
+            </a>
+            <Link href="/contact" className="inline-flex min-h-11 items-center justify-center rounded-full bg-[#0077ED] px-6 text-sm font-semibold text-white transition hover:bg-[#0062C4]">
+              Start a project
+            </Link>
+            <a
+              href={getEmailUrl("New Project Inquiry — Looksbay Studio")}
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-black/[0.12] bg-white px-5 text-sm font-semibold text-ink transition hover:bg-paper"
+            >
+              <Mail size={15} className="text-[#0077ED]" />
+              <span>Email</span>
+            </a>
+          </div>
         </div>
 
         <div className="mt-8 flex w-full items-center justify-between border-t border-line py-4 text-[13px] text-muted mobile:flex-col mobile:gap-1.5">
           <span>© 2026 Looksbay Studio. All rights reserved.</span>
-          <a className="transition-colors hover:text-blue" href="mailto:hello@looksbay.com">hello@looksbay.com</a>
+          <a className="transition-colors hover:text-blue" href={`mailto:${STUDIO_CONTACT.email}`}>{STUDIO_CONTACT.email}</a>
           <div className="flex items-center gap-3">
-            <span>Made thoughtfully, in Squarespace.</span>
+            <span>Web Agency &amp; Software Studio.</span>
             <Link href="/admin" className="text-black/30 hover:text-[#0077ED] transition-colors" title="Admin Portal">Admin</Link>
           </div>
         </div>

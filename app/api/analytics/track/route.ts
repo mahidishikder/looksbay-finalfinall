@@ -7,13 +7,12 @@ export const revalidate = 0;
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const { path: pagePath, visitorId, referrer } = body;
+    const { path: pagePath, visitorId, referrer, device } = body;
 
     if (!pagePath) {
       return NextResponse.json({ error: "Path is required" }, { status: 400 });
     }
 
-    // Never track admin pages, internal assets, or API routes
     if (
       pagePath.startsWith("/admin") ||
       pagePath.startsWith("/api") ||
@@ -38,27 +37,28 @@ export async function POST(request: Request) {
       };
     }
 
-    // Real Pageview Increment
-    data.daily[today].pageviews += 1;
+    data.daily[today].pageviews = (data.daily[today].pageviews || 0) + 1;
 
-    // Real Unique Visitor Check
-    const cleanVid = visitorId || "v_real_" + Date.now().toString(36);
-    if (!data.daily[today].visitorIds) data.daily[today].visitorIds = [];
+    const cleanVid = String(visitorId || "v_real_" + Date.now().toString(36));
+    if (!Array.isArray(data.daily[today].visitorIds)) data.daily[today].visitorIds = [];
     if (!data.daily[today].visitorIds.includes(cleanVid)) {
       data.daily[today].visitorIds.push(cleanVid);
-      data.daily[today].visitors += 1;
+      data.daily[today].visitors = (data.daily[today].visitors || 0) + 1;
     }
 
-    // Real Page Route Count
     data.pages[pagePath] = (data.pages[pagePath] || 0) + 1;
 
-    // Real Recent Visitor Log
     data.recent.unshift({
       path: pagePath,
+      visitorId: cleanVid,
+      device: device === "Mobile" || device === "Tablet" ? device : "Desktop",
       timestamp: new Date().toISOString(),
       referrer: referrer || "Direct",
     });
-    if (data.recent.length > 50) data.recent.pop();
+
+    if (data.recent.length > 500) {
+      data.recent = data.recent.slice(0, 500);
+    }
 
     await saveAnalyticsData(data);
 
@@ -67,7 +67,7 @@ export async function POST(request: Request) {
       realTodayVisitors: data.daily[today].visitors,
       realTodayPageviews: data.daily[today].pageviews,
     });
-  } catch (error) {
+  } catch {
     return NextResponse.json({ error: "Failed to record pageview" }, { status: 500 });
   }
 }

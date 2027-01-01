@@ -3,6 +3,13 @@
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 
+function detectDevice(): "Mobile" | "Tablet" | "Desktop" {
+  const w = window.innerWidth;
+  if (w <= 640) return "Mobile";
+  if (w <= 1024) return "Tablet";
+  return "Desktop";
+}
+
 export function TrafficTracker() {
   const pathname = usePathname();
   const lastTracked = useRef<string | null>(null);
@@ -11,11 +18,9 @@ export function TrafficTracker() {
     if (typeof window === "undefined") return;
     if (pathname?.startsWith("/admin")) return;
 
-    // Avoid duplicate calls for the same path
     if (lastTracked.current === pathname) return;
     lastTracked.current = pathname;
 
-    // Get or create persistent visitor ID
     let visitorId = localStorage.getItem("looksbay_vid");
     if (!visitorId) {
       visitorId = "v_" + Math.random().toString(36).substring(2, 9) + Date.now().toString(36);
@@ -30,9 +35,10 @@ export function TrafficTracker() {
           path: pathname,
           visitorId,
           referrer: document.referrer || "Direct",
+          device: detectDevice(),
         }),
       }).catch(() => {});
-    } catch (e) {}
+    } catch {}
   }, [pathname]);
 
   return null;

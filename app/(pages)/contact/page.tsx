@@ -1,19 +1,23 @@
 import type { Metadata } from "next";
-import { Instagram, Facebook, Linkedin } from "lucide-react";
+import { Instagram, Facebook, Linkedin, MessageCircle } from "lucide-react";
 import { PageIntro } from "@/app/shared/components/site-components";
+import { STUDIO_CONTACT, getWhatsAppUrl } from "@/app/shared/data/studio-config";
 import InquiryForm from "./components/inquiry-form";
 
 const description =
-  "A custom website, a little more clarity, or just a good place to start. We’d love to hear what you have in mind.";
+  "A custom website, multi-CMS migration, software build, or a quick question. Message us on WhatsApp, email us, or send your brief below.";
 
 export const metadata: Metadata = {
-  title: "Contact — Squarespace studio",
+  title: "Contact — Looksbay Web Agency",
   description,
+  alternates: {
+    canonical: "/contact",
+  },
 };
 
 export default function ContactPage() {
   return (
-    <main className="min-h-screen bg-white">
+    <div className="min-h-screen bg-white">
       <PageIntro
         gradientTitle="Start A Conversation."
         secondaryTitle="Let’s Talk About What’s Next."
@@ -21,38 +25,50 @@ export default function ContactPage() {
       />
       <section className="w-full bg-[#FFFFFF] py-12 desktop:py-16 pb-[82px] mobile:py-8 mobile:pb-[54px]">
         <div className="mx-auto grid w-[min(1100px,calc(100%_-_48px))] grid-cols-1 gap-6 mobile:w-[calc(100%_-_36px)]">
-          <div className="grid grid-cols-2 gap-6 rounded-[16px] border border-black/[0.08] bg-[#F5F5F7] p-7 mobile:grid-cols-1 mobile:p-5 shadow-sm">
+          <div className="grid grid-cols-3 gap-6 rounded-[16px] border border-black/[0.08] bg-[#F5F5F7] p-7 tablet:grid-cols-1 mobile:grid-cols-1 mobile:p-5 shadow-sm">
             <div className="grid gap-1.5">
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#8E8E93]">A Little Note, Anytime</span>
-              <a className="text-[17px] font-semibold text-[#0077ED] transition-colors hover:text-[#0066CC]" href="mailto:hello@looksbay.com">
-                hello@looksbay.com
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#8E8E93]">Direct Email</span>
+              <a className="text-[17px] font-semibold text-[#0077ED] transition-colors hover:text-[#0066CC]" href={`mailto:${STUDIO_CONTACT.email}`}>
+                {STUDIO_CONTACT.email}
               </a>
             </div>
             <div className="grid gap-1.5">
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#8E8E93]">We’re A Remote-First Studio</span>
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#8E8E93]">Instant WhatsApp</span>
+              <a
+                className="inline-flex items-center gap-2 text-[17px] font-semibold text-[#128C7E] transition-colors hover:text-[#075E54]"
+                href={getWhatsAppUrl("Hi Looksbay Studio! I want to discuss a project.")}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <MessageCircle size={18} />
+                <span>{STUDIO_CONTACT.whatsappDisplay}</span>
+              </a>
+            </div>
+            <div className="grid gap-1.5">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#8E8E93]">We’re A Remote-First Agency</span>
               <div className="flex items-center gap-2.5 mt-0.5">
                 <a
-                  href="https://www.instagram.com/"
+                  href={STUDIO_CONTACT.instagramUrl}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   aria-label="Instagram"
                   className="grid size-9 place-items-center rounded-full bg-white border border-black/[0.08] text-[#1D1D1F] transition-all hover:bg-[#0077ED] hover:text-white hover:border-[#0077ED] shadow-sm"
                 >
                   <Instagram size={17} />
                 </a>
                 <a
-                  href="https://www.facebook.com/"
+                  href={STUDIO_CONTACT.facebookUrl}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   aria-label="Facebook"
                   className="grid size-9 place-items-center rounded-full bg-white border border-black/[0.08] text-[#1D1D1F] transition-all hover:bg-[#0077ED] hover:text-white hover:border-[#0077ED] shadow-sm"
                 >
                   <Facebook size={17} />
                 </a>
                 <a
-                  href="https://www.linkedin.com/"
+                  href={STUDIO_CONTACT.linkedinUrl}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   aria-label="LinkedIn"
                   className="grid size-9 place-items-center rounded-full bg-white border border-black/[0.08] text-[#1D1D1F] transition-all hover:bg-[#0077ED] hover:text-white hover:border-[#0077ED] shadow-sm"
                 >
@@ -64,6 +80,6 @@ export default function ContactPage() {
           <InquiryForm />
         </div>
       </section>
-    </main>
+    </div>
   );
 }

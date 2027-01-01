@@ -5,9 +5,12 @@ import { servicesDetailData } from "@/app/shared/data/services-detail";
 import { NewsletterCTA, PageIntro } from "@/app/shared/components/site-components";
 
 export const metadata: Metadata = {
-  title: "Services — Looksbay Studio | Bespoke Squarespace Design & SEO",
+  title: "Services — Looksbay Web Agency | CMS, Custom Dev & SEO",
   description:
-    "Explore Looksbay Studio's specialized Squarespace services: Bespoke Web Design, Technical SEO, Lightning Speed, Dedicated Support, and Template Setup.",
+    "Explore Looksbay Studio's web design and development services across Squarespace, WordPress, Shopify, Wix, Webflow, custom code, and technical SEO for clients in the USA, UK, Canada & worldwide.",
+  alternates: {
+    canonical: "/services",
+  },
 };
 
 export default function ServicesPage() {
@@ -86,7 +89,7 @@ export default function ServicesPage() {
       {/* Trust & Guarantee Banner */}
       <section className="border-y border-black/[0.06] bg-white py-12">
         <div className="site-container">
-          <div className="grid grid-cols-2 tablet:grid-cols-4 gap-6 text-center">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
             <div>
               <p className="text-[28px] font-black text-[#0077ED]">Circle Platinum</p>
               <p className="text-[13px] text-[#86868B] uppercase font-semibold tracking-wider mt-1">Official Squarespace Partner</p>

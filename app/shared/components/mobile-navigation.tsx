@@ -3,9 +3,10 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
-import { ArrowRight, X, User } from "lucide-react";
+import { ArrowRight, X, User, MessageCircle } from "lucide-react";
 import { menuCards } from "../data/menu-cards";
 import { useAuth } from "../context/auth-context";
+import { getWhatsAppUrl } from "../data/studio-config";
 
 const navigationLinks = [
   ["Home", "/"],
@@ -20,6 +21,7 @@ export function MobileNavigation() {
   const [isMounted, setIsMounted] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const [showServices, setShowServices] = useState(false);
+  const [topOffset, setTopOffset] = useState(62);
 
   useEffect(() => {
     setIsMounted(true);
@@ -28,11 +30,21 @@ export function MobileNavigation() {
   useEffect(() => {
     if (!isOpen) return;
 
+    const updateOffset = () => {
+      const header = document.getElementById("site-header");
+      if (header) {
+        setTopOffset(Math.max(0, Math.round(header.getBoundingClientRect().bottom)));
+      }
+    };
+    updateOffset();
+    window.addEventListener("resize", updateOffset);
+
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
     return () => {
       document.body.style.overflow = previousOverflow;
+      window.removeEventListener("resize", updateOffset);
     };
   }, [isOpen]);
 
@@ -44,7 +56,8 @@ export function MobileNavigation() {
   const navigationMenu = (
     <nav
       id="mobile-navigation"
-      className={`fixed inset-x-0 bottom-0 top-[62px] z-[100] overflow-hidden border-t border-black/5 bg-white/95 shadow-[0_20px_50px_rgba(0,0,0,0.12)] backdrop-blur-2xl transition-[transform,visibility] duration-500 ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:duration-0 tablet:top-[86px] desktop:top-[86px] ${
+      style={{ top: `${topOffset}px` }}
+      className={`fixed inset-x-0 bottom-0 z-[100] overflow-hidden border-t border-black/5 bg-white/95 shadow-[0_20px_50px_rgba(0,0,0,0.12)] backdrop-blur-2xl transition-[transform,visibility] duration-500 ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:duration-0 ${
         isOpen ? "visible translate-x-0" : "invisible translate-x-full"
       }`}
       aria-label="Mobile navigation"
@@ -176,12 +189,23 @@ export function MobileNavigation() {
               </div>
             )}
 
+            <a
+              href={getWhatsAppUrl("Hi Looksbay Studio! I want to discuss a project.")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-[#25D366] text-base font-bold text-white shadow-md transition-all hover:bg-[#1FB858]"
+              onClick={closeMenu}
+            >
+              <MessageCircle size={18} />
+              <span>Chat on WhatsApp</span>
+            </a>
+
             <Link
               href="/contact"
               className="flex min-h-[56px] w-full items-center justify-center rounded-full bg-[#0077ed] text-base font-bold text-white shadow-lg shadow-blue-500/20 transition-all hover:bg-[#0062c4]"
               onClick={closeMenu}
             >
-              Book a call
+              Start a Project
             </Link>
           </div>
       </div>

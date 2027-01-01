@@ -1,14 +1,16 @@
 import {
+  AgencySection,
   BlogSection,
   ContactSection,
-  AgencySection,
   FAQSection,
   FeaturedProjectSection,
   HeroSection,
   IntroBenefitsSection,
+  PackagesSection,
+  PlatformsStrip,
   PortfolioProjectsSection,
-  SquarespaceTemplatesSection,
   ServicesSection,
+  SquarespaceTemplatesSection,
   TestimonialsSection,
 } from "./components";
 
@@ -16,11 +18,13 @@ export default function HomePage() {
   return (
     <>
       <HeroSection />
+      <PlatformsStrip />
       <IntroBenefitsSection />
       <ServicesSection />
       <PortfolioProjectsSection />
-      <SquarespaceTemplatesSection />
+      <PackagesSection />
       <FeaturedProjectSection />
+      <SquarespaceTemplatesSection />
       <AgencySection />
       <FAQSection />
       <TestimonialsSection />

@@ -8,12 +8,30 @@ export const projects = [
 ];
 
 export const faqs = [
-  ["Why should I choose Squarespace for my website?", "Squarespace brings beautiful design, reliable hosting, and easy-to-use editing tools together. We tailor it to your business so you can confidently manage your site after launch."],
-  ["Can you work with my existing Squarespace website?", "Yes. We can improve your current design, restructure pages, refine the mobile experience, and strengthen your search foundations."],
-  ["How long does a custom Squarespace website take?", "Timing depends on the size and needs of your project. After our first conversation, we’ll share a clear schedule and the next steps."],
-  ["Will my website work on mobile devices?", "Yes. Every website is designed and checked for desktop, tablet, and mobile screens."],
-  ["Do you provide ongoing support after launch?", "We provide a thoughtful handover and can help with ongoing updates, SEO, and future improvements."],
-  ["Can you help with SEO as well as web design?", "Absolutely. SEO and performance are part of our Squarespace services, either as a dedicated project or alongside a new website."],
+  [
+    "Which platforms and technologies does Looksbay work with?",
+    "We are a full-service web agency supporting Squarespace, WordPress, Shopify, Wix, Webflow, and custom-coded web applications (React, Next.js, Node.js, and APIs). We recommend the right platform for your goals and budget.",
+  ],
+  [
+    "How do I pay or book a service quickly?",
+    "Pick any package or service and message us on WhatsApp, request an email invoice, or submit the contact form. We offer safe milestone billing (50% to start, 50% on launch) via card, Stripe, PayPal, bank transfer, or mobile payment invoice.",
+  ],
+  [
+    "Do you also sell ready-made templates?",
+    "Yes! Alongside custom agency projects, we offer ready-to-launch Squarespace templates in our Templates section. You can buy a template as-is or ask our team to set it up for your brand in 48 hours.",
+  ],
+  [
+    "Can I contact your team directly on WhatsApp or Email?",
+    "Absolutely. Every page includes one-click WhatsApp and Email buttons so you can reach our team directly — typical response time is within 4 business hours.",
+  ],
+  [
+    "Can you redesign or migrate my existing website?",
+    "Yes. We migrate sites cleanly between WordPress, Wix, Webflow, Shopify, and Squarespace with zero downtime and preserved Google SEO rankings.",
+  ],
+  [
+    "Do you provide ongoing support and SEO after launch?",
+    "Yes. Every custom project includes mobile optimization, technical SEO foundations, a guided handover, and optional ongoing maintenance and growth retainers.",
+  ],
 ];
 
 import { blogPosts } from "@/app/shared/data/blog-posts";

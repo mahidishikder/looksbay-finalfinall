@@ -6,8 +6,11 @@ const description =
   "Explore the creative directions, thoughtful details, and Squarespace websites our small specialist studio loves to make.";
 
 export const metadata: Metadata = {
-  title: "Portfolio — Squarespace studio",
+  title: "Portfolio — Looksbay Web Agency",
   description,
+  alternates: {
+    canonical: "/portfolio",
+  },
 };
 
 export default function PortfolioPage() {

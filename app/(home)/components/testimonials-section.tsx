@@ -1,132 +1,211 @@
-import { ArrowLeft, ArrowRight, Star } from "lucide-react";
+"use client";
+
+import { useState, useEffect } from "react";
+import { ArrowLeft, ArrowRight, Star, ExternalLink, BadgeCheck } from "lucide-react";
 
 const testimonials = [
   {
-    company: "Evolving Sanctuary",
+    company: "sandatrust.com",
+    companyUrl: "https://www.sandatrust.com",
     quote:
-      "It was so easy working with you! I appreciated the speed and attention to detail with the assets I needed. Especially on short notice. The work went smoothly and I feel taken care of.",
-    author: "Max Kabanuk",
-    role: "Evolving Sanctuary",
-    avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80",
-    bgColor: "bg-[#E0F2FE]", // Soft pastel blue
+      "Their work is always stellar and it’s why I continue to frequent their service. My trust fund www.sandatrust.com has been transformed from a “do it yourself” project to a state of the art finance organization online. Definitely coming back for more!",
+    author: "hcotman",
+    country: "United States",
+    meta: "Verified Fiverr Client · 5.0★",
+    initial: "H",
+    bgColor: "bg-[#E0F2FE]",
+    avatarBg: "bg-[#0077ED]",
   },
   {
-    company: "Huneebee Project",
+    company: "Page Rebuilds & Speed Tuning",
     quote:
-      "I'm very grateful to have learned so much about design and its impact on businesses. I'm looking forward to building the Huneebee Project brand with your expertise by my side.",
-    author: "Sarah Taylor",
-    role: "Huneebee Project",
-    avatar: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=150&q=80",
-    bgColor: "bg-[#FEF08A]", // Soft pastel yellow
+      "Fast, responsive, and communicated clearly at every step. Took on a detailed list of Squarespace updates, from page rebuilds and accessibility fixes to performance tuning, and kept working until the results were where they needed to be.",
+    author: "dianaj2020",
+    country: "United States",
+    meta: "Verified Fiverr Client · 5.0★",
+    initial: "D",
+    bgColor: "bg-[#FEF08A]",
+    avatarBg: "bg-[#1D1D1F]",
   },
   {
-    company: "Engineered Fitness",
+    company: "Multi-Project Repeat Client",
     quote:
-      "We were happy and impressed by the website! We love how it looks and how it's worked for the business! Looksbay made sure to understand our needs and then execute what we needed.",
-    author: "Ben Chaffee",
-    role: "EngineeredFitness",
-    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80",
-    bgColor: "bg-[#FCE7F3]", // Soft pastel pink
+      "This is the 4th or 5th project they have done for me. They are the only team I turn to when creating websites and marketing material.",
+    author: "hkrantz4263",
+    country: "United States",
+    meta: "Verified Repeat Client · 5.0★",
+    initial: "H",
+    bgColor: "bg-[#FCE7F3]",
+    avatarBg: "bg-[#DB2777]",
   },
   {
-    company: "Studio Forma Architects",
+    company: "First-Time Launch & Guidance",
     quote:
-      "The Squarespace template transformed our architecture studio portfolio overnight. Clean typography, seamless Fluid Engine layouts, and our client inquiries doubled within weeks.",
-    author: "Elena Rostova",
-    role: "Studio Forma",
-    avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=150&q=80",
-    bgColor: "bg-[#EDE9FE]", // Soft pastel purple
+      "Working with the team has been an inspiring and reassuring experience — highly recommended! Patient, thorough, wonderfully adaptable, and handled every change with ease throughout the creative process.",
+    author: "studio_rosie",
+    country: "United Kingdom",
+    meta: "Verified Fiverr Client · 5.0★",
+    initial: "S",
+    bgColor: "bg-[#EDE9FE]",
+    avatarBg: "bg-[#7C3AED]",
   },
   {
-    company: "Aura Wellness Co.",
+    company: "Client Referral & Full Build",
     quote:
-      "Looksbay's templates are miles ahead of generic themes. Everything was intuitive to edit, SEO was pre-optimized, and the mobile responsiveness is flawless.",
-    author: "Marcus Chen",
-    role: "Aura Wellness",
-    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=80",
-    bgColor: "bg-[#DCFCE7]", // Soft pastel green
+      "Unbelievable!! I would definitely use them again and already referred them to some of my friends!",
+    author: "Latonya B",
+    country: "Canada",
+    meta: "Verified Fiverr Client · 5.0★",
+    initial: "L",
+    bgColor: "bg-[#DCFCE7]",
+    avatarBg: "bg-[#059669]",
   },
   {
-    company: "Lumina Creative Studio",
+    company: "Fast Delivery & Clear Process",
     quote:
-      "Buying a template from Looksbay saved us 40+ hours of custom build time. The step-by-step video guide and clean CSS made it effortless to launch our site in just 3 days.",
-    author: "Jessica Vance",
-    role: "Lumina Studio",
-    avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=150&q=80",
-    bgColor: "bg-[#FFEDD5]", // Soft pastel warm peach
+      "Excellent communication. Speed. Clear deliverables. No nonsense. Consistency, timely, thorough, and easy to work with.",
+    author: "wjlanier16",
+    country: "Mexico",
+    meta: "Verified Repeat Client · 5.0★",
+    initial: "W",
+    bgColor: "bg-[#FFEDD5]",
+    avatarBg: "bg-[#EA580C]",
+  },
+  {
+    company: "Organization Website Network",
+    quote:
+      "Exceptional talent! Highly competent, easy to talk to, and provided work beyond my expectations. The value they added to a network of websites for my organization is absolutely priceless.",
+    author: "hcotman",
+    country: "United States",
+    meta: "Verified Repeat Client · 5.0★",
+    initial: "H",
+    bgColor: "bg-[#E0F2FE]",
+    avatarBg: "bg-[#0077ED]",
+  },
+  {
+    company: "Dedicated Design Support",
+    quote:
+      "Thank you so much for the amazing work you’ve done. I absolutely love my website! Incredibly patient, dedicated, and professional throughout the entire process.",
+    author: "hodanali851",
+    country: "United States",
+    meta: "Verified Fiverr Client · 5.0★",
+    initial: "H",
+    bgColor: "bg-[#FCE7F3]",
+    avatarBg: "bg-[#DB2777]",
+  },
+  {
+    company: "Ongoing Website Partner",
+    quote:
+      "Everything they have done for us has been excellent and we plan on more projects coming up soon. Everything looks perfect.",
+    author: "liftwarrior",
+    country: "United States",
+    meta: "Verified Repeat Client · 5.0★",
+    initial: "L",
+    bgColor: "bg-[#DCFCE7]",
+    avatarBg: "bg-[#059669]",
   },
 ];
 
 export function TestimonialsSection() {
+  const [page, setPage] = useState(0);
+  const [perView, setPerView] = useState(3);
+
+  useEffect(() => {
+    const update = () => {
+      if (window.innerWidth <= 560) setPerView(1);
+      else if (window.innerWidth <= 800) setPerView(2);
+      else setPerView(3);
+    };
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, []);
+
+  const totalPages = Math.max(1, Math.ceil(testimonials.length / perView));
+  const safePage = Math.min(page, totalPages - 1);
+  const visible = testimonials.slice(safePage * perView, safePage * perView + perView);
+
+  const handlePrev = () => setPage((p) => (p - 1 + totalPages) % totalPages);
+  const handleNext = () => setPage((p) => (p + 1) % totalPages);
+
   return (
-    <section className="relative overflow-hidden bg-[#FFFFFF] py-24 md:py-32" id="testimonials">
+    <section className="relative overflow-hidden bg-[#FFFFFF] py-24 md:py-32 mobile:py-16" id="testimonials">
       <div className="site-container">
-        
-        {/* Section Header */}
-        <div className="mb-16 text-center">
+        <div className="mb-14 text-center mobile:mb-10">
           <p className="mb-3 text-[13px] font-semibold uppercase tracking-[0.25em] text-[#2761EB]">
-            Kind Words
+            Verified International Reviews
           </p>
-          <h2 className="gradient-heading mb-4 text-[40px] font-extrabold tracking-tight text-[#1D1D1F] sm:text-[50px] md:text-[58px] leading-[1.05]">
+          <h2 className="gradient-heading mb-4 text-[40px] font-extrabold tracking-tight sm:text-[50px] md:text-[58px] leading-[1.05]">
             Reviews that speak volumes.
           </h2>
-          <p className="mx-auto max-w-[580px] text-[17px] text-[#515154]">
-            Don’t just take our word for it, hear what people have to say about us.
+          <p className="mx-auto max-w-[620px] text-[17px] text-[#515154]">
+            Real 5-star feedback from clients across the United States, United Kingdom, Canada, and Mexico — with <strong>100% client satisfaction</strong> across 700+ completed projects.
           </p>
         </div>
 
-        {/* Testimonials Cards Grid with Slider Controls */}
         <div className="relative">
-          
-          {/* Left Arrow Button */}
           <button
             type="button"
+            onClick={handlePrev}
             aria-label="Previous Testimonial"
             className="absolute -left-5 top-1/2 z-10 hidden -translate-y-1/2 items-center justify-center rounded-full bg-[#1D1D1F] p-3 text-white shadow-lg transition-transform hover:scale-110 lg:flex"
           >
             <ArrowLeft className="h-5 w-5" />
           </button>
 
-          {/* 3-Column Responsive Grid (No Border Radius) */}
-          <div className="grid grid-cols-3 gap-6 tablet:grid-cols-2 mobile:grid-cols-1">
-            {testimonials.map((item, idx) => (
+          <div
+            key={safePage}
+            className="grid grid-cols-3 gap-6 tablet:grid-cols-2 mobile:grid-cols-1 animate-fade-in"
+          >
+            {visible.map((item, idx) => (
               <div
-                key={idx}
-                className={`flex min-h-[420px] flex-col justify-between rounded-[10px] ${item.bgColor} p-8 text-left transition-all duration-300 hover:shadow-lg`}
+                key={`${item.author}-${idx}`}
+                className={`flex min-h-[380px] flex-col justify-between rounded-[14px] ${item.bgColor} p-8 text-left transition-all duration-300 hover:shadow-lg`}
               >
                 <div>
-                  {/* Company/Brand Name */}
-                  <div className="mb-6 text-[18px] font-bold tracking-tight text-[#1D1D1F]">
-                    {item.company}
+                  <div className="mb-5 flex items-center justify-between gap-2">
+                    {item.companyUrl ? (
+                      <a
+                        href={item.companyUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-[16px] font-bold tracking-tight text-[#0077ED] hover:underline"
+                      >
+                        <span>{item.company}</span>
+                        <ExternalLink size={13} />
+                      </a>
+                    ) : (
+                      <div className="text-[16px] font-bold tracking-tight text-[#1D1D1F]">
+                        {item.company}
+                      </div>
+                    )}
+                    <BadgeCheck size={18} className="shrink-0 text-[#0077ED]" />
                   </div>
 
-                  {/* Review Quote */}
                   <p className="mb-6 text-[15px] sm:text-[16px] leading-[1.6] text-[#1D1D1F]/90 font-medium">
                     “{item.quote}”
                   </p>
                 </div>
 
                 <div>
-                  {/* 5-Star Rating */}
-                  <div className="mb-6 flex gap-1 text-[#1D1D1F]">
+                  <div className="mb-5 flex items-center gap-1 text-[#1D1D1F]" aria-label="5 out of 5 stars">
                     {[...Array(5)].map((_, i) => (
                       <Star key={i} className="h-4 w-4 fill-current text-[#1D1D1F]" />
                     ))}
                   </div>
 
-                  {/* Author Profile */}
                   <div className="flex items-center gap-3.5">
-                    <img
-                      src={item.avatar}
-                      alt={item.author}
-                      className="h-11 w-11 rounded-full object-cover border border-black/10"
-                    />
+                    <span
+                      className={`grid h-11 w-11 shrink-0 place-items-center rounded-full ${item.avatarBg} text-[15px] font-bold text-white shadow-sm`}
+                    >
+                      {item.initial}
+                    </span>
                     <div>
-                      <h4 className="gradient-heading text-[15px] font-bold text-[#1D1D1F]">
-                        {item.author}
+                      <h4 className="text-[15px] font-bold text-[#1D1D1F] leading-snug">
+                        {item.author} <span className="font-medium text-[#515154]">· {item.country}</span>
                       </h4>
-                      <p className="text-[13px] text-[#515154]">
-                        {item.role}
+                      <p className="text-[12px] font-medium text-[#515154]">
+                        {item.meta}
                       </p>
                     </div>
                   </div>
@@ -135,17 +214,50 @@ export function TestimonialsSection() {
             ))}
           </div>
 
-          {/* Right Arrow Button */}
           <button
             type="button"
+            onClick={handleNext}
             aria-label="Next Testimonial"
             className="absolute -right-5 top-1/2 z-10 hidden -translate-y-1/2 items-center justify-center rounded-full bg-[#1D1D1F] p-3 text-white shadow-lg transition-transform hover:scale-110 lg:flex"
           >
             <ArrowRight className="h-5 w-5" />
           </button>
-
         </div>
 
+        {/* Dots & Mobile Controls */}
+        {totalPages > 1 && (
+          <div className="mt-8 flex items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={handlePrev}
+              aria-label="Previous testimonials"
+              className="grid size-9 place-items-center rounded-full border border-black/10 bg-white text-[#1D1D1F] transition hover:bg-[#1D1D1F] hover:text-white lg:hidden"
+            >
+              <ArrowLeft size={16} />
+            </button>
+            <div className="flex items-center gap-2">
+              {Array.from({ length: totalPages }).map((_, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  aria-label={`Show reviews page ${idx + 1}`}
+                  onClick={() => setPage(idx)}
+                  className={`h-2 rounded-full transition-all ${
+                    idx === safePage ? "w-7 bg-[#1D1D1F]" : "w-2 bg-black/20 hover:bg-black/40"
+                  }`}
+                />
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={handleNext}
+              aria-label="Next testimonials"
+              className="grid size-9 place-items-center rounded-full border border-black/10 bg-white text-[#1D1D1F] transition hover:bg-[#1D1D1F] hover:text-white lg:hidden"
+            >
+              <ArrowRight size={16} />
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );

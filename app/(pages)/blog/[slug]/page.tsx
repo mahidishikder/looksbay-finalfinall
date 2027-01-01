@@ -27,12 +27,7 @@ type Props = {
 };
 
 export async function generateStaticParams() {
-  try {
-    const posts = await getBlogPosts();
-    return posts.map((post) => ({ slug: post.slug }));
-  } catch {
-    return staticBlogPosts.map((post) => ({ slug: post.slug }));
-  }
+  return staticBlogPosts.map((post) => ({ slug: post.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

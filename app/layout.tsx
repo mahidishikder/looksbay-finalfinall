@@ -13,26 +13,28 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.looksbay.com"),
   title: {
-    default: "Looksbay — Premier Squarespace Design, Custom Code & Template Studio",
-    template: "%s | Looksbay - Squarespace Studio",
+    default: "Looksbay — Web Design Agency & Custom Development Studio | USA, UK, Canada",
+    template: "%s | Looksbay Web Agency",
   },
   description:
-    "Looksbay Studio is a premier Squarespace Circle Platinum agency. We build bespoke 7.1 websites, engineer custom CSS/JS plugins, optimize Core Web Vitals to 90+ PageSpeed, and deliver luxury conversion-focused templates.",
+    "Looksbay Studio, founded by MD Mahidi Hasan (4+ years experience, 700+ completed projects, 100% client satisfaction), builds high-converting websites across Squarespace, WordPress, Shopify, Wix, Webflow, and custom code for clients in the USA, UK, Canada & worldwide.",
   keywords: [
-    "Squarespace web designer",
-    "Squarespace custom developer",
-    "Squarespace SEO expert",
-    "premium Squarespace templates",
-    "Squarespace 7.1 fluid engine",
-    "Squarespace speed optimization",
-    "hire Squarespace expert",
-    "Squarespace CSS specialist",
+    "web design agency USA",
+    "custom Squarespace developer",
+    "Squarespace expert",
+    "WordPress web design agency",
+    "Shopify store developer",
+    "Wix website designer",
+    "Webflow developer",
+    "hire web developer USA UK Canada",
+    "Squarespace SEO specialist",
     "WordPress to Squarespace migration",
-    "Figma to Squarespace",
-    "Squarespace Circle Partner",
-    "Squarespace e-commerce agency",
+    "premium Squarespace templates",
+    "custom web application development",
+    "Core Web Vitals speed optimization",
+    "remote web agency",
   ],
-  authors: [{ name: "Looksbay Studio", url: "https://www.looksbay.com" }],
+  authors: [{ name: "MD Mahidi Hasan", url: "https://www.looksbay.com" }],
   creator: "Looksbay Studio",
   publisher: "Looksbay Studio",
   formatDetection: {
@@ -42,6 +44,9 @@ export const metadata: Metadata = {
   },
   alternates: {
     canonical: "/",
+  },
+  verification: {
+    google: "24-UJb8FG_M7DI4DmrAM8Tfo4qcHWTnc8no86H_i41Q",
   },
   icons: {
     icon: [
@@ -110,24 +115,28 @@ const globalJsonLd = {
       },
       image: "https://www.looksbay.com/looksbay-logo.png",
       description:
-        "Independent Squarespace Circle Platinum studio specializing in bespoke website design, custom CSS/JavaScript development, Core Web Vitals speed optimization, and premium 7.1 templates.",
-      email: "hello@looksbay.com",
-      priceRange: "$$$",
+        "Full-service web design and development agency founded by MD Mahidi Hasan, serving international clients across the USA, UK, Canada, and worldwide on Squarespace, WordPress, Shopify, Wix, Webflow, and custom web applications.",
+      email: "helplooksbay@gmail.com",
+      priceRange: "$$",
+      founder: {
+        "@id": "https://www.looksbay.com/#founder",
+      },
       sameAs: [
+        "https://www.facebook.com/share/1FtjoBsNXu/?mibextid=wwXIfr",
         "https://www.instagram.com/looksbay",
-        "https://www.facebook.com/looksbay",
         "https://www.linkedin.com/company/looksbay",
       ],
       address: {
         "@type": "PostalAddress",
-        addressCountry: "US",
+        addressCountry: "BD",
       },
       areaServed: [
         { "@type": "Country", name: "United States" },
         { "@type": "Country", name: "United Kingdom" },
         { "@type": "Country", name: "Canada" },
         { "@type": "Country", name: "Australia" },
-        { "@type": "Country", name: "Worldwide" },
+        { "@type": "Country", name: "Mexico" },
+        { "@type": "Place", name: "Worldwide" },
       ],
       hasOfferCatalog: {
         "@type": "OfferCatalog",
@@ -182,11 +191,38 @@ const globalJsonLd = {
       },
     },
     {
+      "@type": "Person",
+      "@id": "https://www.looksbay.com/#founder",
+      name: "MD Mahidi Hasan",
+      jobTitle: "Founder & Lead Web Developer",
+      description:
+        "Full-stack web developer and CMS specialist with 4+ years of hands-on experience delivering 700+ completed website projects with 100% client satisfaction for brands across the USA, UK, Canada, and worldwide.",
+      image: "https://www.looksbay.com/images/founder-mahidi.jpg",
+      url: "https://www.looksbay.com",
+      worksFor: {
+        "@id": "https://www.looksbay.com/#organization",
+      },
+      sameAs: [
+        "https://www.facebook.com/share/1FtjoBsNXu/?mibextid=wwXIfr",
+        "https://www.linkedin.com/company/looksbay",
+      ],
+      knowsAbout: [
+        "Squarespace Development",
+        "WordPress Development",
+        "Shopify E-Commerce",
+        "Wix Web Design",
+        "Webflow Development",
+        "Custom CSS & JavaScript",
+        "Technical SEO",
+        "Core Web Vitals Optimization",
+      ],
+    },
+    {
       "@type": "WebSite",
       "@id": "https://www.looksbay.com/#website",
       url: "https://www.looksbay.com",
       name: "Looksbay",
-      description: "Premier Squarespace Design, Custom Code & Template Studio",
+      description: "Web Design Agency & Custom Development Studio — USA, UK, Canada & Worldwide",
       publisher: {
         "@id": "https://www.looksbay.com/#organization",
       },
