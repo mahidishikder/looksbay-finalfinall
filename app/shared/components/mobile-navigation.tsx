@@ -163,9 +163,9 @@ export function MobileNavigation() {
                   closeMenu();
                   openAuth("login");
                 }}
-                className="flex min-h-[52px] w-full items-center justify-center gap-3 rounded-full border border-[#0077ED]/35 bg-white text-[16px] font-bold text-[#0077ED] shadow-xs transition-all hover:bg-[#0077ED]/5"
+                className="flex min-h-[52px] w-full items-center justify-center gap-3 rounded-full border border-[#005BB5]/45 bg-white text-[16px] font-bold text-[#005BB5] shadow-xs transition-all hover:bg-[#005BB5]/5"
               >
-                <span className="grid size-8 place-items-center rounded-full bg-[#0077ED] text-white shadow-xs">
+                <span className="grid size-8 place-items-center rounded-full bg-[#0062C4] text-white shadow-xs">
                   <User size={18} strokeWidth={2.4} />
                 </span>
                 <span>Log In</span>
