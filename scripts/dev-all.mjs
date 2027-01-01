@@ -326,10 +326,10 @@ async function main() {
     console.log(`${C.bold}${C.green}======================================================================${C.reset}`);
     console.log(`${C.bold}${C.green}  ALL SERVICES READY — ORGANIZED FULL-STACK MODE${C.reset}`);
     console.log(`${C.green}----------------------------------------------------------------------${C.reset}`);
-    console.log(`  ${C.bold}Frontend (Next.js 16):${C.reset}  http://localhost:3000`);
-    console.log(`  ${C.bold}Marketplace Catalog:${C.reset}  http://localhost:3000/templates`);
-    console.log(`  ${C.bold}Backend API (Express):${C.reset} http://localhost:4000  (health: /health)`);
-    console.log(`  ${C.bold}PostgreSQL 17:${C.reset}         localhost:5433/looksbay`);
+    console.log(`  ${C.bold}Frontend (Next.js 16) :${C.reset} http://localhost:3000`);
+    console.log(`  ${C.bold}Marketplace Catalog   :${C.reset} http://localhost:3000/templates`);
+    console.log(`  ${C.bold}Backend API (Express) :${C.reset} http://localhost:4000  (health: /health)`);
+    console.log(`  ${C.bold}PostgreSQL 17         :${C.reset} localhost:5433/looksbay`);
     console.log(`${C.green}----------------------------------------------------------------------${C.reset}`);
     console.log(`  ${C.bold}Demo Accounts:${C.reset}`);
     console.log(`    Admin  : admin@looksbay.com   / AdminPassword123!`);
