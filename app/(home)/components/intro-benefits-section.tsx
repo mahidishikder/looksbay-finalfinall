@@ -42,7 +42,7 @@ export function IntroBenefitsSection() {
         </defs>
       </svg>
 
-      <div className="pointer-events-none absolute left-1/2 top-0 h-[600px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(39,97,235,0.06)_0%,rgba(0,0,0,0)_70%)] blur-[140px]" />
+      <div className="pointer-events-none absolute left-1/2 top-0 h-[600px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(39,97,235,0.06)_0%,rgba(0,0,0,0)_70%)]" />
 
       <div className="site-container relative z-10">
         <div className="mx-auto max-w-[800px] text-center">

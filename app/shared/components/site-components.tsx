@@ -60,10 +60,29 @@ export function Header() {
   });
 
   useEffect(() => {
+    try {
+      const cached = sessionStorage.getItem("looksbay_site_settings_v1");
+      if (cached) {
+        const parsed = JSON.parse(cached);
+        if (parsed?.ts && Date.now() - parsed.ts < 5 * 60 * 1000 && parsed.settings) {
+          setSiteSettings(parsed.settings);
+          return;
+        }
+      }
+    } catch {}
+
     fetch("/api/admin/settings")
       .then((res) => res.json())
       .then((data) => {
-        if (data?.settings) setSiteSettings(data.settings);
+        if (data?.settings) {
+          setSiteSettings(data.settings);
+          try {
+            sessionStorage.setItem(
+              "looksbay_site_settings_v1",
+              JSON.stringify({ ts: Date.now(), settings: data.settings })
+            );
+          } catch {}
+        }
       })
       .catch(() => {});
   }, []);

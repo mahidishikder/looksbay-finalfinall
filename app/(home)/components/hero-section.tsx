@@ -87,6 +87,8 @@ export function HeroSection() {
                 src={imgUrl}
                 alt={`Web agency design preview ${index + 1}`}
                 loading={index === 0 ? "eager" : "lazy"}
+                fetchPriority={index === 0 ? "high" : "low"}
+                decoding="async"
                 className={`absolute inset-0 h-full w-full object-contain bg-transparent border-0 outline-none ring-0 shadow-none transition-opacity duration-1000 ease-[cubic-bezier(0.4,0,0.2,1)] ${
                   isActive ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none"
                 }`}

@@ -1,9 +1,14 @@
 "use client";
 
 import React from "react";
+import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import { Header, Footer } from "./site-components";
-import { AiAssistant } from "./ai-assistant";
+
+const AiAssistant = dynamic(
+  () => import("./ai-assistant").then((mod) => mod.AiAssistant),
+  { ssr: false }
+);
 
 export function SiteShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();

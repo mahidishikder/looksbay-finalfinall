@@ -254,13 +254,14 @@ export function AiAssistant() {
     }
   }, []);
 
-  // Poll for developer messages and live typing status
+  // Poll for developer messages ONLY when chat is open & visible (zero idle lag!)
   useEffect(() => {
-    if (!devSessionId) return;
+    if (!devSessionId || !isOpen || selectedMode !== "developer") return;
 
     let isMounted = true;
 
     const fetchDevSession = async () => {
+      if (typeof document !== "undefined" && document.hidden) return;
       try {
         const res = await fetch(`/api/chat?sessionId=${devSessionId}`);
         if (!res.ok) return;
@@ -268,14 +269,12 @@ export function AiAssistant() {
         if (data.session) {
           if (!isMounted) return;
 
-          // Check if Mahidi is typing live
           const typingUntil = data.session.developerTypingUntil || 0;
           setIsDeveloperTyping(typingUntil > Date.now());
 
           if (data.session.messages && data.session.messages.length > 0) {
             const newMsgs: DevChatMessage[] = data.session.messages;
 
-            // If a new reply from Mahidi arrived, play pleasant chime sound!
             if (newMsgs.length > lastMessageCount) {
               const lastMsg = newMsgs[newMsgs.length - 1];
               if (lastMsg.sender === "developer") {
@@ -286,8 +285,7 @@ export function AiAssistant() {
             setDevMessages(newMsgs);
             setLastMessageCount(newMsgs.length);
 
-            // Mark read for client if open
-            if (isOpen && selectedMode === "developer" && data.session.unreadForClient > 0) {
+            if (data.session.unreadForClient > 0) {
               fetch("/api/chat", {
                 method: "PATCH",
                 headers: { "Content-Type": "application/json" },
@@ -296,13 +294,13 @@ export function AiAssistant() {
             }
           }
         }
-      } catch (err) {
+      } catch {
         // silent fail during poll
       }
     };
 
     fetchDevSession();
-    const interval = setInterval(fetchDevSession, 2000);
+    const interval = setInterval(fetchDevSession, 3500);
 
     return () => {
       isMounted = false;

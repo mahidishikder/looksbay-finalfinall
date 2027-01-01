@@ -17,17 +17,16 @@ export function TrafficTracker() {
   useEffect(() => {
     if (typeof window === "undefined") return;
     if (pathname?.startsWith("/admin")) return;
-
     if (lastTracked.current === pathname) return;
     lastTracked.current = pathname;
 
-    let visitorId = localStorage.getItem("looksbay_vid");
-    if (!visitorId) {
-      visitorId = "v_" + Math.random().toString(36).substring(2, 9) + Date.now().toString(36);
-      localStorage.setItem("looksbay_vid", visitorId);
-    }
+    const sendHit = () => {
+      let visitorId = localStorage.getItem("looksbay_vid");
+      if (!visitorId) {
+        visitorId = "v_" + Math.random().toString(36).substring(2, 9) + Date.now().toString(36);
+        localStorage.setItem("looksbay_vid", visitorId);
+      }
 
-    try {
       fetch("/api/analytics/track", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -37,8 +36,12 @@ export function TrafficTracker() {
           referrer: document.referrer || "Direct",
           device: detectDevice(),
         }),
+        keepalive: true,
       }).catch(() => {});
-    } catch {}
+    };
+
+    const timer = window.setTimeout(sendHit, 1200);
+    return () => window.clearTimeout(timer);
   }, [pathname]);
 
   return null;

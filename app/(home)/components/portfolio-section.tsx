@@ -141,7 +141,7 @@ export function FeaturedProjectSection() {
         {/* Right Graphic Mockup Showcase */}
         <div className="relative grid min-h-[360px] w-full place-items-center tablet:min-h-[300px] mobile:min-h-[240px]">
           {/* Subtle Glow Behind Mockup */}
-          <div className="pointer-events-none absolute h-[280px] w-[280px] rounded-full bg-[#2761EB]/10 blur-[90px]" />
+          <div className="pointer-events-none absolute h-[280px] w-[280px] rounded-full bg-[radial-gradient(circle,rgba(39,97,235,0.12)_0%,transparent_70%)]" />
 
           {/* Desktop Frame Mockup */}
           <div className="relative w-[82%] rotate-[-2deg] rounded-[10px] border border-black/10 bg-[#FFFFFF] p-3 shadow-[0_25px_50px_-12px_rgba(0,0,0,0.18)] transition-transform duration-500 hover:rotate-0">
