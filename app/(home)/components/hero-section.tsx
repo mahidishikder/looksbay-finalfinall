@@ -2,12 +2,13 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { CheckCircle2, MessageCircle } from "lucide-react";
 import { getWhatsAppUrl } from "@/app/shared/data/studio-config";
 
 const heroImages = [
-  "https://images.squarespace-cdn.com/content/v1/5fac4b921ca05f08cb315e40/55ed030e-4255-4db5-9297-312d094c6da4/Squarespace+Web+Designer+%2B+Freelance+Squarespace+Web+Designer+%2B+Squarespace+Web+Design+Packages+%2B+Squarespace+Designer+%2B+Best+Squarespace+Designers+%2B+Squarespace+Website+Designer+%2B+Hire+Squarespace+Designer+%2B+Best+Squarespace+Web+Designers+%2B+Custom+Squarespace+Website+%2B+Squarespace+for+Designers+%2B+Website+Designer+Squarespace%2C+Web+Designer+Squarespace%2C+Squarespace+Web+Developer%2C+squarespace+site+designer?format=750w",
-  "https://images.squarespace-cdn.com/content/v1/5fac4b921ca05f08cb315e40/f881d89f-f1ab-4cd7-b89d-bc0cc49a9f21/Squarespace+Web+Designer+%2B+Freelance+Squarespace+Web+Designer+%2B+Squarespace+Web+Design+Packages+%2B+Squarespace+Designer+%2B+Best+Squarespace+Designers+%2B+Squarespace+Website+Designer+%2B+Hire+Squarespace+Designer+%2B+Best+Squarespace+Web+Designers+%2B+Custom+Squarespace+Website?format=750w",
+  { src: "/images/hero-preview-1.png", width: 750, height: 474 },
+  { src: "/images/hero-preview-2.png", width: 750, height: 431 },
 ];
 
 export function HeroSection() {
@@ -77,18 +78,21 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Right Side: Smooth Fade Transition (Preserved) */}
+        {/* Right Side: Fast Edge-Optimized Local AVIF/WebP Crossfade */}
         <div className="relative mx-auto flex h-[460px] w-full items-center justify-center tablet:h-[360px] mobile:h-[260px]">
-          {heroImages.map((imgUrl, index) => {
+          {heroImages.map((img, index) => {
             const isActive = index === currentImageIndex;
             return (
-              <img
-                key={index}
-                src={imgUrl}
+              <Image
+                key={img.src}
+                src={img.src}
                 alt={`Web agency design preview ${index + 1}`}
+                width={img.width}
+                height={img.height}
+                priority={index === 0}
                 loading={index === 0 ? "eager" : "lazy"}
-                fetchPriority={index === 0 ? "high" : "low"}
-                decoding="async"
+                quality={80}
+                sizes="(max-width: 800px) 100vw, 660px"
                 className={`absolute inset-0 h-full w-full object-contain bg-transparent border-0 outline-none ring-0 shadow-none transition-opacity duration-1000 ease-[cubic-bezier(0.4,0,0.2,1)] ${
                   isActive ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none"
                 }`}

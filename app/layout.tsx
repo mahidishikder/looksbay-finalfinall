@@ -237,7 +237,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <head>
         <link rel="preconnect" href="https://images.squarespace-cdn.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://images.squarespace-cdn.com" />
-        <link rel="preconnect" href="https://images.unsplash.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://images.unsplash.com" />
         <script
           type="application/ld+json"
