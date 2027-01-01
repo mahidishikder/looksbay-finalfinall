@@ -1,0 +1,132 @@
+@import "tailwindcss";
+@source "../../../packages/ui/src";
+
+@custom-variant mobile (@media (max-width: 560px));
+@custom-variant tablet (@media (min-width: 561px) and (max-width: 800px));
+@custom-variant desktop (@media (min-width: 801px));
+
+@theme {
+  --color-paper: #f5f5f7;
+  --color-ink: #1d1d1f;
+  --color-muted: #59595e;
+  --color-blue: #0077ed;
+  --color-blue-hover: #0066cc;
+  --color-line: #e5e5ea;
+
+  --color-background: #ffffff;
+  --color-foreground: #1d1d1f;
+  --color-card: #ffffff;
+  --color-card-foreground: #1d1d1f;
+  --color-popover: #ffffff;
+  --color-popover-foreground: #1d1d1f;
+  --color-primary: #0077ed;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #f5f5f7;
+  --color-secondary-foreground: #1d1d1f;
+  --color-accent: #f5f5f7;
+  --color-accent-foreground: #1d1d1f;
+  --color-destructive: #dc2626;
+  --color-destructive-foreground: #ffffff;
+  --color-border: #e5e5ea;
+  --color-input: #e5e5ea;
+  --color-ring: #0077ed;
+
+  --font-sans: "SF Pro Display", "SF Pro Text", "SF Pro Icons", "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-card: 0 8px 24px rgba(29, 29, 31, 0.055);
+
+  --animate-fade-in: fade-in 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@layer base {
+  body {
+    @apply m-0 bg-paper font-sans text-base leading-[1.7] text-ink antialiased;
+    overflow-x: clip;
+  }
+
+  button,
+  select {
+    @apply cursor-pointer;
+  }
+
+  ::selection {
+    background: #cce4ff;
+    color: #1d1d1f;
+  }
+}
+
+.gradient-heading {
+  background-image: linear-gradient(100deg, #092a40 0%, #5c87aa 100%);
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.apple-gradient-heading {
+  background: linear-gradient(90deg, #0077ed 0%, #8e52f6 32%, #f43f5e 68%, #ff6b00 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.site-container {
+  width: min(1480px, calc(100% - 48px));
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (max-width: 560px) {
+  .site-container {
+    width: calc(100% - 32px);
+  }
+}
+
+@keyframes mobile-menu-item-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mobile-menu-item {
+  animation: mobile-menu-item-enter 420ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-menu-item {
+    animation: none;
+  }
+}
+
+@media (min-width: 801px) and (max-width: 1100px) {
+  .desktop-header-actions {
+    display: none;
+  }
+
+  .desktop-header-nav {
+    gap: 16px;
+    transform: none;
+  }
+
+  .desktop-header-nav > a,
+  .desktop-header-nav .group\/nav > a {
+    font-size: 15px;
+  }
+}

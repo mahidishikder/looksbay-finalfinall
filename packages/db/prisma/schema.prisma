@@ -1,0 +1,431 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  USER
+  SELLER
+  ADMIN
+}
+
+enum SellerStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  SUSPENDED
+}
+
+enum TemplateStatus {
+  DRAFT
+  PENDING_REVIEW
+  PUBLISHED
+  REJECTED
+  UNPUBLISHED
+  SUSPENDED
+}
+
+enum DeliveryType {
+  DOWNLOAD
+  TRANSFER
+}
+
+enum Platform {
+  SQUARESPACE
+  WORDPRESS
+  SHOPIFY
+  WIX
+  WEBFLOW
+  NEXTJS
+  HTML
+  OTHER
+}
+
+enum OrderStatus {
+  PENDING
+  PAID
+  FAILED
+  EXPIRED
+  REFUNDED
+}
+
+enum FulfillmentStatus {
+  AWAITING_BUYER
+  AWAITING_SELLER
+  DELIVERED
+}
+
+enum LedgerType {
+  SALE_CREDIT
+  REFUND_DEBIT
+  PAYOUT_DEBIT
+  PAYOUT_REVERSAL
+  ADJUSTMENT
+}
+
+enum PayoutStatus {
+  REQUESTED
+  APPROVED
+  PAID
+  REJECTED
+}
+
+enum RefundStatus {
+  REQUESTED
+  APPROVED
+  REJECTED
+}
+
+enum DiscountType {
+  PERCENT
+  FIXED
+}
+
+enum TicketStatus {
+  OPEN
+  ANSWERED
+  CLOSED
+}
+
+// ---------- Auth ----------
+model User {
+  id            String    @id
+  name          String
+  email         String    @unique
+  emailVerified Boolean   @default(false)
+  image         String?
+  role          Role      @default(USER)
+  banned        Boolean   @default(false)
+  banReason     String?
+  banExpires    DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  sessions      Session[]
+  accounts      Account[]
+  sellerProfile SellerProfile?
+  orders        Order[]
+  licenses      License[]
+  reviews       Review[]
+  wishlist      WishlistItem[]
+  tickets       Ticket[]
+  messages      TicketMessage[]
+  auditLogs     AuditLog[]
+}
+
+model Session {
+  id             String   @id
+  userId         String
+  token          String   @unique
+  expiresAt      DateTime
+  ipAddress      String?
+  userAgent      String?
+  impersonatedBy String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Account {
+  id                    String    @id
+  userId                String
+  accountId             String
+  providerId            String
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+}
+
+// ---------- Marketplace ----------
+model SellerProfile {
+  id              String        @id @default(cuid())
+  userId          String        @unique
+  handle          String        @unique
+  displayName     String
+  bio             String?
+  website         String?
+  portfolioUrl    String?
+  status          SellerStatus  @default(PENDING)
+  rejectionReason String?
+  payoutMethod    Json?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  user            User          @relation(fields: [userId], references: [id])
+  templates       Template[]
+  ledger          LedgerEntry[]
+  payouts         Payout[]
+  coupons         Coupon[]
+}
+
+model Category {
+  id        String     @id @default(cuid())
+  name      String     @unique
+  slug      String     @unique
+  sortOrder Int        @default(0)
+  templates Template[]
+}
+
+model Template {
+  id              String            @id @default(cuid())
+  sellerId        String
+  categoryId      String
+  title           String
+  slug            String            @unique
+  summary         String
+  description     String
+  platform        Platform
+  deliveryType    DeliveryType
+  priceCents      Int
+  compareAtCents  Int?
+  demoUrl         String?
+  tags            String[]
+  features        String[]
+  status          TemplateStatus    @default(DRAFT)
+  rejectionReason String?
+  isFeatured      Boolean           @default(false)
+  viewCount       Int               @default(0)
+  salesCount      Int               @default(0)
+  ratingAvg       Float             @default(0)
+  ratingCount     Int               @default(0)
+  publishedAt     DateTime?
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+  seller          SellerProfile     @relation(fields: [sellerId], references: [id])
+  category        Category          @relation(fields: [categoryId], references: [id])
+  media           TemplateMedia[]
+  versions        TemplateVersion[]
+  orders          Order[]
+  licenses        License[]
+  reviews         Review[]
+  wishlist        WishlistItem[]
+  tickets         Ticket[]
+
+  @@index([status, categoryId])
+  @@index([sellerId, status])
+}
+
+model TemplateMedia {
+  id         String   @id @default(cuid())
+  templateId String
+  key        String
+  alt        String?
+  sortOrder  Int      @default(0)
+  template   Template @relation(fields: [templateId], references: [id], onDelete: Cascade)
+}
+
+model TemplateVersion {
+  id         String         @id @default(cuid())
+  templateId String
+  version    String
+  fileKey    String?
+  fileSize   Int?
+  changelog  String?
+  changes    Json?
+  status     TemplateStatus @default(PENDING_REVIEW)
+  createdAt  DateTime       @default(now())
+  template   Template       @relation(fields: [templateId], references: [id], onDelete: Cascade)
+
+  @@unique([templateId, version])
+}
+
+model Order {
+  id                String         @id @default(cuid())
+  number            String         @unique
+  buyerId           String
+  templateId        String
+  status            OrderStatus    @default(PENDING)
+  priceCents        Int
+  discountCents     Int            @default(0)
+  totalCents        Int
+  commissionRateBps Int
+  commissionCents   Int
+  sellerNetCents    Int
+  currency          String         @default("USD")
+  couponId          String?
+  provider          String?
+  providerRef       String?        @unique
+  paidAt            DateTime?
+  createdAt         DateTime       @default(now())
+  buyer             User           @relation(fields: [buyerId], references: [id])
+  template          Template       @relation(fields: [templateId], references: [id])
+  coupon            Coupon?        @relation(fields: [couponId], references: [id])
+  license           License?
+  fulfillment       Fulfillment?
+  refund            RefundRequest?
+
+  @@index([buyerId, createdAt])
+  @@index([templateId, status])
+}
+
+model License {
+  id         String    @id @default(cuid())
+  key        String    @unique
+  orderId    String    @unique
+  userId     String
+  templateId String
+  revokedAt  DateTime?
+  createdAt  DateTime  @default(now())
+  order      Order     @relation(fields: [orderId], references: [id])
+  user       User      @relation(fields: [userId], references: [id])
+  template   Template  @relation(fields: [templateId], references: [id])
+
+  @@index([userId, templateId])
+}
+
+model Fulfillment {
+  id          String            @id @default(cuid())
+  orderId     String            @unique
+  status      FulfillmentStatus @default(AWAITING_BUYER)
+  buyerEmail  String?
+  note        String?
+  deliveredAt DateTime?
+  order       Order             @relation(fields: [orderId], references: [id])
+}
+
+model RefundRequest {
+  id        String       @id @default(cuid())
+  orderId   String       @unique
+  reason    String
+  status    RefundStatus @default(REQUESTED)
+  adminNote String?
+  createdAt DateTime     @default(now())
+  order     Order        @relation(fields: [orderId], references: [id])
+}
+
+model LedgerEntry {
+  id          String        @id @default(cuid())
+  sellerId    String
+  type        LedgerType
+  amountCents Int
+  availableAt DateTime
+  orderId     String?
+  payoutId    String?
+  createdAt   DateTime      @default(now())
+  seller      SellerProfile @relation(fields: [sellerId], references: [id])
+
+  @@unique([orderId, type])
+  @@index([sellerId, availableAt])
+}
+
+model Payout {
+  id          String        @id @default(cuid())
+  sellerId    String
+  amountCents Int
+  status      PayoutStatus  @default(REQUESTED)
+  reference   String?
+  note        String?
+  createdAt   DateTime      @default(now())
+  paidAt      DateTime?
+  seller      SellerProfile @relation(fields: [sellerId], references: [id])
+}
+
+model Coupon {
+  id        String        @id @default(cuid())
+  sellerId  String
+  code      String        @unique
+  type      DiscountType
+  value     Int
+  maxUses   Int?
+  usedCount Int           @default(0)
+  expiresAt DateTime?
+  active    Boolean       @default(true)
+  seller    SellerProfile @relation(fields: [sellerId], references: [id])
+  orders    Order[]
+}
+
+model Review {
+  id          String   @id @default(cuid())
+  templateId  String
+  userId      String
+  rating      Int
+  comment     String
+  sellerReply String?
+  hidden      Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  template    Template @relation(fields: [templateId], references: [id])
+  user        User     @relation(fields: [userId], references: [id])
+
+  @@unique([templateId, userId])
+}
+
+model WishlistItem {
+  userId     String
+  templateId String
+  createdAt  DateTime @default(now())
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  template   Template @relation(fields: [templateId], references: [id], onDelete: Cascade)
+
+  @@id([userId, templateId])
+}
+
+model Ticket {
+  id         String          @id @default(cuid())
+  userId     String
+  templateId String?
+  subject    String
+  status     TicketStatus    @default(OPEN)
+  createdAt  DateTime        @default(now())
+  updatedAt  DateTime        @updatedAt
+  user       User            @relation(fields: [userId], references: [id])
+  template   Template?       @relation(fields: [templateId], references: [id])
+  messages   TicketMessage[]
+}
+
+model TicketMessage {
+  id        String   @id @default(cuid())
+  ticketId  String
+  authorId  String
+  body      String
+  createdAt DateTime @default(now())
+  ticket    Ticket   @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  author    User     @relation(fields: [authorId], references: [id])
+}
+
+model Setting {
+  key   String @id
+  value Json
+}
+
+model WebhookEvent {
+  id        String   @id
+  provider  String
+  type      String
+  createdAt DateTime @default(now())
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  actorId   String
+  action    String
+  entity    String
+  entityId  String
+  meta      Json?
+  createdAt DateTime @default(now())
+  actor     User     @relation(fields: [actorId], references: [id])
+}

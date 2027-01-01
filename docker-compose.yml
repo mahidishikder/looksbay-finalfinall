@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:17
+    container_name: looksbay-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-looksbay}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-looksbay}
+      POSTGRES_DB: ${POSTGRES_DB:-looksbay}
+    ports:
+      - "${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-looksbay} -d ${POSTGRES_DB:-looksbay}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgdata:
