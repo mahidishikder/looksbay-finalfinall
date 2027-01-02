@@ -41,6 +41,13 @@
         "v_r13a5hpmyd9p0pn",
         "v_6s55f05myd9wc4s"
       ]
+    },
+    "2027-01-02": {
+      "visitors": 1,
+      "pageviews": 4,
+      "visitorIds": [
+        "v_72ab8fff8b244696"
+      ]
     }
   },
   "pages": {
@@ -53,10 +60,10 @@
     "/blog": 1,
     "/about": 1,
     "/services/bespoke-web-design": 1,
-    "/register": 6,
-    "/login": 7,
+    "/register": 8,
+    "/login": 8,
     "/seller": 1,
-    "/dashboard": 6,
+    "/dashboard": 7,
     "/register/seller": 2,
     "/register/admin": 1,
     "/templates/apex-nextjs-saas": 2,
@@ -67,6 +74,34 @@
     "/dashboard/tickets": 1
   },
   "recent": [
+    {
+      "path": "/dashboard",
+      "visitorId": "v_72ab8fff8b244696",
+      "device": "Desktop",
+      "timestamp": "2027-01-02T07:43:07.227Z",
+      "referrer": "Direct"
+    },
+    {
+      "path": "/login",
+      "visitorId": "v_72ab8fff8b244696",
+      "device": "Desktop",
+      "timestamp": "2027-01-02T07:42:38.531Z",
+      "referrer": "Direct"
+    },
+    {
+      "path": "/register",
+      "visitorId": "v_72ab8fff8b244696",
+      "device": "Desktop",
+      "timestamp": "2027-01-02T07:42:37.125Z",
+      "referrer": "Direct"
+    },
+    {
+      "path": "/register",
+      "visitorId": "v_72ab8fff8b244696",
+      "device": "Desktop",
+      "timestamp": "2027-01-02T07:42:34.566Z",
+      "referrer": "Direct"
+    },
     {
       "path": "/dashboard",
       "visitorId": "v_wtjdo21myd5cioc",
