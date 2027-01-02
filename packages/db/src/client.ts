@@ -13,8 +13,13 @@ const globalForPrisma = globalThis as unknown as {
   pgPool?: pg.Pool;
 };
 
+const pgUser = process.env.POSTGRES_USER ?? "looksbay";
+const pgPassword = process.env.POSTGRES_PASSWORD ?? "looksbay";
+const pgDb = process.env.POSTGRES_DB ?? "looksbay";
+const pgPort = process.env.POSTGRES_PORT ?? "5433";
 const connectionString =
-  process.env.DATABASE_URL ?? "postgresql://looksbay:looksbay@localhost:5433/looksbay";
+  process.env.DATABASE_URL ??
+  `postgresql://${pgUser}:${pgPassword}@localhost:${pgPort}/${pgDb}`;
 
 const pool =
   globalForPrisma.pgPool ??

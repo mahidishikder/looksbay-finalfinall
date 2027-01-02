@@ -15,6 +15,7 @@
     "lint": "eslint src",
     "prisma": "prisma",
     "seed": "tsx src/seed.ts",
+    "seed:dummy": "tsx src/seed-dummy.ts",
     "test": "vitest run --passWithNoTests"
   },
   "dependencies": {

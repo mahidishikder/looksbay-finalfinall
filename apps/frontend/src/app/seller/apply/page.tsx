@@ -59,6 +59,28 @@ export default function SellerApplyPage() {
         portfolioUrl: app.portfolioUrl ?? "",
         acceptAgreement: true,
       });
+      return;
+    }
+
+    if (!app) {
+      try {
+        const rawDraft = window.sessionStorage.getItem("looksbay_seller_app_draft");
+        if (rawDraft) {
+          const parsed = JSON.parse(rawDraft) as Partial<FormValues>;
+          if (parsed && parsed.handle && parsed.displayName) {
+            reset({
+              handle: parsed.handle,
+              displayName: parsed.displayName,
+              bio: parsed.bio ?? "",
+              website: parsed.website ?? "",
+              portfolioUrl: parsed.portfolioUrl ?? "",
+              acceptAgreement: true,
+            });
+          }
+        }
+      } catch {
+        // Ignore malformed session draft
+      }
     }
   }, [app, reset]);
 
@@ -69,6 +91,11 @@ export default function SellerApplyPage() {
         method: "POST",
         body: JSON.stringify(values),
       });
+      try {
+        window.sessionStorage.removeItem("looksbay_seller_app_draft");
+      } catch {
+        // Ignore storage errors
+      }
       await queryClient.invalidateQueries({ queryKey: sellerKeys.application() });
       toast.success("Seller application submitted for admin review!");
     } catch (err) {

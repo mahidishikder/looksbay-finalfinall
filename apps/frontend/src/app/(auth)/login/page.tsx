@@ -6,9 +6,15 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { ArrowRight, Lock, Mail } from "lucide-react";
-import { Alert, Button, Card, Input, Label, toast } from "@looksbay/ui";
+import { Lock, Mail } from "lucide-react";
+import { toast } from "@looksbay/ui";
 import { authClient } from "@/lib/auth-client";
+import {
+  AuthDarkInput,
+  AuthDarkPasswordInput,
+  AuthGoogleButton,
+  AuthSplitShell,
+} from "@/components/auth-split-shell";
 
 const loginSchema = z.object({
   email: z.string().email("Enter a valid email address"),
@@ -22,6 +28,7 @@ function LoginInner() {
   const searchParams = useSearchParams();
   const nextPath = searchParams.get("next") || "/dashboard";
   const [serverError, setServerError] = useState<string | null>(null);
+  const [rememberMe, setRememberMe] = useState(true);
   const [googleLoading, setGoogleLoading] = useState(false);
 
   const {
@@ -37,6 +44,7 @@ function LoginInner() {
     const res = await authClient.signIn.email({
       email: values.email,
       password: values.password,
+      rememberMe,
     });
     if (res.error) {
       setServerError(res.error.message || "Invalid email or password");
@@ -61,103 +69,96 @@ function LoginInner() {
   };
 
   return (
-    <div className="min-h-[82vh] flex items-center justify-center bg-[#f5f5f7] px-4 py-14">
-      <Card className="w-full max-w-[460px] p-8 sm:p-10 shadow-card">
-        <div className="mb-7 text-center">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#0077ed]">
-            Looksbay Marketplace
-          </span>
-          <h1 className="mt-2 text-2xl sm:text-3xl font-black tracking-tight text-[#1d1d1f]">
-            Sign In to Your Account
-          </h1>
-          <p className="mt-2 text-sm text-[#59595e]">
-            Access purchases, downloads, seller tools, and support tickets.
-          </p>
-        </div>
-
-        {serverError ? (
-          <Alert variant="destructive" className="mb-5">
-            {serverError}
-          </Alert>
-        ) : null}
-
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-          <div className="space-y-1.5">
-            <Label htmlFor="email">Email Address</Label>
-            <div className="relative">
-              <Mail size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#86868b]" />
-              <Input
-                id="email"
-                type="email"
-                placeholder="name@company.com"
-                className="pl-10"
-                {...register("email")}
-              />
-            </div>
-            {errors.email ? (
-              <p className="text-xs text-red-600">{errors.email.message}</p>
-            ) : null}
-          </div>
-
-          <div className="space-y-1.5">
-            <div className="flex items-center justify-between">
-              <Label htmlFor="password">Password</Label>
-              <Link href="/forgot-password" className="text-xs font-semibold text-[#0077ed] hover:underline">
-                Forgot password?
-              </Link>
-            </div>
-            <div className="relative">
-              <Lock size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#86868b]" />
-              <Input
-                id="password"
-                type="password"
-                placeholder="Enter password"
-                className="pl-10"
-                {...register("password")}
-              />
-            </div>
-            {errors.password ? (
-              <p className="text-xs text-red-600">{errors.password.message}</p>
-            ) : null}
-          </div>
-
-          <Button type="submit" size="lg" className="w-full" disabled={isSubmitting}>
-            {isSubmitting ? "Signing in..." : "Sign In"}
-            <ArrowRight size={16} />
-          </Button>
-        </form>
-
-        <div className="my-5 flex items-center gap-3">
-          <div className="h-px flex-1 bg-black/10" />
-          <span className="text-xs text-[#59595e]">or</span>
-          <div className="h-px flex-1 bg-black/10" />
-        </div>
-
-        <Button
-          type="button"
-          variant="outline"
-          size="lg"
-          className="w-full"
-          disabled={googleLoading}
-          onClick={handleGoogleSignIn}
+    <AuthSplitShell title="Welcome Back" subtitle="Sign in to continue.">
+      {serverError ? (
+        <div
+          role="alert"
+          className="mb-4 rounded-lg border border-red-500/30 bg-red-500/10 px-3.5 py-2.5 text-xs text-red-300"
         >
-          {googleLoading ? "Connecting..." : "Continue with Google"}
-        </Button>
+          {serverError}
+        </div>
+      ) : null}
 
-        <p className="mt-6 text-center text-xs text-[#59595e]">
-          Don&apos;t have an account?{" "}
-          <Link href="/register" className="font-bold text-[#0077ed] hover:underline">
-            Create Account
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+        <div className="space-y-1.5">
+          <label htmlFor="email" className="block text-xs font-medium text-[#d4d4d8]">
+            Email Address
+          </label>
+          <AuthDarkInput
+            id="email"
+            type="email"
+            placeholder="Enter your email address"
+            icon={<Mail className="h-4 w-4" />}
+            {...register("email")}
+          />
+          {errors.email ? (
+            <p className="text-xs text-red-400">{errors.email.message}</p>
+          ) : null}
+        </div>
+
+        <div className="space-y-1.5">
+          <label htmlFor="password" className="block text-xs font-medium text-[#d4d4d8]">
+            Password
+          </label>
+          <AuthDarkPasswordInput
+            id="password"
+            placeholder="Enter your password"
+            icon={<Lock className="h-4 w-4" />}
+            {...register("password")}
+          />
+          {errors.password ? (
+            <p className="text-xs text-red-400">{errors.password.message}</p>
+          ) : null}
+        </div>
+
+        <div className="flex items-center justify-between text-xs">
+          <label className="inline-flex cursor-pointer items-center gap-2 text-[#d4d4d8]">
+            <input
+              type="checkbox"
+              checked={rememberMe}
+              onChange={(e) => setRememberMe(e.target.checked)}
+              className="size-4 rounded border border-white/20 bg-[#141414] accent-[#e5e5e5]"
+            />
+            <span>Remember me</span>
+          </label>
+          <Link
+            href="/forgot-password"
+            className="font-medium text-[#a1a1a1] hover:text-[#fafafa] transition-colors"
+          >
+            Forgot Password?
           </Link>
-        </p>
-      </Card>
-    </div>
+        </div>
+
+        <button
+          type="submit"
+          disabled={isSubmitting}
+          className="h-10 w-full rounded-lg bg-[#e5e5e5] px-4 text-sm font-semibold text-[#171717] transition-colors hover:bg-white disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          {isSubmitting ? "Signing in..." : "Sign in"}
+        </button>
+      </form>
+
+      <div className="my-5 flex items-center gap-3">
+        <div className="h-px flex-1 bg-white/10" />
+        <span className="text-xs text-[#737373]">Or continue with</span>
+        <div className="h-px flex-1 bg-white/10" />
+      </div>
+
+      <AuthGoogleButton loading={googleLoading} onClick={handleGoogleSignIn} />
+
+      <p className="mt-6 text-center text-xs text-[#a1a1a1]">
+        Don&apos;t have an account?{" "}
+        <Link href="/register" className="font-semibold text-[#fafafa] hover:underline">
+          Create an account
+        </Link>
+      </p>
+    </AuthSplitShell>
   );
 }
 
 export default function LoginPage() {
   return (
-    <Suspense fallback={<div className="min-h-[80vh] bg-[#f5f5f7]" />}>
+    <Suspense fallback={<div className="min-h-screen bg-[#0a0a0a]" />}>
       <LoginInner />
     </Suspense>
   );

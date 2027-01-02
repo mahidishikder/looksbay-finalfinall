@@ -23,7 +23,8 @@ function getBaseUrl(): string {
   if (typeof window !== "undefined") {
     return "";
   }
-  return process.env.API_INTERNAL_URL || "http://localhost:4000";
+  const apiPort = process.env.API_PORT || "4000";
+  return process.env.API_INTERNAL_URL || `http://localhost:${apiPort}`;
 }
 
 export async function apiRequest<T>(

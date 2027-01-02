@@ -12,6 +12,7 @@ import { csrfOriginCheck } from "./middleware/csrf.js";
 import { errorHandler, notFoundHandler } from "./middleware/error.js";
 import { authLimiter, generalApiLimiter } from "./middleware/rate-limit.js";
 import { adminRouter } from "./modules/admin/admin.routes.js";
+import { authOnboardingRouter } from "./modules/auth/auth.routes.js";
 import { buyerRouter } from "./modules/buyer/buyer.routes.js";
 import { catalogRouter } from "./modules/catalog/catalog.routes.js";
 import { mockCheckoutRouter, webhookRouter } from "./modules/commerce/webhooks.routes.js";
@@ -38,7 +39,8 @@ export function createApp(): Express {
 
   const allowedOrigins = [env.WEB_URL, env.BETTER_AUTH_URL];
   if (env.NODE_ENV !== "production") {
-    allowedOrigins.push("http://localhost:3000", "http://127.0.0.1:3000");
+    const webPort = String(env.WEB_PORT);
+    allowedOrigins.push(`http://localhost:${webPort}`, `http://127.0.0.1:${webPort}`);
   }
 
   app.use(
@@ -88,6 +90,7 @@ export function createApp(): Express {
 
   const apiRouter: Router = Router();
   apiRouter.use(generalApiLimiter);
+  apiRouter.use("/auth", authOnboardingRouter);
   apiRouter.use(catalogRouter);
   apiRouter.use("/mock-checkout", mockCheckoutRouter);
   apiRouter.use("/seller", sellerRouter);

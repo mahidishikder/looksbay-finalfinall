@@ -11,9 +11,12 @@ function getAllowedOrigins(): Set<string> {
     new URL(env.API_INTERNAL_URL).origin,
   ]);
   if (env.NODE_ENV !== "production") {
-    origins.add("http://localhost:3000");
-    origins.add("http://127.0.0.1:3000");
-    origins.add("http://localhost:4000");
+    const webPort = String(env.WEB_PORT);
+    const apiPort = String(env.API_PORT);
+    origins.add(`http://localhost:${webPort}`);
+    origins.add(`http://127.0.0.1:${webPort}`);
+    origins.add(`http://localhost:${apiPort}`);
+    origins.add(`http://127.0.0.1:${apiPort}`);
   }
   return origins;
 }

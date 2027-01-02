@@ -7,3 +7,4 @@ export * from "./schemas/catalog.schema.js";
 export * from "./schemas/buyer.schema.js";
 export * from "./schemas/seller.schema.js";
 export * from "./schemas/admin.schema.js";
+export * from "./schemas/auth.schema.js";

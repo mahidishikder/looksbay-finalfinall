@@ -21,7 +21,8 @@ const nextConfig: NextConfig = {
     ],
   },
   async rewrites() {
-    const apiUrl = process.env.API_INTERNAL_URL || "http://localhost:4000";
+    const apiPort = process.env.API_PORT || "4000";
+    const apiUrl = process.env.API_INTERNAL_URL || `http://localhost:${apiPort}`;
     return [
       {
         source: "/api/auth/:path*",

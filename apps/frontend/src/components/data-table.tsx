@@ -133,13 +133,13 @@ export function DataTable<TData>({
             <div className="relative w-full sm:max-w-xs">
               <Search
                 size={15}
-                className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#86868b]"
+                className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground"
               />
               <Input
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
                 placeholder={searchPlaceholder}
-                className="pl-9"
+                className="rounded-lg pl-9"
                 aria-label={searchPlaceholder}
               />
             </div>
@@ -173,7 +173,7 @@ export function DataTable<TData>({
                           <button
                             type="button"
                             onClick={header.column.getToggleSortingHandler()}
-                            className="inline-flex items-center gap-1.5 font-bold uppercase tracking-wider hover:text-[#1d1d1f]"
+                            className="inline-flex items-center gap-1.5 font-bold uppercase tracking-wider hover:text-foreground"
                           >
                             {flexRender(header.column.columnDef.header, header.getContext())}
                             {sorted === "asc" ? (
@@ -206,14 +206,15 @@ export function DataTable<TData>({
             </TableBody>
           </Table>
 
-          <div className="flex flex-col gap-3 border-t border-black/8 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-xs text-[#59595e]">
+          <div className="flex flex-col gap-3 border-t border-border px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-xs text-muted-foreground">
               Page {meta?.page ?? currentPage} of {totalPages} ({meta?.total ?? data.length} total)
             </p>
             <div className="flex items-center gap-2">
               <Button
                 variant="outline"
                 size="sm"
+                className="rounded-lg"
                 disabled={currentPage <= 1}
                 onClick={() => updateParams({ page: String(Math.max(1, currentPage - 1)) })}
               >
@@ -223,6 +224,7 @@ export function DataTable<TData>({
               <Button
                 variant="outline"
                 size="sm"
+                className="rounded-lg"
                 disabled={currentPage >= totalPages}
                 onClick={() => updateParams({ page: String(currentPage + 1) })}
               >

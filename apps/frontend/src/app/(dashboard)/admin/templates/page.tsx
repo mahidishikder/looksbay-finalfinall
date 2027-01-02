@@ -230,7 +230,7 @@ function AdminTemplatesInner() {
               router.replace(`${pathname}?${next.toString()}`, { scroll: false });
             }}
             aria-label="Filter templates by status"
-            className="h-10 rounded-xl border border-black/12 bg-white px-3 text-sm"
+            className="h-10 rounded-xl border border-input bg-card px-3 text-sm text-foreground"
           >
             <option value="">All Statuses</option>
             {TEMPLATE_STATUSES.map((s) => (

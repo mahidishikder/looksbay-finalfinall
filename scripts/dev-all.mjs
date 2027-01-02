@@ -1,8 +1,69 @@
 #!/usr/bin/env node
 
+import "dotenv/config";
 import { spawn, execFileSync } from "node:child_process";
 import net from "node:net";
 import readline from "node:readline";
+
+const POSTGRES_USER = process.env.POSTGRES_USER || "looksbay";
+const POSTGRES_PASSWORD = process.env.POSTGRES_PASSWORD || "looksbay";
+const POSTGRES_DB = process.env.POSTGRES_DB || "looksbay";
+const POSTGRES_PORT = Number(process.env.POSTGRES_PORT || 5433);
+const API_PORT = Number(process.env.API_PORT || 4000);
+const WEB_PORT = Number(process.env.WEB_PORT || process.env.PORT || 3000);
+
+function syncLocalPort(urlValue, port, fallbackPath = "") {
+  const fallback = `http://localhost:${port}${fallbackPath}`;
+  if (!urlValue) return fallback;
+  try {
+    const parsed = new URL(urlValue);
+    if (parsed.hostname === "localhost" || parsed.hostname === "127.0.0.1") {
+      parsed.port = String(port);
+      return parsed.toString().replace(/\/$/, "");
+    }
+    return urlValue;
+  } catch {
+    return fallback;
+  }
+}
+
+const WEB_URL = syncLocalPort(process.env.WEB_URL, WEB_PORT);
+const BETTER_AUTH_URL = syncLocalPort(process.env.BETTER_AUTH_URL, WEB_PORT);
+const NEXT_PUBLIC_APP_URL = syncLocalPort(process.env.NEXT_PUBLIC_APP_URL, WEB_PORT);
+const API_INTERNAL_URL = syncLocalPort(process.env.API_INTERNAL_URL, API_PORT);
+const S3_PUBLIC_URL = process.env.S3_PUBLIC_URL
+  ? syncLocalPort(process.env.S3_PUBLIC_URL, API_PORT)
+  : `http://localhost:${API_PORT}/api/v1/storage/public`;
+
+function syncPgPort(dbUrl) {
+  const fallback = `postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@localhost:${POSTGRES_PORT}/${POSTGRES_DB}`;
+  if (!dbUrl) return fallback;
+  try {
+    const parsed = new URL(dbUrl);
+    if (parsed.hostname === "localhost" || parsed.hostname === "127.0.0.1") {
+      parsed.port = String(POSTGRES_PORT);
+      return parsed.toString();
+    }
+    return dbUrl;
+  } catch {
+    return fallback;
+  }
+}
+
+const childEnv = {
+  ...process.env,
+  FORCE_COLOR: "1",
+  POSTGRES_PORT: String(POSTGRES_PORT),
+  DATABASE_URL: syncPgPort(process.env.DATABASE_URL),
+  API_PORT: String(API_PORT),
+  WEB_PORT: String(WEB_PORT),
+  PORT: String(WEB_PORT),
+  WEB_URL,
+  BETTER_AUTH_URL,
+  API_INTERNAL_URL,
+  NEXT_PUBLIC_APP_URL,
+  S3_PUBLIC_URL,
+};
 
 const C = {
   reset: "\x1b[0m",
@@ -18,8 +79,7 @@ const C = {
 };
 
 function nowTime() {
-  const d = new Date();
-  return d.toTimeString().slice(0, 8);
+  return new Date().toTimeString().slice(0, 8);
 }
 
 function tag(label, color) {
@@ -52,7 +112,7 @@ function runSyncCommand(cmd, args, label, color) {
   return new Promise((resolve, reject) => {
     const child = spawn(cmd, args, {
       stdio: ["ignore", "pipe", "pipe"],
-      env: { ...process.env, FORCE_COLOR: "1" },
+      env: childEnv,
     });
 
     const pipeStream = (stream, isErr) => {
@@ -79,36 +139,48 @@ function runSyncCommand(cmd, args, label, color) {
 }
 
 async function ensurePostgresReady() {
-  logSection("db", C.magenta, "Starting PostgreSQL 17 via Docker Compose...");
+  logSection("db", C.magenta, `Starting PostgreSQL 17 (port ${POSTGRES_PORT}) via Docker Compose...`);
   try {
     await runSyncCommand("docker", ["compose", "up", "-d"], "db", C.magenta);
   } catch (err) {
-    const dbReachable = !(await checkPortFree(5433, "127.0.0.1"));
+    const dbReachable = !(await checkPortFree(POSTGRES_PORT, "127.0.0.1"));
     if (!dbReachable) {
       throw err;
     }
-    logSection("db", C.yellow, "Docker Compose step skipped; port 5433 already active.");
+    logSection(
+      "db",
+      C.yellow,
+      `Docker Compose step skipped; port ${POSTGRES_PORT} already active.`
+    );
   }
 
   for (let i = 0; i < 30; i += 1) {
     try {
       execFileSync(
         "docker",
-        ["exec", "looksbay-postgres", "pg_isready", "-U", "looksbay", "-d", "looksbay"],
+        ["exec", "looksbay-postgres", "pg_isready", "-U", POSTGRES_USER, "-d", POSTGRES_DB],
         { stdio: "ignore" }
       );
-      logSection("db", C.magenta, `${C.green}PostgreSQL 17 healthy on localhost:5433${C.reset}`);
+      logSection(
+        "db",
+        C.magenta,
+        `${C.green}PostgreSQL 17 healthy on localhost:${POSTGRES_PORT}/${POSTGRES_DB}${C.reset}`
+      );
       return;
     } catch {
-      const tcpBusy = !(await checkPortFree(5433, "127.0.0.1"));
+      const tcpBusy = !(await checkPortFree(POSTGRES_PORT, "127.0.0.1"));
       if (tcpBusy && i >= 3) {
-        logSection("db", C.magenta, `${C.green}PostgreSQL port 5433 accepting connections${C.reset}`);
+        logSection(
+          "db",
+          C.magenta,
+          `${C.green}PostgreSQL port ${POSTGRES_PORT} accepting connections${C.reset}`
+        );
         return;
       }
       await new Promise((r) => setTimeout(r, 1000));
     }
   }
-  throw new Error("Timed out waiting for PostgreSQL on port 5433");
+  throw new Error(`Timed out waiting for PostgreSQL on port ${POSTGRES_PORT}`);
 }
 
 function formatPinoLevel(levelNum) {
@@ -180,18 +252,22 @@ async function main() {
   console.log(`${C.bold}${C.cyan}======================================================================${C.reset}`);
 
   const [apiFree, webFree] = await Promise.all([
-    checkPortFree(4000),
-    checkPortFree(3000),
+    checkPortFree(API_PORT),
+    checkPortFree(WEB_PORT),
   ]);
 
   if (!apiFree || !webFree) {
     if (!apiFree) {
-      logSection("setup", C.red, "Port 4000 (Backend API) is already in use.");
+      logSection("setup", C.red, `Port ${API_PORT} (Backend API) is already in use.`);
     }
     if (!webFree) {
-      logSection("setup", C.red, "Port 3000 (Frontend Web) is already in use.");
+      logSection("setup", C.red, `Port ${WEB_PORT} (Frontend Web) is already in use.`);
     }
-    logSection("setup", C.yellow, "Stop the existing process (check: lsof -i :3000 -i :4000) and run pnpm dev:all again.");
+    logSection(
+      "setup",
+      C.yellow,
+      `Stop the existing process (check: lsof -i :${WEB_PORT} -i :${API_PORT}) and run pnpm dev:all again.`
+    );
     process.exit(1);
   }
 
@@ -211,9 +287,9 @@ async function main() {
         "looksbay-postgres",
         "psql",
         "-U",
-        "looksbay",
+        POSTGRES_USER,
         "-d",
-        "looksbay",
+        POSTGRES_DB,
         "-Atc",
         'SELECT COUNT(*) FROM "Category";',
       ],
@@ -230,7 +306,11 @@ async function main() {
   }
 
   console.log("");
-  logSection("setup", C.cyan, "Launching Backend API (:4000) and Next.js Frontend (:3000)...");
+  logSection(
+    "setup",
+    C.cyan,
+    `Launching Backend API (:${API_PORT}) and Next.js Frontend (:${WEB_PORT})...`
+  );
 
   let shuttingDown = false;
   let suppressHealthLogs = true;
@@ -240,7 +320,7 @@ async function main() {
     const child = spawn(command, args, {
       detached: true,
       stdio: ["ignore", "pipe", "pipe"],
-      env: { ...process.env, FORCE_COLOR: "1" },
+      env: childEnv,
     });
 
     children.push({ label, child });
@@ -315,9 +395,10 @@ async function main() {
     return trimmed ? trimmed : null;
   });
 
+  const apiCheckUrl = `${API_INTERNAL_URL}/health`;
   const [apiReady, webReady] = await Promise.all([
-    waitForUrl("http://127.0.0.1:4000/health"),
-    waitForUrl("http://localhost:3000"),
+    waitForUrl(apiCheckUrl),
+    waitForUrl(WEB_URL),
   ]);
   suppressHealthLogs = false;
 
@@ -326,10 +407,10 @@ async function main() {
     console.log(`${C.bold}${C.green}======================================================================${C.reset}`);
     console.log(`${C.bold}${C.green}  ALL SERVICES READY — ORGANIZED FULL-STACK MODE${C.reset}`);
     console.log(`${C.green}----------------------------------------------------------------------${C.reset}`);
-    console.log(`  ${C.bold}Frontend (Next.js 16) :${C.reset} http://localhost:3000`);
-    console.log(`  ${C.bold}Marketplace Catalog   :${C.reset} http://localhost:3000/templates`);
-    console.log(`  ${C.bold}Backend API (Express) :${C.reset} http://localhost:4000  (health: /health)`);
-    console.log(`  ${C.bold}PostgreSQL 17         :${C.reset} localhost:5433/looksbay`);
+    console.log(`  ${C.bold}Frontend (Next.js 16) :${C.reset} ${WEB_URL}`);
+    console.log(`  ${C.bold}Marketplace Catalog   :${C.reset} ${WEB_URL}/templates`);
+    console.log(`  ${C.bold}Backend API (Express) :${C.reset} ${API_INTERNAL_URL}  (health: /health)`);
+    console.log(`  ${C.bold}PostgreSQL 17         :${C.reset} localhost:${POSTGRES_PORT}/${POSTGRES_DB}`);
     console.log(`${C.green}----------------------------------------------------------------------${C.reset}`);
     console.log(`  ${C.bold}Demo Accounts:${C.reset}`);
     console.log(`    Admin  : admin@looksbay.com   / AdminPassword123!`);

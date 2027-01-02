@@ -21,7 +21,8 @@ export function registerAuthEmailHandlers(handlers: AuthEmailHandlers): void {
   emailHandlers.sendResetPassword = handlers.sendResetPassword;
 }
 
-const webUrl = process.env.WEB_URL || "http://localhost:3000";
+const webPort = process.env.WEB_PORT || "3000";
+const webUrl = process.env.WEB_URL || `http://localhost:${webPort}`;
 const betterAuthUrl = process.env.BETTER_AUTH_URL || webUrl;
 const secret =
   process.env.BETTER_AUTH_SECRET ||
@@ -33,7 +34,7 @@ const trustedOrigins = Array.from(
       webUrl,
       betterAuthUrl,
       ...(process.env.NODE_ENV !== "production"
-        ? ["http://localhost:3000", "http://127.0.0.1:3000"]
+        ? [`http://localhost:${webPort}`, `http://127.0.0.1:${webPort}`]
         : []),
     ].filter(Boolean)
   )
@@ -123,6 +124,16 @@ export interface LooksbayAuth {
   handler: (request: Request) => Promise<Response>;
   api: {
     getSession: (opts: { headers: Headers }) => Promise<LooksbayAuthSession | null>;
+    signUpEmail: (opts: {
+      body: {
+        name: string;
+        email: string;
+        password: string;
+        callbackURL?: string;
+      };
+      headers?: Headers;
+      asResponse: true;
+    }) => Promise<Response>;
   };
 }
 

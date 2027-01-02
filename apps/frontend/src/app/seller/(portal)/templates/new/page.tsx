@@ -230,7 +230,7 @@ export default function NewTemplateWizardPage() {
                   id="tpl-cat"
                   value={categoryId || categories[0]?.id || ""}
                   onChange={(e) => setCategoryId(e.target.value)}
-                  className="flex h-10 w-full rounded-xl border border-black/12 bg-white px-3 text-sm"
+                  className="flex h-10 w-full rounded-xl border border-input bg-card px-3 text-sm text-foreground"
                 >
                   {categories.map((c) => (
                     <option key={c.id} value={c.id}>
@@ -245,7 +245,7 @@ export default function NewTemplateWizardPage() {
                   id="tpl-platform"
                   value={platform}
                   onChange={(e) => setPlatform(e.target.value as Platform)}
-                  className="flex h-10 w-full rounded-xl border border-black/12 bg-white px-3 text-sm"
+                  className="flex h-10 w-full rounded-xl border border-input bg-card px-3 text-sm text-foreground"
                 >
                   {PLATFORMS.map((p) => (
                     <option key={p} value={p}>
@@ -260,7 +260,7 @@ export default function NewTemplateWizardPage() {
                   id="tpl-delivery"
                   value={deliveryType}
                   onChange={(e) => setDeliveryType(e.target.value as DeliveryType)}
-                  className="flex h-10 w-full rounded-xl border border-black/12 bg-white px-3 text-sm"
+                  className="flex h-10 w-full rounded-xl border border-input bg-card px-3 text-sm text-foreground"
                 >
                   {DELIVERY_TYPES.map((d) => (
                     <option key={d} value={d}>

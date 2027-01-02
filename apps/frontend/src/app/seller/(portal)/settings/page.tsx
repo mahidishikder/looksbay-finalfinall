@@ -153,7 +153,7 @@ export default function SellerSettingsPage() {
                       e.target.value as "bank" | "payoneer" | "wise" | "bkash_nagad"
                     )
                   }
-                  className="flex h-10 w-full rounded-xl border border-black/12 bg-white px-3 text-sm"
+                  className="flex h-10 w-full rounded-xl border border-input bg-card px-3 text-sm text-foreground"
                 >
                   <option value="bank">Bank Transfer</option>
                   <option value="payoneer">Payoneer</option>

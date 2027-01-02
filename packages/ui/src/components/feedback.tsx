@@ -4,14 +4,14 @@ import { cn } from "../lib/utils.js";
 export function Skeleton({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn("animate-pulse rounded-xl bg-[#e5e5ea]/70", className)}
+      className={cn("animate-pulse rounded-xl bg-muted", className)}
       {...props}
     />
   );
 }
 
 export function Separator({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn("h-px w-full bg-[#e5e5ea]", className)} {...props} />;
+  return <div className={cn("h-px w-full bg-border", className)} {...props} />;
 }
 
 export function Alert({
@@ -22,10 +22,10 @@ export function Alert({
   variant?: "default" | "destructive" | "success" | "warning";
 }) {
   const styles = {
-    default: "border-[#0077ed]/20 bg-[#0077ed]/5 text-[#1d1d1f]",
-    destructive: "border-red-200 bg-red-50 text-red-700",
-    success: "border-emerald-200 bg-emerald-50 text-emerald-800",
-    warning: "border-amber-200 bg-amber-50 text-amber-800",
+    default: "border-border bg-accent/60 text-foreground",
+    destructive: "border-red-500/30 bg-red-500/10 text-red-700 dark:text-red-300",
+    success: "border-teal-500/30 bg-teal-500/10 text-emerald-800 dark:text-teal-300",
+    warning: "border-amber-500/30 bg-amber-500/10 text-amber-800 dark:text-amber-300",
   }[variant];
 
   return (

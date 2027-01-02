@@ -34,11 +34,11 @@ export function EmptyState({
 }) {
   return (
     <Card className="flex flex-col items-center justify-center p-10 text-center">
-      <div className="mb-4 grid size-12 place-items-center rounded-full bg-[#f5f5f7] text-[#59595e]">
+      <div className="mb-4 grid size-12 place-items-center rounded-full bg-muted text-muted-foreground">
         {icon ?? <Inbox size={22} />}
       </div>
-      <h3 className="text-lg font-bold text-[#1d1d1f]">{title}</h3>
-      <p className="mt-1.5 max-w-md text-sm text-[#59595e]">{description}</p>
+      <h3 className="text-lg font-bold text-foreground">{title}</h3>
+      <p className="mt-1.5 max-w-md text-sm text-muted-foreground">{description}</p>
       {action ? <div className="mt-5">{action}</div> : null}
     </Card>
   );
@@ -54,16 +54,16 @@ export function ErrorState({
   onRetry?: () => void;
 }) {
   return (
-    <Card className="flex flex-col items-center justify-center border-red-200 bg-red-50/40 p-10 text-center">
-      <div className="mb-4 grid size-12 place-items-center rounded-full bg-red-100 text-red-600">
+    <Card className="flex flex-col items-center justify-center border-red-500/30 bg-red-500/10 p-10 text-center">
+      <div className="mb-4 grid size-12 place-items-center rounded-full bg-red-500/20 text-red-500">
         <AlertCircle size={22} />
       </div>
-      <h3 className="text-lg font-bold text-[#1d1d1f]">{title}</h3>
-      <p className="mt-1.5 max-w-md text-sm text-[#59595e]">
+      <h3 className="text-lg font-bold text-foreground">{title}</h3>
+      <p className="mt-1.5 max-w-md text-sm text-muted-foreground">
         {message || "Something went wrong while fetching records. Please try again."}
       </p>
       {onRetry ? (
-        <Button variant="outline" size="sm" onClick={onRetry} className="mt-5">
+        <Button variant="outline" size="sm" onClick={onRetry} className="mt-5 rounded-lg">
           <RotateCcw size={14} />
           Retry
         </Button>

@@ -12,10 +12,21 @@ const AiAssistant = dynamic(
 
 export function SiteShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const isAdmin = pathname?.startsWith("/admin");
+  const isPanelRoute =
+    pathname?.startsWith("/admin") ||
+    pathname?.startsWith("/dashboard") ||
+    (pathname?.startsWith("/seller") && !pathname.startsWith("/seller/apply"));
 
-  if (isAdmin) {
-    return <main className="min-h-screen w-full bg-[#F5F5F7]">{children}</main>;
+  const isAuthRoute =
+    pathname === "/login" ||
+    pathname === "/signup" ||
+    pathname?.startsWith("/register") ||
+    pathname?.startsWith("/forgot-password") ||
+    pathname?.startsWith("/reset-password") ||
+    pathname?.startsWith("/verify-email");
+
+  if (isPanelRoute || isAuthRoute) {
+    return <main className="min-h-screen w-full">{children}</main>;
   }
 
   return (

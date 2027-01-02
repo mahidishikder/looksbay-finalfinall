@@ -28,20 +28,325 @@
         "v_524f708mvkl8ddn",
         "v_qv6kdl2mvjzmgbj"
       ]
+    },
+    "2027-01-01": {
+      "visitors": 7,
+      "pageviews": 40,
+      "visitorIds": [
+        "v_wtjdo21myd5cioc",
+        "v_7tneejwmyd8nnby",
+        "v_r4u7oezmyd8s9l8",
+        "v_qknr8cwmyd8ysn9",
+        "v_15aeipqmyd9lqmc",
+        "v_r13a5hpmyd9p0pn",
+        "v_6s55f05myd9wc4s"
+      ]
     }
   },
   "pages": {
-    "/contact": 21,
-    "/": 21,
+    "/contact": 22,
+    "/": 24,
     "/services": 2,
     "/services/dedicated-support": 1,
     "/templates/good-vibes": 1,
-    "/portfolio": 1,
+    "/portfolio": 2,
     "/blog": 1,
     "/about": 1,
-    "/services/bespoke-web-design": 1
+    "/services/bespoke-web-design": 1,
+    "/register": 6,
+    "/login": 7,
+    "/seller": 1,
+    "/dashboard": 6,
+    "/register/seller": 2,
+    "/register/admin": 1,
+    "/templates/apex-nextjs-saas": 2,
+    "/dashboard/purchases": 2,
+    "/dashboard/wishlist": 2,
+    "/dashboard/settings": 4,
+    "/dashboard/reviews": 1,
+    "/dashboard/tickets": 1
   },
   "recent": [
+    {
+      "path": "/dashboard",
+      "visitorId": "v_wtjdo21myd5cioc",
+      "device": "Desktop",
+      "timestamp": "2027-01-01T17:41:13.540Z",
+      "referrer": "Direct"
+    },
+    {
+      "path": "/dashboard/tickets",
+      "visitorId": "v_wtjdo21myd5cioc",
+      "device": "Desktop",
+      "timestamp": "2027-01-01T17:41:11.601Z",
+      "referrer": "Direct"
+    },
+    {
+      "path": "/dashboard",
+      "visitorId": "v_wtjdo21myd5cioc",
+      "device": "Desktop",
+      "timestamp": "2027-01-01T17:40:55.723Z",
+      "referrer": "Direct"
+    },
+    {
+      "path": "/dashboard/settings",
+      "visitorId": "v_wtjdo21myd5cioc",
+      "device": "Desktop",
+      "timestamp": "2027-01-01T17:40:52.061Z",
+      "referrer": "Direct"
+    },
+    {
+      "path": "/dashboard/settings",
+      "visitorId": "v_wtjdo21myd5cioc",
+      "device": "Desktop",
+      "timestamp": "2027-01-01T17:40:49.582Z",
+      "referrer": "Direct"
+    },
+    {
+      "path": "/dashboard/wishlist",
+      "visitorId": "v_wtjdo21myd5cioc",
+      "device": "Desktop",
+      "timestamp": "2027-01-01T17:40:47.407Z",
+      "referrer": "Direct"
+    },
+    {
+      "path": "/dashboard",
+      "visitorId": "v_wtjdo21myd5cioc",
+      "device": "Desktop",
+      "timestamp": "2027-01-01T17:40:42.848Z",
+      "referrer": "Direct"
+    },
+    {
+      "path": "/dashboard/settings",
+      "visitorId": "v_wtjdo21myd5cioc",
+      "device": "Desktop",
+      "timestamp": "2027-01-01T17:40:40.541Z",
+      "referrer": "Direct"
+    },
+    {
+      "path": "/dashboard/reviews",
+      "visitorId": "v_wtjdo21myd5cioc",
+      "device": "Desktop",
+      "timestamp": "2027-01-01T17:40:39.198Z",
+      "referrer": "Direct"
+    },
+    {
+      "path": "/dashboard",
+      "visitorId": "v_wtjdo21myd5cioc",
+      "device": "Desktop",
+      "timestamp": "2027-01-01T17:40:36.101Z",
+      "referrer": "Direct"
+    },
+    {
+      "path": "/dashboard/purchases",
+      "visitorId": "v_wtjdo21myd5cioc",
+      "device": "Desktop",
+      "timestamp": "2027-01-01T17:40:33.838Z",
+      "referrer": "Direct"
+    },
+    {
+      "path": "/login",
+      "visitorId": "v_wtjdo21myd5cioc",
+      "device": "Desktop",
+      "timestamp": "2027-01-01T17:40:20.470Z",
+      "referrer": "Direct"
+    },
+    {
+      "path": "/dashboard/settings",
+      "visitorId": "v_wtjdo21myd5cioc",
+      "device": "Desktop",
+      "timestamp": "2027-01-01T17:39:55.254Z",
+      "referrer": "Direct"
+    },
+    {
+      "path": "/dashboard/wishlist",
+      "visitorId": "v_wtjdo21myd5cioc",
+      "device": "Desktop",
+      "timestamp": "2027-01-01T17:39:50.988Z",
+      "referrer": "Direct"
+    },
+    {
+      "path": "/dashboard/purchases",
+      "visitorId": "v_wtjdo21myd5cioc",
+      "device": "Desktop",
+      "timestamp": "2027-01-01T17:39:48.491Z",
+      "referrer": "Direct"
+    },
+    {
+      "path": "/dashboard",
+      "visitorId": "v_wtjdo21myd5cioc",
+      "device": "Desktop",
+      "timestamp": "2027-01-01T17:39:40.749Z",
+      "referrer": "Direct"
+    },
+    {
+      "path": "/templates/apex-nextjs-saas",
+      "visitorId": "v_6s55f05myd9wc4s",
+      "device": "Desktop",
+      "timestamp": "2027-01-01T17:34:55.090Z",
+      "referrer": "Direct"
+    },
+    {
+      "path": "/contact",
+      "visitorId": "v_wtjdo21myd5cioc",
+      "device": "Desktop",
+      "timestamp": "2027-01-01T17:33:59.481Z",
+      "referrer": "Direct"
+    },
+    {
+      "path": "/portfolio",
+      "visitorId": "v_wtjdo21myd5cioc",
+      "device": "Desktop",
+      "timestamp": "2027-01-01T17:33:19.598Z",
+      "referrer": "Direct"
+    },
+    {
+      "path": "/",
+      "visitorId": "v_wtjdo21myd5cioc",
+      "device": "Desktop",
+      "timestamp": "2027-01-01T17:32:28.138Z",
+      "referrer": "Direct"
+    },
+    {
+      "path": "/templates/apex-nextjs-saas",
+      "visitorId": "v_r13a5hpmyd9p0pn",
+      "device": "Desktop",
+      "timestamp": "2027-01-01T17:29:13.701Z",
+      "referrer": "Direct"
+    },
+    {
+      "path": "/login",
+      "visitorId": "v_wtjdo21myd5cioc",
+      "device": "Desktop",
+      "timestamp": "2027-01-01T17:28:41.052Z",
+      "referrer": "Direct"
+    },
+    {
+      "path": "/register",
+      "visitorId": "v_wtjdo21myd5cioc",
+      "device": "Desktop",
+      "timestamp": "2027-01-01T17:28:37.367Z",
+      "referrer": "Direct"
+    },
+    {
+      "path": "/login",
+      "visitorId": "v_15aeipqmyd9lqmc",
+      "device": "Desktop",
+      "timestamp": "2027-01-01T17:26:43.067Z",
+      "referrer": "Direct"
+    },
+    {
+      "path": "/register",
+      "visitorId": "v_15aeipqmyd9lqmc",
+      "device": "Desktop",
+      "timestamp": "2027-01-01T17:26:40.661Z",
+      "referrer": "Direct"
+    },
+    {
+      "path": "/login",
+      "visitorId": "v_wtjdo21myd5cioc",
+      "device": "Desktop",
+      "timestamp": "2027-01-01T17:24:59.437Z",
+      "referrer": "Direct"
+    },
+    {
+      "path": "/register",
+      "visitorId": "v_wtjdo21myd5cioc",
+      "device": "Desktop",
+      "timestamp": "2027-01-01T17:24:55.376Z",
+      "referrer": "Direct"
+    },
+    {
+      "path": "/register/admin",
+      "visitorId": "v_wtjdo21myd5cioc",
+      "device": "Desktop",
+      "timestamp": "2027-01-01T17:24:42.863Z",
+      "referrer": "Direct"
+    },
+    {
+      "path": "/register/seller",
+      "visitorId": "v_wtjdo21myd5cioc",
+      "device": "Desktop",
+      "timestamp": "2027-01-01T17:24:33.498Z",
+      "referrer": "Direct"
+    },
+    {
+      "path": "/register",
+      "visitorId": "v_wtjdo21myd5cioc",
+      "device": "Desktop",
+      "timestamp": "2027-01-01T17:24:31.658Z",
+      "referrer": "Direct"
+    },
+    {
+      "path": "/register/seller",
+      "visitorId": "v_wtjdo21myd5cioc",
+      "device": "Desktop",
+      "timestamp": "2027-01-01T17:24:25.391Z",
+      "referrer": "Direct"
+    },
+    {
+      "path": "/register",
+      "visitorId": "v_wtjdo21myd5cioc",
+      "device": "Desktop",
+      "timestamp": "2027-01-01T17:24:19.807Z",
+      "referrer": "Direct"
+    },
+    {
+      "path": "/login",
+      "visitorId": "v_qknr8cwmyd8ysn9",
+      "device": "Desktop",
+      "timestamp": "2027-01-01T17:08:50.197Z",
+      "referrer": "Direct"
+    },
+    {
+      "path": "/dashboard",
+      "visitorId": "v_r4u7oezmyd8s9l8",
+      "device": "Desktop",
+      "timestamp": "2027-01-01T17:04:57.006Z",
+      "referrer": "Direct"
+    },
+    {
+      "path": "/login",
+      "visitorId": "v_r4u7oezmyd8s9l8",
+      "device": "Desktop",
+      "timestamp": "2027-01-01T17:04:27.548Z",
+      "referrer": "Direct"
+    },
+    {
+      "path": "/seller",
+      "visitorId": "v_r4u7oezmyd8s9l8",
+      "device": "Desktop",
+      "timestamp": "2027-01-01T17:04:26.033Z",
+      "referrer": "Direct"
+    },
+    {
+      "path": "/login",
+      "visitorId": "v_r4u7oezmyd8s9l8",
+      "device": "Desktop",
+      "timestamp": "2027-01-01T17:04:17.982Z",
+      "referrer": "Direct"
+    },
+    {
+      "path": "/",
+      "visitorId": "v_r4u7oezmyd8s9l8",
+      "device": "Desktop",
+      "timestamp": "2027-01-01T17:03:45.563Z",
+      "referrer": "Direct"
+    },
+    {
+      "path": "/register",
+      "visitorId": "v_7tneejwmyd8nnby",
+      "device": "Desktop",
+      "timestamp": "2027-01-01T17:00:10.094Z",
+      "referrer": "Direct"
+    },
+    {
+      "path": "/",
+      "visitorId": "v_wtjdo21myd5cioc",
+      "device": "Desktop",
+      "timestamp": "2027-01-01T15:29:30.378Z",
+      "referrer": "Direct"
+    },
     {
       "path": "/",
       "timestamp": "2026-10-23T06:42:16.714Z",

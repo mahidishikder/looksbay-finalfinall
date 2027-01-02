@@ -7,13 +7,14 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Lock } from "lucide-react";
-import { Alert, Button, Card, Input, Label, toast } from "@looksbay/ui";
+import { toast } from "@looksbay/ui";
 import { authClient } from "@/lib/auth-client";
+import { AuthDarkPasswordInput, AuthSplitShell } from "@/components/auth-split-shell";
 
 const schema = z
   .object({
     password: z.string().min(8, "Password must be at least 8 characters"),
-    confirmPassword: z.string().min(8),
+    confirmPassword: z.string().min(8, "Password must be at least 8 characters"),
   })
   .refine((v) => v.password === v.confirmPassword, {
     path: ["confirmPassword"],
@@ -53,70 +54,71 @@ function ResetPasswordInner() {
   };
 
   return (
-    <div className="min-h-[75vh] flex items-center justify-center bg-[#f5f5f7] px-4 py-14">
-      <Card className="w-full max-w-[440px] p-8 shadow-card space-y-5">
-        <div className="text-center">
-          <h1 className="text-2xl font-black text-[#1d1d1f]">Set New Password</h1>
-          <p className="mt-2 text-sm text-[#59595e]">
-            Choose a strong password for your Looksbay account.
-          </p>
+    <AuthSplitShell
+      title="Set New Password"
+      subtitle="Choose a strong password for your Looksbay account."
+    >
+      {errorMsg ? (
+        <div
+          role="alert"
+          className="mb-4 rounded-lg border border-red-500/30 bg-red-500/10 px-3.5 py-2.5 text-xs text-red-300"
+        >
+          {errorMsg}
+        </div>
+      ) : null}
+
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+        <div className="space-y-1.5">
+          <label htmlFor="password" className="block text-xs font-medium text-[#d4d4d8]">
+            New Password
+          </label>
+          <AuthDarkPasswordInput
+            id="password"
+            placeholder="At least 8 characters"
+            icon={<Lock className="h-4 w-4" />}
+            {...register("password")}
+          />
+          {errors.password ? (
+            <p className="text-xs text-red-400">{errors.password.message}</p>
+          ) : null}
         </div>
 
-        {errorMsg ? <Alert variant="destructive">{errorMsg}</Alert> : null}
+        <div className="space-y-1.5">
+          <label htmlFor="confirmPassword" className="block text-xs font-medium text-[#d4d4d8]">
+            Confirm Password
+          </label>
+          <AuthDarkPasswordInput
+            id="confirmPassword"
+            placeholder="Repeat new password"
+            icon={<Lock className="h-4 w-4" />}
+            {...register("confirmPassword")}
+          />
+          {errors.confirmPassword ? (
+            <p className="text-xs text-red-400">{errors.confirmPassword.message}</p>
+          ) : null}
+        </div>
 
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-          <div className="space-y-1.5">
-            <Label htmlFor="password">New Password</Label>
-            <div className="relative">
-              <Lock size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#86868b]" />
-              <Input
-                id="password"
-                type="password"
-                placeholder="At least 8 characters"
-                className="pl-10"
-                {...register("password")}
-              />
-            </div>
-            {errors.password ? (
-              <p className="text-xs text-red-600">{errors.password.message}</p>
-            ) : null}
-          </div>
+        <button
+          type="submit"
+          disabled={isSubmitting}
+          className="h-10 w-full rounded-lg bg-[#e5e5e5] px-4 text-sm font-semibold text-[#171717] transition-colors hover:bg-white disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          {isSubmitting ? "Updating..." : "Update Password"}
+        </button>
+      </form>
 
-          <div className="space-y-1.5">
-            <Label htmlFor="confirmPassword">Confirm Password</Label>
-            <div className="relative">
-              <Lock size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#86868b]" />
-              <Input
-                id="confirmPassword"
-                type="password"
-                placeholder="Repeat new password"
-                className="pl-10"
-                {...register("confirmPassword")}
-              />
-            </div>
-            {errors.confirmPassword ? (
-              <p className="text-xs text-red-600">{errors.confirmPassword.message}</p>
-            ) : null}
-          </div>
-
-          <Button type="submit" size="lg" className="w-full" disabled={isSubmitting}>
-            {isSubmitting ? "Updating..." : "Update Password"}
-          </Button>
-        </form>
-
-        <p className="text-center text-xs text-[#59595e]">
-          <Link href="/login" className="font-bold text-[#0077ed] hover:underline">
-            Back to Sign In
-          </Link>
-        </p>
-      </Card>
-    </div>
+      <p className="mt-6 text-center text-xs text-[#a1a1a1]">
+        <Link href="/login" className="font-semibold text-[#fafafa] hover:underline">
+          Back to Sign in
+        </Link>
+      </p>
+    </AuthSplitShell>
   );
 }
 
 export default function ResetPasswordPage() {
   return (
-    <Suspense fallback={<div className="min-h-[75vh] bg-[#f5f5f7]" />}>
+    <Suspense fallback={<div className="min-h-screen bg-[#0a0a0a]" />}>
       <ResetPasswordInner />
     </Suspense>
   );

@@ -108,7 +108,7 @@ export default function BuyerReviewsPage() {
                   required
                   value={selectedTemplateId}
                   onChange={(e) => setSelectedTemplateId(e.target.value)}
-                  className="flex h-10 w-full rounded-xl border border-black/12 bg-white px-3 text-sm"
+                  className="flex h-10 w-full rounded-xl border border-input bg-card px-3 text-sm text-foreground"
                 >
                   <option value="">Select template...</option>
                   {activeLicenses.map((lic) => (
@@ -124,7 +124,7 @@ export default function BuyerReviewsPage() {
                   id="rev-rating"
                   value={rating}
                   onChange={(e) => setRating(Number(e.target.value))}
-                  className="flex h-10 w-full rounded-xl border border-black/12 bg-white px-3 text-sm"
+                  className="flex h-10 w-full rounded-xl border border-input bg-card px-3 text-sm text-foreground"
                 >
                   {[5, 4, 3, 2, 1].map((n) => (
                     <option key={n} value={n}>

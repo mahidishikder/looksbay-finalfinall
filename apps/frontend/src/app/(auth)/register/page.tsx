@@ -5,18 +5,16 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
-import { ArrowRight, Lock, Mail, User } from "lucide-react";
-import { Alert, Button, Card, Input, Label, toast } from "@looksbay/ui";
+import { Lock, Mail, User } from "lucide-react";
+import { registerUserSchema, type RegisterUserInput } from "@looksbay/shared";
+import { toast } from "@looksbay/ui";
 import { authClient } from "@/lib/auth-client";
-
-const registerSchema = z.object({
-  name: z.string().trim().min(2, "Name must be at least 2 characters").max(80),
-  email: z.string().trim().email("Enter a valid email address"),
-  password: z.string().min(8, "Password must be at least 8 characters"),
-});
-
-type RegisterValues = z.infer<typeof registerSchema>;
+import {
+  AuthDarkInput,
+  AuthDarkPasswordInput,
+  AuthGoogleButton,
+  AuthSplitShell,
+} from "@/components/auth-split-shell";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -27,11 +25,11 @@ export default function RegisterPage() {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
-  } = useForm<RegisterValues>({
-    resolver: zodResolver(registerSchema),
+  } = useForm<RegisterUserInput>({
+    resolver: zodResolver(registerUserSchema),
   });
 
-  const onSubmit = async (values: RegisterValues) => {
+  const onSubmit = async (values: RegisterUserInput) => {
     setServerError(null);
     const res = await authClient.signUp.email({
       name: values.name,
@@ -62,106 +60,99 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-[82vh] flex items-center justify-center bg-[#f5f5f7] px-4 py-14">
-      <Card className="w-full max-w-[480px] p-8 sm:p-10 shadow-card">
-        <div className="mb-7 text-center">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#0077ed]">
-            Looksbay Marketplace
-          </span>
-          <h1 className="mt-2 text-2xl sm:text-3xl font-black tracking-tight text-[#1d1d1f]">
-            Create Your Account
-          </h1>
-          <p className="mt-2 text-sm text-[#59595e]">
-            Buy templates, track transfers, or apply to publish your own work.
-          </p>
-        </div>
-
-        {serverError ? (
-          <Alert variant="destructive" className="mb-5">
-            {serverError}
-          </Alert>
-        ) : null}
-
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-          <div className="space-y-1.5">
-            <Label htmlFor="name">Full Name</Label>
-            <div className="relative">
-              <User size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#86868b]" />
-              <Input
-                id="name"
-                type="text"
-                placeholder="Alex Morgan"
-                className="pl-10"
-                {...register("name")}
-              />
-            </div>
-            {errors.name ? <p className="text-xs text-red-600">{errors.name.message}</p> : null}
-          </div>
-
-          <div className="space-y-1.5">
-            <Label htmlFor="email">Email Address</Label>
-            <div className="relative">
-              <Mail size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#86868b]" />
-              <Input
-                id="email"
-                type="email"
-                placeholder="name@company.com"
-                className="pl-10"
-                {...register("email")}
-              />
-            </div>
-            {errors.email ? (
-              <p className="text-xs text-red-600">{errors.email.message}</p>
-            ) : null}
-          </div>
-
-          <div className="space-y-1.5">
-            <Label htmlFor="password">Password</Label>
-            <div className="relative">
-              <Lock size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#86868b]" />
-              <Input
-                id="password"
-                type="password"
-                placeholder="At least 8 characters"
-                className="pl-10"
-                {...register("password")}
-              />
-            </div>
-            {errors.password ? (
-              <p className="text-xs text-red-600">{errors.password.message}</p>
-            ) : null}
-          </div>
-
-          <Button type="submit" size="lg" className="w-full" disabled={isSubmitting}>
-            {isSubmitting ? "Creating account..." : "Create Account"}
-            <ArrowRight size={16} />
-          </Button>
-        </form>
-
-        <div className="my-5 flex items-center gap-3">
-          <div className="h-px flex-1 bg-black/10" />
-          <span className="text-xs text-[#59595e]">or</span>
-          <div className="h-px flex-1 bg-black/10" />
-        </div>
-
-        <Button
-          type="button"
-          variant="outline"
-          size="lg"
-          className="w-full"
-          disabled={googleLoading}
-          onClick={handleGoogleSignUp}
+    <AuthSplitShell
+      title="Create Account"
+      subtitle="Join Looksbay to purchase templates, download kits, and manage licenses."
+      activeRegisterRole="user"
+    >
+      {serverError ? (
+        <div
+          role="alert"
+          className="mb-4 rounded-lg border border-red-500/30 bg-red-500/10 px-3.5 py-2.5 text-xs text-red-300"
         >
-          {googleLoading ? "Connecting..." : "Continue with Google"}
-        </Button>
+          {serverError}
+        </div>
+      ) : null}
 
-        <p className="mt-6 text-center text-xs text-[#59595e]">
-          Already have an account?{" "}
-          <Link href="/login" className="font-bold text-[#0077ed] hover:underline">
-            Sign In
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+        <div className="space-y-1.5">
+          <label htmlFor="name" className="block text-xs font-medium text-[#d4d4d8]">
+            Full Name
+          </label>
+          <AuthDarkInput
+            id="name"
+            type="text"
+            placeholder="Alex Morgan"
+            icon={<User className="h-4 w-4" />}
+            {...register("name")}
+          />
+          {errors.name ? (
+            <p className="text-xs text-red-400">{errors.name.message}</p>
+          ) : null}
+        </div>
+
+        <div className="space-y-1.5">
+          <label htmlFor="email" className="block text-xs font-medium text-[#d4d4d8]">
+            Email Address
+          </label>
+          <AuthDarkInput
+            id="email"
+            type="email"
+            placeholder="name@company.com"
+            icon={<Mail className="h-4 w-4" />}
+            {...register("email")}
+          />
+          {errors.email ? (
+            <p className="text-xs text-red-400">{errors.email.message}</p>
+          ) : null}
+        </div>
+
+        <div className="space-y-1.5">
+          <label htmlFor="password" className="block text-xs font-medium text-[#d4d4d8]">
+            Password
+          </label>
+          <AuthDarkPasswordInput
+            id="password"
+            placeholder="At least 8 characters"
+            icon={<Lock className="h-4 w-4" />}
+            {...register("password")}
+          />
+          {errors.password ? (
+            <p className="text-xs text-red-400">{errors.password.message}</p>
+          ) : null}
+        </div>
+
+        <button
+          type="submit"
+          disabled={isSubmitting}
+          className="h-10 w-full rounded-lg bg-[#e5e5e5] px-4 text-sm font-semibold text-[#171717] transition-colors hover:bg-white disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          {isSubmitting ? "Creating account..." : "Create Account"}
+        </button>
+      </form>
+
+      <div className="my-5 flex items-center gap-3">
+        <div className="h-px flex-1 bg-white/10" />
+        <span className="text-xs text-[#737373]">Or continue with</span>
+        <div className="h-px flex-1 bg-white/10" />
+      </div>
+
+      <AuthGoogleButton loading={googleLoading} onClick={handleGoogleSignUp} />
+
+      <div className="mt-6 space-y-2 text-center text-xs text-[#a1a1a1]">
+        <p>
+          Want to sell your templates?{" "}
+          <Link href="/register/seller" className="font-semibold text-[#4fd1c5] hover:underline">
+            Register as Seller
           </Link>
         </p>
-      </Card>
-    </div>
+        <p>
+          Already have an account?{" "}
+          <Link href="/login" className="font-semibold text-[#fafafa] hover:underline">
+            Sign in
+          </Link>
+        </p>
+      </div>
+    </AuthSplitShell>
   );
 }

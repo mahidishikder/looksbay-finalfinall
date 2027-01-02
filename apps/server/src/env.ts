@@ -6,6 +6,9 @@ import { z } from "zod";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 dotenv.config({ path: path.resolve(__dirname, "../../../.env") });
 
+const defaultWebPort = process.env.WEB_PORT || "3000";
+const defaultApiPort = process.env.API_PORT || "4000";
+
 const envSchema = z
   .object({
     NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
@@ -14,12 +17,14 @@ const envSchema = z
       .string()
       .min(16, "BETTER_AUTH_SECRET must be at least 16 characters")
       .default("looksbay_dev_better_auth_secret_key_change_in_production_2027_x9z"),
-    BETTER_AUTH_URL: z.string().url().default("http://localhost:3000"),
+    BETTER_AUTH_URL: z.string().url().default(`http://localhost:${defaultWebPort}`),
     GOOGLE_CLIENT_ID: z.string().optional().default(""),
     GOOGLE_CLIENT_SECRET: z.string().optional().default(""),
-    WEB_URL: z.string().url().default("http://localhost:3000"),
+    ADMIN_INVITE_CODE: z.string().optional().default(""),
+    WEB_PORT: z.coerce.number().int().min(1).max(65535).default(3000),
+    WEB_URL: z.string().url().default(`http://localhost:${defaultWebPort}`),
     API_PORT: z.coerce.number().int().min(1).max(65535).default(4000),
-    API_INTERNAL_URL: z.string().url().default("http://localhost:4000"),
+    API_INTERNAL_URL: z.string().url().default(`http://localhost:${defaultApiPort}`),
     PAYOUT_ENCRYPTION_KEY: z
       .string()
       .min(16)
@@ -30,7 +35,10 @@ const envSchema = z
     S3_SECRET_ACCESS_KEY: z.string().optional().default(""),
     S3_PRIVATE_BUCKET: z.string().optional().default("looksbay-private"),
     S3_PUBLIC_BUCKET: z.string().optional().default("looksbay-public"),
-    S3_PUBLIC_URL: z.string().optional().default("http://localhost:4000/api/v1/storage/public"),
+    S3_PUBLIC_URL: z
+      .string()
+      .optional()
+      .default(`http://localhost:${defaultApiPort}/api/v1/storage/public`),
     RESEND_API_KEY: z.string().optional().default(""),
     EMAIL_FROM: z.string().optional().default("Looksbay <noreply@looksbay.com>"),
     PAYMENT_PROVIDER: z.enum(["mock", "sslcommerz", "stripe"]).default("mock"),

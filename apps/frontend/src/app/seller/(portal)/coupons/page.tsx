@@ -178,7 +178,7 @@ function CouponsInner() {
                 id="c-type"
                 value={type}
                 onChange={(e) => setType(e.target.value as "PERCENT" | "FIXED")}
-                className="flex h-10 w-full rounded-xl border border-black/12 bg-white px-3 text-sm"
+                className="flex h-10 w-full rounded-xl border border-input bg-card px-3 text-sm text-foreground"
               >
                 <option value="PERCENT">Percent (%)</option>
                 <option value="FIXED">Fixed (USD $)</option>

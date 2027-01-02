@@ -1,4 +1,18 @@
+import path from "node:path";
 import { defineConfig, devices } from "@playwright/test";
+
+try {
+  process.loadEnvFile?.(path.resolve(__dirname, "../../.env"));
+} catch {
+  // Optional root .env load
+}
+
+const apiPort = process.env.API_PORT || "4000";
+const webPort = process.env.WEB_PORT || "3000";
+const apiHealthUrl =
+  (process.env.API_INTERNAL_URL || `http://127.0.0.1:${apiPort}`) + "/health";
+const webUrl =
+  process.env.E2E_BASE_URL || process.env.WEB_URL || `http://localhost:${webPort}`;
 
 export default defineConfig({
   testDir: "./e2e",
@@ -12,7 +26,7 @@ export default defineConfig({
   },
   reporter: [["list"]],
   use: {
-    baseURL: process.env.E2E_BASE_URL || "http://localhost:3000",
+    baseURL: webUrl,
     trace: "on-first-retry",
     screenshot: "only-on-failure",
   },
@@ -29,13 +43,13 @@ export default defineConfig({
   webServer: [
     {
       command: "NODE_ENV=development pnpm --filter @looksbay/server start",
-      url: "http://127.0.0.1:4000/health",
+      url: apiHealthUrl,
       reuseExistingServer: true,
       timeout: 60_000,
     },
     {
       command: "pnpm --filter @looksbay/frontend start",
-      url: "http://localhost:3000",
+      url: webUrl,
       reuseExistingServer: true,
       timeout: 60_000,
     },
