@@ -243,7 +243,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           dangerouslySetInnerHTML={{ __html: JSON.stringify(globalJsonLd) }}
         />
       </head>
-      <body className="font-sans antialiased bg-paper text-ink selection:bg-[#cce4ff] selection:text-[#1d1d1f]">
+      <body
+        suppressHydrationWarning
+        className="font-sans antialiased bg-paper text-ink selection:bg-[#cce4ff] selection:text-[#1d1d1f]"
+      >
         <AppProviders>
           <SiteShell>{children}</SiteShell>
         </AppProviders>

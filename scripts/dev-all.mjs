@@ -138,8 +138,57 @@ function runSyncCommand(cmd, args, label, color) {
   });
 }
 
+function findRunningPostgresContainer() {
+  try {
+    const out = execFileSync(
+      "docker",
+      ["ps", "--format", "{{.Names}}\t{{.Ports}}"],
+      { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }
+    );
+    const lines = out.split(/\r?\n/).filter(Boolean);
+    for (const line of lines) {
+      const [name, ports = ""] = line.split("\t");
+      if (ports.includes(`:${POSTGRES_PORT}->5432`)) {
+        return name;
+      }
+    }
+  } catch {
+    // Docker CLI unavailable or daemon not running
+  }
+  return null;
+}
+
 async function ensurePostgresReady() {
-  logSection("db", C.magenta, `Starting PostgreSQL 17 (port ${POSTGRES_PORT}) via Docker Compose...`);
+  const alreadyListening = !(await checkPortFree(POSTGRES_PORT, "127.0.0.1"));
+  const existingContainer = findRunningPostgresContainer();
+
+  if (alreadyListening) {
+    if (existingContainer) {
+      try {
+        execFileSync(
+          "docker",
+          ["exec", existingContainer, "pg_isready", "-U", POSTGRES_USER, "-d", POSTGRES_DB],
+          { stdio: "ignore" }
+        );
+        logSection(
+          "db",
+          C.magenta,
+          `${C.green}Reusing running container "${existingContainer}" on localhost:${POSTGRES_PORT}/${POSTGRES_DB}${C.reset}`
+        );
+        return existingContainer;
+      } catch {
+        // Fall through to port check
+      }
+    }
+    logSection(
+      "db",
+      C.magenta,
+      `${C.green}Reusing existing PostgreSQL on localhost:${POSTGRES_PORT}/${POSTGRES_DB}${C.reset}`
+    );
+    return existingContainer;
+  }
+
+  logSection("db", C.magenta, `Starting PostgreSQL (port ${POSTGRES_PORT}) via Docker Compose...`);
   try {
     await runSyncCommand("docker", ["compose", "up", "-d"], "db", C.magenta);
   } catch (err) {
@@ -154,19 +203,20 @@ async function ensurePostgresReady() {
     );
   }
 
+  const containerName = findRunningPostgresContainer() || "looksbay-postgres";
   for (let i = 0; i < 30; i += 1) {
     try {
       execFileSync(
         "docker",
-        ["exec", "looksbay-postgres", "pg_isready", "-U", POSTGRES_USER, "-d", POSTGRES_DB],
+        ["exec", containerName, "pg_isready", "-U", POSTGRES_USER, "-d", POSTGRES_DB],
         { stdio: "ignore" }
       );
       logSection(
         "db",
         C.magenta,
-        `${C.green}PostgreSQL 17 healthy on localhost:${POSTGRES_PORT}/${POSTGRES_DB}${C.reset}`
+        `${C.green}PostgreSQL healthy on localhost:${POSTGRES_PORT}/${POSTGRES_DB} (${containerName})${C.reset}`
       );
-      return;
+      return containerName;
     } catch {
       const tcpBusy = !(await checkPortFree(POSTGRES_PORT, "127.0.0.1"));
       if (tcpBusy && i >= 3) {
@@ -175,7 +225,7 @@ async function ensurePostgresReady() {
           C.magenta,
           `${C.green}PostgreSQL port ${POSTGRES_PORT} accepting connections${C.reset}`
         );
-        return;
+        return containerName;
       }
       await new Promise((r) => setTimeout(r, 1000));
     }
@@ -271,7 +321,7 @@ async function main() {
     process.exit(1);
   }
 
-  await ensurePostgresReady();
+  const pgContainer = await ensurePostgresReady();
 
   logSection("setup", C.cyan, "Building workspace packages (@looksbay/shared, db, auth, ui)...");
   await runSyncCommand("pnpm", ["turbo", "run", "build", "--filter=./packages/*"], "setup", C.cyan);
@@ -279,30 +329,32 @@ async function main() {
   logSection("db", C.magenta, "Verifying Prisma migrations...");
   await runSyncCommand("pnpm", ["--filter", "@looksbay/db", "prisma", "migrate", "deploy"], "db", C.magenta);
 
-  try {
-    const categoryCount = execFileSync(
-      "docker",
-      [
-        "exec",
-        "looksbay-postgres",
-        "psql",
-        "-U",
-        POSTGRES_USER,
-        "-d",
-        POSTGRES_DB,
-        "-Atc",
-        'SELECT COUNT(*) FROM "Category";',
-      ],
-      { encoding: "utf8" }
-    ).trim();
-    if (categoryCount === "0") {
-      logSection("db", C.magenta, "Empty database detected — seeding initial marketplace catalog & users...");
-      await runSyncCommand("pnpm", ["--filter", "@looksbay/db", "seed"], "db", C.magenta);
-    } else {
-      logSection("db", C.magenta, `Database already seeded (${categoryCount} categories ready).`);
+  if (pgContainer) {
+    try {
+      const categoryCount = execFileSync(
+        "docker",
+        [
+          "exec",
+          pgContainer,
+          "psql",
+          "-U",
+          POSTGRES_USER,
+          "-d",
+          POSTGRES_DB,
+          "-Atc",
+          'SELECT COUNT(*) FROM "Category";',
+        ],
+        { encoding: "utf8" }
+      ).trim();
+      if (categoryCount === "0") {
+        logSection("db", C.magenta, "Empty database detected — seeding initial marketplace catalog & users...");
+        await runSyncCommand("pnpm", ["--filter", "@looksbay/db", "seed"], "db", C.magenta);
+      } else {
+        logSection("db", C.magenta, `Database already seeded (${categoryCount} categories ready).`);
+      }
+    } catch {
+      // Non-Docker local Postgres fallback: skip psql count check
     }
-  } catch {
-    // Non-Docker local Postgres fallback: skip psql count check
   }
 
   console.log("");

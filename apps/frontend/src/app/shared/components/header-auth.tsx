@@ -16,7 +16,7 @@ import {
 
 export function HeaderAuth() {
   const router = useRouter();
-  const { user, openAuth, logout } = useAuth();
+  const { user, logout } = useAuth();
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
@@ -32,16 +32,15 @@ export function HeaderAuth() {
 
   if (!user) {
     return (
-      <button
-        type="button"
-        onClick={() => openAuth("login")}
+      <Link
+        href="/login"
         className="group inline-flex items-center gap-2.5 rounded-full border border-[#005BB5]/45 bg-white py-1.5 pl-1.5 pr-4 text-[15px] font-bold text-[#005BB5] shadow-[0_2px_8px_rgba(0,91,181,0.08)] transition-all hover:border-[#005BB5] hover:bg-[#005BB5]/[0.04] hover:shadow-[0_4px_14px_rgba(0,91,181,0.15)] active:scale-95"
       >
         <span className="grid size-8 place-items-center rounded-full bg-[#0062C4] text-white shadow-xs transition-transform group-hover:scale-105">
           <User size={18} strokeWidth={2.4} />
         </span>
         <span className="font-bold tracking-tight">Log In</span>
-      </button>
+      </Link>
     );
   }
 

@@ -17,7 +17,7 @@ const navigationLinks: readonly [string, string][] = [
 ];
 
 export function MobileNavigation() {
-  const { user, openAuth, logout } = useAuth();
+  const { user, logout } = useAuth();
   const isMounted = useSyncExternalStore(
     () => () => {},
     () => true,
@@ -157,19 +157,16 @@ export function MobileNavigation() {
 
           <div className="space-y-3 pt-6 border-t border-black/5 mt-4">
             {!user ? (
-              <button
-                type="button"
-                onClick={() => {
-                  closeMenu();
-                  openAuth("login");
-                }}
+              <Link
+                href="/login"
+                onClick={closeMenu}
                 className="flex min-h-[52px] w-full items-center justify-center gap-3 rounded-full border border-[#005BB5]/45 bg-white text-[16px] font-bold text-[#005BB5] shadow-xs transition-all hover:bg-[#005BB5]/5"
               >
                 <span className="grid size-8 place-items-center rounded-full bg-[#0062C4] text-white shadow-xs">
                   <User size={18} strokeWidth={2.4} />
                 </span>
                 <span>Log In</span>
-              </button>
+              </Link>
             ) : (
               <div className="space-y-2 rounded-2xl bg-[#f5f5f7] p-3">
                 <div className="flex items-center justify-between">
